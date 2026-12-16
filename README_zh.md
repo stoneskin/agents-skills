@@ -21,6 +21,15 @@ npx skills add stoneskin/agents-skills
 | [handoff](skills/handoff/SKILL.md) | 交接：把当前会话压缩成交接文档——带证据的现状、决定、未决问题、下一步、下一个会话该加载的 skill。 | 改编自 mattpocock/skills（MIT） |
 | [verification-before-completion](skills/verification-before-completion/SKILL.md) | 没有新鲜验证证据不许宣称完成：先定证明命令、真跑、读完整输出，再下结论。 | 改编自 obra/superpowers（MIT） |
 
+| [deep-research](skills/deep-research/SKILL.md) | 多源网络调研，带来源台账：每条结论引真正打开过的来源，标等级、日期和支撑原句。只在显式调用时运行。 | 改编自 robertnowell/deep-research（MIT） |
+| [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | 扫代码库找可深化的浅模块，出可视化 HTML 报告，再陪用户过他挑中的那个。只报告不动代码。 | 改编自 mattpocock/skills（MIT） |
+| [ponytail](skills/ponytail/SKILL.md) | 懒人资深开发模式：用最小的改动完整解决问题，回复让人一眼看懂。 | 改编自 DietrichGebert/ponytail（MIT） |
+| [ponytail-review](skills/ponytail-review/SKILL.md) | 变更质量评审：逻辑、安全、负载、测试、速度、每一行是否必要。只报告。 | 改编自 DietrichGebert/ponytail（MIT） |
+| [ponytail-debt](skills/ponytail-debt/SKILL.md) | 把所有 `shortcut:` 注释列成债务台账，标上限和升级触发条件。一次性报告。 | 改编自 DietrichGebert/ponytail（MIT） |
+| [requesting-code-review](skills/requesting-code-review/SKILL.md) | 合并前派一个全新上下文的评审子 agent；结论只是建议，永不等于批准。 | 改编自 obra/superpowers（MIT） |
+| [test-driven-development](skills/test-driven-development/SKILL.md) | 先写测试、亲眼看它失败、再写代码；铁律缓和版：先写的代码放一边，不必删掉重来。 | 改编自 obra/superpowers（MIT） |
+| [todo](skills/todo/SKILL.md) | 两层 TODO.md（全局 + 每仓）作“下一步做什么”的单一事实源，附小脚本读、加、勾销。 | 原创 |
+
 `index.json` 是机器可读的注册表（name、description、path、version），给不想刮 README 的工具做发现用。
 
 ## License

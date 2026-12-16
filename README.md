@@ -21,6 +21,15 @@ Pick skills, target agent, and scope (project or global) when prompted. Update l
 | [handoff](skills/handoff/SKILL.md) | Compact the current session into a handoff document a fresh agent can pick up: state with evidence, decisions, open questions, next step, skills to load next. | Adapted from mattpocock/skills (MIT) |
 | [verification-before-completion](skills/verification-before-completion/SKILL.md) | No completion claims without fresh verification evidence: identify the proving command, run it, read the full output, then claim. | Adapted from obra/superpowers (MIT) |
 
+| [deep-research](skills/deep-research/SKILL.md) | Multi-source web research with a source ledger: every claim cites a source that was actually opened, with tier, date, and supporting passage. Explicit invocation only. | Adapted from robertnowell/deep-research (MIT) |
+| [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | Survey a codebase for deepening opportunities and present them as a visual HTML report, then work through the one the user picks. Report only. | Adapted from mattpocock/skills (MIT) |
+| [ponytail](skills/ponytail/SKILL.md) | Lazy senior dev mode: the smallest change that fully solves the task, in a reply a busy human understands in one read. | Adapted from DietrichGebert/ponytail (MIT) |
+| [ponytail-review](skills/ponytail-review/SKILL.md) | Quality review of a change: logic, safety, load, tests, speed, and whether every line is needed. Report only. | Adapted from DietrichGebert/ponytail (MIT) |
+| [ponytail-debt](skills/ponytail-debt/SKILL.md) | List every `shortcut:` comment as a debt ledger with ceiling and upgrade trigger. One-shot report. | Adapted from DietrichGebert/ponytail (MIT) |
+| [requesting-code-review](skills/requesting-code-review/SKILL.md) | Dispatch a fresh-context reviewer subagent before merging; the verdict is advice, never an approval. | Adapted from obra/superpowers (MIT) |
+| [test-driven-development](skills/test-driven-development/SKILL.md) | Test first, watch it fail, then write the code — with a softened iron law: set early code aside instead of deleting it. | Adapted from obra/superpowers (MIT) |
+| [todo](skills/todo/SKILL.md) | Two-layer TODO.md files (global and per-repo) as the single source of what is next, with a small script to read, add, and tick off. | Original |
+
 `index.json` is the machine-readable registry (name, description, path, version) for tools that want to discover skills without scraping the README.
 
 ## License
