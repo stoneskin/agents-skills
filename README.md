@@ -29,6 +29,8 @@ Pick skills, target agent, and scope (project or global) when prompted. Update l
 | [requesting-code-review](skills/requesting-code-review/SKILL.md) | Dispatch a fresh-context reviewer subagent before merging; the verdict is advice, never an approval. | Adapted from obra/superpowers (MIT) |
 | [test-driven-development](skills/test-driven-development/SKILL.md) | Test first, watch it fail, then write the code — with a softened iron law: set early code aside instead of deleting it. | Adapted from obra/superpowers (MIT) |
 | [todo](skills/todo/SKILL.md) | Two-layer TODO.md files (global and per-repo) as the single source of what is next, with a small script to read, add, and tick off. | Original |
+| [jira](skills/jira/SKILL.md) | Tracker adapter: read, comment on, transition, and create Jira issues via the public REST API. Credentials from environment variables only; writes need explicit approval and are verified by reading back. | Original |
+| [github-issues](skills/github-issues/SKILL.md) | Tracker adapter: read, comment on, close or reopen, and create GitHub issues via the `gh` CLI or REST API, with the same write discipline. | Original |
 
 `index.json` is the machine-readable registry (name, description, path, version) for tools that want to discover skills without scraping the README.
 
