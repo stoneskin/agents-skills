@@ -74,6 +74,18 @@
       "description": "Two-layer TODO.md files (global and per-repo) as the single source of what is next.",
       "path": "skills/todo",
       "version": "0.1.0"
+    },
+    {
+      "name": "jira",
+      "description": "Read, comment on, transition, and create Jira issues through the public Jira REST API; credentials from environment variables only, writes are hard stops with read-back verification.",
+      "path": "skills/jira",
+      "version": "0.1.0"
+    },
+    {
+      "name": "github-issues",
+      "description": "Read, comment on, close or reopen, and create GitHub issues through the gh CLI or GitHub REST API; writes are hard stops with read-back verification.",
+      "path": "skills/github-issues",
+      "version": "0.1.0"
     }
   ]
 }

@@ -29,6 +29,8 @@ npx skills add stoneskin/agents-skills
 | [requesting-code-review](skills/requesting-code-review/SKILL.md) | 合并前派一个全新上下文的评审子 agent；结论只是建议，永不等于批准。 | 改编自 obra/superpowers（MIT） |
 | [test-driven-development](skills/test-driven-development/SKILL.md) | 先写测试、亲眼看它失败、再写代码；铁律缓和版：先写的代码放一边，不必删掉重来。 | 改编自 obra/superpowers（MIT） |
 | [todo](skills/todo/SKILL.md) | 两层 TODO.md（全局 + 每仓）作“下一步做什么”的单一事实源，附小脚本读、加、勾销。 | 原创 |
+| [jira](skills/jira/SKILL.md) | tracker adapter：经公开 REST API 读 Jira issue、加评论、流转状态、建单。凭证只走环境变量；写操作须明确批准、写后读回验证。 | 原创 |
+| [github-issues](skills/github-issues/SKILL.md) | tracker adapter：经 `gh` CLI 或 REST API 读 GitHub issue、加评论、关单/重开、建单，写操作纪律同上。 | 原创 |
 
 `index.json` 是机器可读的注册表（name、description、path、version），给不想刮 README 的工具做发现用。
 
