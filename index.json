@@ -26,6 +26,54 @@
       "description": "No completion claims without fresh verification evidence: identify the proving command, run it in full, read the output and exit code, then make the claim with the evidence attached.",
       "path": "skills/verification-before-completion",
       "version": "0.1.0"
+    },
+    {
+      "name": "deep-research",
+      "description": "Multi-source web research with a source ledger: every claim cites a source that was actually opened, with tier, date, and supporting passage.",
+      "path": "skills/deep-research",
+      "version": "0.1.0"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "description": "Survey a codebase for deepening opportunities, present a visual HTML report, then work through the one the user picks. Report only.",
+      "path": "skills/improve-codebase-architecture",
+      "version": "0.1.0"
+    },
+    {
+      "name": "ponytail",
+      "description": "Lazy senior dev mode: the smallest change that fully solves the task, explained in one read.",
+      "path": "skills/ponytail",
+      "version": "0.1.0"
+    },
+    {
+      "name": "ponytail-review",
+      "description": "Quality review of a change: logic, safety, load, tests, speed, and whether every line is needed. Report only.",
+      "path": "skills/ponytail-review",
+      "version": "0.1.0"
+    },
+    {
+      "name": "ponytail-debt",
+      "description": "List every shortcut: comment as a debt ledger with ceiling and upgrade trigger.",
+      "path": "skills/ponytail-debt",
+      "version": "0.1.0"
+    },
+    {
+      "name": "requesting-code-review",
+      "description": "Dispatch a fresh-context reviewer subagent before merging; the verdict is advice, never an approval.",
+      "path": "skills/requesting-code-review",
+      "version": "0.1.0"
+    },
+    {
+      "name": "test-driven-development",
+      "description": "Test first, watch it fail, then write the code; early code is set aside, not deleted.",
+      "path": "skills/test-driven-development",
+      "version": "0.1.0"
+    },
+    {
+      "name": "todo",
+      "description": "Two-layer TODO.md files (global and per-repo) as the single source of what is next.",
+      "path": "skills/todo",
+      "version": "0.1.0"
     }
   ]
 }
