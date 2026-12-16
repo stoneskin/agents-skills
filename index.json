@@ -1,0 +1,31 @@
+{
+  "name": "agents-skills",
+  "owner": "stoneskin",
+  "description": "Agent Skills by Wei Sun — on-demand skills for coding agents.",
+  "skills": [
+    {
+      "name": "skill-discovery-first",
+      "description": "Search the installed catalog and the wider ecosystem and adapt an existing skill before building from scratch; audit source files before publishing a skill to a public repository.",
+      "path": "skills/skill-discovery-first",
+      "version": "0.1.0"
+    },
+    {
+      "name": "doc-probe",
+      "description": "Probe understanding or requirements in frontier rounds of questions, each carrying the agent's recommended answer, until principle, implementation, and trade-offs are clear or the work can start without guessing.",
+      "path": "skills/doc-probe",
+      "version": "0.1.0"
+    },
+    {
+      "name": "handoff",
+      "description": "Compact the current session into a handoff document a fresh agent can pick up: state with evidence, decisions, open questions, next step, and which skills and rules to load next.",
+      "path": "skills/handoff",
+      "version": "0.1.0"
+    },
+    {
+      "name": "verification-before-completion",
+      "description": "No completion claims without fresh verification evidence: identify the proving command, run it in full, read the output and exit code, then make the claim with the evidence attached.",
+      "path": "skills/verification-before-completion",
+      "version": "0.1.0"
+    }
+  ]
+}
