@@ -16,11 +16,13 @@ npx skills add stoneskin/agents-skills
 
 ```bash
 curl -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
-python install.py --host opencode   # 或 copilot / claude
+python install.py                   # 全部宿主：copilot + claude + opencode
+python install.py --host opencode   # 单个宿主；--host 可重复选多个
 ```
 
-它先显示 main 最新 commit 和 skill 清单，你确认后才装。`--skill NAME` 选装子集，
-`--pin SHA` 装指定 commit，`--dry-run` 只看计划。目标目录的 lock 文件记录实际装的 commit。
+它先显示 main 最新 commit、skill 清单和全部目标目录，你确认后才装。`--skill NAME`
+选装子集，`--pin SHA` 装指定 commit，`--dry-run` 只看计划，`--dest PATH` 装到单个
+自定义目录。每个目标目录的 lock 文件记录实际装的 commit。
 
 ## Skill 清单
 
