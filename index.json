@@ -86,6 +86,12 @@
       "description": "Read, comment on, close or reopen, and create GitHub issues through the gh CLI or GitHub REST API; writes are hard stops with read-back verification.",
       "path": "skills/github-issues",
       "version": "0.1.0"
+    },
+    {
+      "name": "easy-helix",
+      "description": "Ticket-to-plan workflow for large, structural code changes: the agent reads the ticket and repo first, the human confirms conclusions at Gate 1 and reviews the plan at Gate 2, then implementation and verification follow. Continuing project; real-ticket trial in progress.",
+      "path": "skills/easy-helix",
+      "version": "0.1.0"
     }
   ]
 }
