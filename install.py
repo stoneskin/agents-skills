@@ -7,12 +7,13 @@ list, and downloads/installs only after the user confirms (--yes skips the
 prompt for scripting; --pin <sha> installs a specific commit instead, still
 shown and confirmed; --dry-run only shows the plan). Every selected skill
 is validated (SKILL.md frontmatter: name matches the directory, description
-present) before anything is written to the chosen host's skills directory.
+present) before anything is written to the chosen hosts' skills directories.
 Pure standard library; runs on Windows, macOS, and Linux with Python 3.9+.
 
 Failure semantics: a failed download or any validation problem stops the
-whole run before anything is written. A partial install never happens by
-design; the only writes are the final copy step and the lock file.
+whole run before anything is written. The copy step runs per destination;
+a failure in one destination is reported and the rest still install, and
+the exit code is nonzero if any destination failed.
 
 Host skills directories (personal scope, per each host's public docs):
   copilot   ~/.copilot/skills            (GitHub Docs, Copilot CLI skills)
@@ -20,7 +21,9 @@ Host skills directories (personal scope, per each host's public docs):
   opencode  ~/.config/opencode/skills    (OpenCode global config skills;
                                           also reads ~/.claude/skills and
                                           ~/.agents/skills for compatibility)
-Use --host custom --dest <path> for anything else.
+By default all three hosts are installed (--host all). Repeat --host to
+pick a subset, e.g. --host claude --host opencode. Use --dest <path> for
+a single custom directory (cannot be combined with multiple hosts).
 """
 
 import argparse
@@ -38,6 +41,7 @@ from pathlib import Path
 DEFAULT_REPO = "stoneskin/agents-skills"
 LOCK_NAME = ".agents-skills.lock.json"
 TRACKERS = ("jira", "github-issues")
+ALL_HOSTS = ("copilot", "claude", "opencode")
 
 
 def host_dest(host):
@@ -175,14 +179,16 @@ def validate(shelf_root, catalog, names):
 def main(argv=None):
     ap = argparse.ArgumentParser(
         description="Install skills from the public agents-skills shelf "
-        "into a host agent's skills directory. Validates everything first; "
-        "on any failure nothing is written."
+        "into host agents' skills directories. Validates everything first; "
+        "a failed download or validation writes nothing."
     )
-    ap.add_argument("--host", choices=["copilot", "claude", "opencode", "custom"],
-                    default="copilot",
-                    help="target host (default: copilot); custom needs --dest")
+    ap.add_argument("--host", action="append", dest="hosts", metavar="HOST",
+                    choices=["copilot", "claude", "opencode", "all", "custom"],
+                    help="target host; repeatable. 'all' (the default) means "
+                    "copilot + claude + opencode; custom needs --dest")
     ap.add_argument("--dest", type=Path,
-                    help="skills directory to install into (overrides --host)")
+                    help="single skills directory to install into; cannot be "
+                    "combined with multiple hosts or --host all")
     ap.add_argument("--skill", action="append", dest="skills", metavar="NAME",
                     help="install only this skill; repeatable (default: all)")
     ap.add_argument("--repo", default=DEFAULT_REPO,
@@ -199,10 +205,23 @@ def main(argv=None):
                     help="show the commit and plan; ask nothing, write nothing")
     args = ap.parse_args(argv)
 
-    dest = args.dest or host_dest(args.host)
-    if dest is None:
-        ap.error("--host custom requires --dest")
-    dest = dest.expanduser()
+    # Resolve target destinations: list of (host, dest).
+    hosts = args.hosts or ["all"]
+    if "all" in hosts:
+        hosts = list(ALL_HOSTS) + [h for h in hosts
+                                   if h not in ALL_HOSTS and h != "all"]
+    hosts = list(dict.fromkeys(hosts))  # dedupe, keep order
+    if args.dest is not None:
+        if args.hosts and (len(hosts) > 1 or hosts == list(ALL_HOSTS)):
+            ap.error("--dest names a single directory and cannot be combined "
+                     "with multiple hosts or --host all; drop --dest or "
+                     "pick one --host")
+        label = hosts[0] if args.hosts and hosts[0] != "all" else "custom"
+        dests = [(label, args.dest.expanduser())]
+    else:
+        if "custom" in hosts:
+            ap.error("--host custom requires --dest")
+        dests = [(h, host_dest(h)) for h in hosts]
 
     # Resolve exactly what would be installed, before downloading anything.
     commit = None  # {sha, date, title} for remote installs
@@ -235,7 +254,8 @@ def main(argv=None):
         print(f"Shelf: {args.repo} @ {commit['sha'][:12]} ({label})")
         if commit["date"] or commit["title"]:
             print(f"Commit: {commit['date'] or '?'}  {commit['title'] or ''}")
-    print(f"Dest:  {dest}  (host: {args.host})")
+    for host, dest in dests:
+        print(f"Dest:  {dest}  (host: {host})")
     for name in names:
         print(f"  {name}  v{catalog[name].get('version', '?')}")
     chosen_trackers = [t for t in TRACKERS if t in names]
@@ -252,9 +272,10 @@ def main(argv=None):
         return 0
 
     if commit is not None and not args.yes:
+        where = ", ".join(str(d) for _, d in dests)
         try:
             answer = input(f"Install {len(names)} skill(s) from "
-                           f"{commit['sha'][:12]} into {dest}? [y/N] ")
+                           f"{commit['sha'][:12]} into {where}? [y/N] ")
         except EOFError:
             answer = ""
         if answer.strip().lower() not in ("y", "yes"):
@@ -270,31 +291,43 @@ def main(argv=None):
             print(f"error: {e}", file=sys.stderr)
         sys.exit("validation failed; nothing was installed.")
 
-    dest.mkdir(parents=True, exist_ok=True)
-    installed = []
-    for name in names:
-        src = shelf_root / catalog[name]["path"]
-        target = dest / name
-        if target.exists():
-            shutil.rmtree(target)
-        shutil.copytree(src, target)
-        installed.append({"name": name,
-                          "version": catalog[name].get("version"),
-                          "path": catalog[name]["path"]})
-    lock = {
-        "repo": args.repo,
-        "commit": commit["sha"] if commit else None,
-        "pin": commit["sha"] if commit else None,
-        "source": (f"{args.repo}@{commit['sha']}" if commit
-                   else f"local:{shelf_root}"),
-        "host": args.host,
-        "dest": str(dest),
-        "installed_at": datetime.now(timezone.utc).isoformat(),
-        "skills": installed,
-    }
-    (dest / LOCK_NAME).write_text(json.dumps(lock, indent=2) + "\n",
-                                  encoding="utf-8")
-    print(f"Installed {len(installed)} skill(s); lock: {dest / LOCK_NAME}")
+    installed = [{"name": name,
+                  "version": catalog[name].get("version"),
+                  "path": catalog[name]["path"]} for name in names]
+    failures = []
+    for host, dest in dests:
+        try:
+            dest.mkdir(parents=True, exist_ok=True)
+            for name in names:
+                src = shelf_root / catalog[name]["path"]
+                target = dest / name
+                if target.exists():
+                    shutil.rmtree(target)
+                shutil.copytree(src, target)
+            lock = {
+                "repo": args.repo,
+                "commit": commit["sha"] if commit else None,
+                "pin": commit["sha"] if commit else None,
+                "source": (f"{args.repo}@{commit['sha']}" if commit
+                           else f"local:{shelf_root}"),
+                "host": host,
+                "dest": str(dest),
+                "installed_at": datetime.now(timezone.utc).isoformat(),
+                "skills": installed,
+            }
+            (dest / LOCK_NAME).write_text(json.dumps(lock, indent=2) + "\n",
+                                          encoding="utf-8")
+        except OSError as exc:
+            failures.append((host, dest, exc))
+            print(f"error: install into {dest} (host: {host}) failed: {exc}",
+                  file=sys.stderr)
+            continue
+        print(f"Installed {len(installed)} skill(s) into {dest} "
+              f"(host: {host}); lock: {dest / LOCK_NAME}")
+    if failures:
+        print(f"{len(failures)} of {len(dests)} destination(s) failed; "
+              "see errors above.", file=sys.stderr)
+        return 1
     return 0
 
 

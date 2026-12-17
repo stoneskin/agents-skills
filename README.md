@@ -16,12 +16,14 @@ No Node? Use the Python installer (stdlib only, Windows/macOS/Linux):
 
 ```bash
 curl -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
-python install.py --host opencode   # or copilot / claude
+python install.py                   # all hosts: copilot + claude + opencode
+python install.py --host opencode   # one host; repeat --host to pick several
 ```
 
-It shows the latest main commit and the skill list first and installs only after you confirm.
-`--skill NAME` installs a subset, `--pin SHA` installs a specific commit, `--dry-run` only
-shows the plan. The lock file in the destination records the commit actually installed.
+It shows the latest main commit, the skill list, and every destination first and installs
+only after you confirm. `--skill NAME` installs a subset, `--pin SHA` installs a specific
+commit, `--dry-run` only shows the plan, `--dest PATH` installs into a single custom
+directory. The lock file in each destination records the commit actually installed.
 
 ## Skills
 
