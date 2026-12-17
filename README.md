@@ -23,7 +23,9 @@ python install.py --host opencode   # one host; repeat --host to pick several
 It shows the latest main commit, the skill list, and every destination first and installs
 only after you confirm. `--skill NAME` installs a subset, `--pin SHA` installs a specific
 commit, `--dry-run` only shows the plan, `--dest PATH` installs into a single custom
-directory. The lock file in each destination records the commit actually installed.
+directory, `--yes` skips the confirmation prompt. Destinations: Copilot
+`~/.copilot/skills`, Claude Code `~/.claude/skills`, OpenCode `~/.config/opencode/skills`.
+The lock file in each destination records the commit actually installed.
 
 ## Skills
 
@@ -33,7 +35,6 @@ directory. The lock file in each destination records the commit actually install
 | [doc-probe](skills/doc-probe/SKILL.md) | Probe understanding or requirements in frontier rounds of questions, each with the agent's recommended answer — for learning acceptance and pre-work requirement clarification. | Adapted from mattpocock/skills (MIT) |
 | [handoff](skills/handoff/SKILL.md) | Compact the current session into a handoff document a fresh agent can pick up: state with evidence, decisions, open questions, next step, skills to load next. | Adapted from mattpocock/skills (MIT) |
 | [verification-before-completion](skills/verification-before-completion/SKILL.md) | No completion claims without fresh verification evidence: identify the proving command, run it, read the full output, then claim. | Adapted from obra/superpowers (MIT) |
-
 | [deep-research](skills/deep-research/SKILL.md) | Multi-source web research with a source ledger: every claim cites a source that was actually opened, with tier, date, and supporting passage. Confirm before running. | Adapted from robertnowell/deep-research (MIT) |
 | [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | Survey a codebase for deepening opportunities and present them as a visual HTML report, then work through the one the user picks. Report only. | Adapted from mattpocock/skills (MIT) |
 | [ponytail](skills/ponytail/SKILL.md) | Lazy senior dev mode: the smallest change that fully solves the task, in a reply a busy human understands in one read. | Adapted from DietrichGebert/ponytail (MIT) |
@@ -44,6 +45,12 @@ directory. The lock file in each destination records the commit actually install
 | [todo](skills/todo/SKILL.md) | Two-layer TODO.md files (global and per-repo) as the single source of what is next, with a small script to read, add, and tick off. | Original |
 | [jira](skills/jira/SKILL.md) | Tracker adapter: read, comment on, transition, and create Jira issues via the public REST API. Credentials from environment variables only; writes need explicit approval and are verified by reading back. | Original |
 | [github-issues](skills/github-issues/SKILL.md) | Tracker adapter: read, comment on, close or reopen, and create GitHub issues via the `gh` CLI or REST API, with the same write discipline. | Original |
+
+Heavy or side-effecting skills (deep-research, handoff, improve-codebase-architecture,
+ponytail-review, ponytail-debt, requesting-code-review) stay visible to the agent but
+confirm with the user before running; naming one explicitly counts as confirmation.
+`jira` and `github-issues` are tracker adapters for the same role — install the one your
+context uses (or both; the workflow picks per context), with `todo` as the local fallback.
 
 `index.json` is the machine-readable registry (name, description, path, version) for tools that want to discover skills without scraping the README.
 
