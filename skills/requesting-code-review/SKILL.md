@@ -1,8 +1,9 @@
 ---
 name: requesting-code-review
-description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements. Dispatches a fresh-context reviewer subagent. Invoke it explicitly, since it costs a whole extra context per review.
-disable-model-invocation: true
+description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements. Dispatches a fresh-context reviewer subagent. Confirm with the user before dispatching, since it costs a whole extra context per review.
 ---
+
+**Confirm before running:** each review costs a whole extra context for the reviewer subagent. Before dispatching, tell the user what will be reviewed and against which requirements, and proceed only after they confirm. If the user has explicitly asked for a code review, that request is the confirmation.
 
 # Requesting Code Review
 
@@ -106,4 +107,4 @@ See template at: [code-reviewer.md](code-reviewer.md)
 
 ## Attribution
 
-Adapted from [obra/superpowers](https://github.com/obra/superpowers) `skills/requesting-code-review` (MIT). The core flow, rationalizations table, and red flags are kept as upstream; changes are explicit-invocation only (`disable-model-invocation`, since each review costs a whole extra context), requirements sourced from spec/plan/task files or the issue instead of upstream's workflow, client-neutral subagent wording with a "self-review, not independent" fallback, the verdict treated as advice that never merges or pushes by itself, and an added "Independence" section on the limits of a same-model reviewer.
+Adapted from [obra/superpowers](https://github.com/obra/superpowers) `skills/requesting-code-review` (MIT). The core flow, rationalizations table, and red flags are kept as upstream; changes are confirm-before-running instead of explicit-invocation only (since each review costs a whole extra context), requirements sourced from spec/plan/task files or the issue instead of upstream's workflow, client-neutral subagent wording with a "self-review, not independent" fallback, the verdict treated as advice that never merges or pushes by itself, and an added "Independence" section on the limits of a same-model reviewer.

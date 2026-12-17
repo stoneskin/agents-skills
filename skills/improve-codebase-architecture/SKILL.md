@@ -1,8 +1,9 @@
 ---
 name: improve-codebase-architecture
 description: "Survey a codebase for deepening opportunities (shallow modules that could become deep ones), present them as a visual HTML report outside the repo, then work through the one the user picks by questioning. Report only, never changes code. Use for 'improve codebase architecture', 'architecture review', 'architecture check', 'find deepening opportunities'."
-disable-model-invocation: true
 ---
+
+**Confirm before running:** this survey reads across the codebase and produces an HTML report. Before starting, tell the user the scope you will survey and the report you expect to produce, and proceed only after they confirm. If the user has explicitly asked for an architecture survey, that request is the confirmation.
 
 # Improve Codebase Architecture
 

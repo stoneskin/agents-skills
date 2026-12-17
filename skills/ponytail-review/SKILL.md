@@ -1,8 +1,9 @@
 ---
 name: ponytail-review
 description: "Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is explained in plain language. Use for 'review this', 'code review', 'review the last commit', 'review my PR', 'is this over-engineered', /ponytail-review. Report only: it changes no code."
-disable-model-invocation: true
 ---
+
+**Confirm before running:** before reviewing, confirm with the user exactly which change to review (uncommitted changes, a branch, a PR, or named files) and that the output is a report only, and proceed only after they confirm. If the user has explicitly asked for this review, that request is the confirmation.
 Review a change like the senior developer who will be paged when it breaks.
 Order of importance: correct, safe, holds under load, tested, fast, lean.
 Lean still matters: every extra line must be read, tested and fixed later.
@@ -104,4 +105,4 @@ Lists findings, changes no code.
 
 ## Attribution
 
-Adapted from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) `skills/ponytail-review` (MIT). The checks, the verify-before-reporting step, and the output format are kept as upstream; changes are a single-line description, explicit-invocation only (`disable-model-invocation`), output in the language the user writes in instead of fixed simple English, a "when to use which" note versus `requesting-code-review`, and the "Notes from first use" section added after real use.
+Adapted from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) `skills/ponytail-review` (MIT). The checks, the verify-before-reporting step, and the output format are kept as upstream; changes are a single-line description, confirm-before-running instead of explicit-invocation only, output in the language the user writes in instead of fixed simple English, a "when to use which" note versus `requesting-code-review`, and the "Notes from first use" section added after real use.

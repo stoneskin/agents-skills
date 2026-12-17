@@ -1,8 +1,9 @@
 ---
 name: ponytail-debt
 description: "List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. One-shot report, changes nothing. Use for 'ponytail debt', 'what did ponytail defer', 'list the shortcuts', /ponytail-debt."
-disable-model-invocation: true
 ---
+
+**Confirm before running:** before scanning, confirm with the user which repository or scope to scan and whether they want only the ledger reported or also written to a file, and proceed only after they confirm. If the user has explicitly asked for the debt ledger, that request is the confirmation.
 Every deliberate ponytail shortcut is marked with a `shortcut:` comment naming
 its ceiling and upgrade path (older code may say `ponytail:`). This collects them into one ledger so a deferral
 can't quietly become permanent.
@@ -41,4 +42,4 @@ Reads and reports only, changes nothing. To keep it, ask the user first. By defa
 
 ## Attribution
 
-Adapted from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) `skills/ponytail-debt` (MIT). The scan, output format, and no-trigger rot flag are kept as upstream; changes are a single-line description, explicit-invocation only (`disable-model-invocation`), and writing the ledger outside the repository by default, with `PONYTAIL-DEBT.md` created in the repository only when the user asks.
+Adapted from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) `skills/ponytail-debt` (MIT). The scan, output format, and no-trigger rot flag are kept as upstream; changes are a single-line description, confirm-before-running instead of explicit-invocation only, and writing the ledger outside the repository by default, with `PONYTAIL-DEBT.md` created in the repository only when the user asks.

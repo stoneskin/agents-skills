@@ -19,7 +19,7 @@
       "name": "handoff",
       "description": "Compact the current session into a handoff document a fresh agent can pick up: state with evidence, decisions, open questions, next step, and which skills and rules to load next.",
       "path": "skills/handoff",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "verification-before-completion",
@@ -31,13 +31,13 @@
       "name": "deep-research",
       "description": "Multi-source web research with a source ledger: every claim cites a source that was actually opened, with tier, date, and supporting passage.",
       "path": "skills/deep-research",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "improve-codebase-architecture",
       "description": "Survey a codebase for deepening opportunities, present a visual HTML report, then work through the one the user picks. Report only.",
       "path": "skills/improve-codebase-architecture",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "ponytail",
@@ -49,19 +49,19 @@
       "name": "ponytail-review",
       "description": "Quality review of a change: logic, safety, load, tests, speed, and whether every line is needed. Report only.",
       "path": "skills/ponytail-review",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "ponytail-debt",
       "description": "List every shortcut: comment as a debt ledger with ceiling and upgrade trigger.",
       "path": "skills/ponytail-debt",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "requesting-code-review",
       "description": "Dispatch a fresh-context reviewer subagent before merging; the verdict is advice, never an approval.",
       "path": "skills/requesting-code-review",
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "name": "test-driven-development",
