@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+"""Cross-platform installer for the agents-skills shelf.
+
+By default installs the latest main of the public shelf repository: it first
+resolves and shows the exact commit (short SHA, date, title) and the skill
+list, and downloads/installs only after the user confirms (--yes skips the
+prompt for scripting; --pin <sha> installs a specific commit instead, still
+shown and confirmed; --dry-run only shows the plan). Every selected skill
+is validated (SKILL.md frontmatter: name matches the directory, description
+present) before anything is written to the chosen host's skills directory.
+Pure standard library; runs on Windows, macOS, and Linux with Python 3.9+.
+
+Failure semantics: a failed download or any validation problem stops the
+whole run before anything is written. A partial install never happens by
+design; the only writes are the final copy step and the lock file.
+
+Host skills directories (personal scope, per each host's public docs):
+  copilot   ~/.copilot/skills            (GitHub Docs, Copilot CLI skills)
+  claude    ~/.claude/skills             (Claude Code personal skills)
+  opencode  ~/.config/opencode/skills    (OpenCode global config skills;
+                                          also reads ~/.claude/skills and
+                                          ~/.agents/skills for compatibility)
+Use --host custom --dest <path> for anything else.
+"""
+
+import argparse
+import io
+import json
+import shutil
+import sys
+import tarfile
+import tempfile
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+DEFAULT_REPO = "stoneskin/agents-skills"
+LOCK_NAME = ".agents-skills.lock.json"
+TRACKERS = ("jira", "github-issues")
+
+
+def host_dest(host):
+    home = Path.home()
+    if host == "copilot":
+        return home / ".copilot" / "skills"
+    if host == "claude":
+        return home / ".claude" / "skills"
+    if host == "opencode":
+        return home / ".config" / "opencode" / "skills"
+    return None
+
+
+def parse_frontmatter(text):
+    """Return {key: value} from a leading --- YAML block (flat keys only)."""
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    fields = {}
+    current = None
+    for line in lines[1:]:
+        if line.strip() == "---":
+            return fields
+        if line[:1] in (" ", "\t") and current:
+            fields[current] = (fields[current] + " " + line.strip()).strip()
+            continue
+        if ":" in line:
+            key, _, value = line.partition(":")
+            current = key.strip()
+            fields[current] = value.strip().strip("\"'")
+    return None  # no closing ---
+
+
+def resolve_commit(repo, ref):
+    """Resolve ref to {sha, date, title} via the GitHub API (no token).
+
+    Returns None on any API failure; the caller decides whether that is
+    fatal (it is for latest-main, so we never silently install an
+    unshown commit).
+    """
+    url = f"https://api.github.com/repos/{repo}/commits/{ref}"
+    req = urllib.request.Request(url, headers={
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "agents-skills-installer",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        commit = data["commit"]
+        return {
+            "sha": data["sha"],
+            "date": commit["committer"]["date"],
+            "title": commit["message"].splitlines()[0],
+        }
+    except (urllib.error.URLError, OSError, ValueError, KeyError, IndexError):
+        return None
+
+
+def fetch_remote_catalog(repo, sha):
+    """Fetch index.json at sha (for the pre-confirm skill list)."""
+    url = f"https://raw.githubusercontent.com/{repo}/{sha}/index.json"
+    try:
+        with urllib.request.urlopen(url, timeout=30) as resp:
+            catalog = json.loads(resp.read().decode("utf-8"))
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        sys.exit(f"error: could not fetch shelf catalog ({exc}); "
+                 "nothing was installed.")
+    return {s["name"]: s for s in catalog.get("skills", [])}
+
+
+def fetch_shelf(repo, sha):
+    """Download the tarball at sha and extract to a temp dir. Returns Path."""
+    url = f"https://codeload.github.com/{repo}/tar.gz/{sha}"
+    print(f"Downloading {url}")
+    try:
+        with urllib.request.urlopen(url, timeout=60) as resp:
+            data = resp.read()
+    except (urllib.error.URLError, OSError) as exc:
+        sys.exit(f"error: download failed ({exc}); nothing was installed.")
+    tmp = Path(tempfile.mkdtemp(prefix="agents-skills-"))
+    try:
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
+            members = tar.getmembers()
+            for m in members:  # refuse path traversal outside the temp dir
+                target = (tmp / m.name).resolve()
+                if not str(target).startswith(str(tmp.resolve())):
+                    sys.exit(f"error: unsafe path in tarball: {m.name}")
+            tar.extractall(tmp)
+    except tarfile.TarError as exc:
+        sys.exit(f"error: could not extract tarball ({exc}); nothing installed.")
+    roots = [p for p in tmp.iterdir() if (p / "index.json").is_file()]
+    if len(roots) != 1:
+        sys.exit("error: tarball does not look like the shelf (no index.json).")
+    return roots[0]
+
+
+def load_catalog(shelf_root):
+    index = shelf_root / "index.json"
+    if not index.is_file():
+        sys.exit(f"error: {index} not found; is this the shelf root?")
+    catalog = json.loads(index.read_text(encoding="utf-8"))
+    return {s["name"]: s for s in catalog.get("skills", [])}
+
+
+def validate(shelf_root, catalog, names):
+    """Validate all selected skills before any write. Returns error list."""
+    errors = []
+    for name in names:
+        entry = catalog.get(name)
+        if entry is None:
+            errors.append(f"{name}: not in the shelf catalog")
+            continue
+        skill_md = shelf_root / entry["path"] / "SKILL.md"
+        if not skill_md.is_file():
+            errors.append(f"{name}: missing {entry['path']}/SKILL.md")
+            continue
+        fields = parse_frontmatter(skill_md.read_text(encoding="utf-8"))
+        if fields is None:
+            errors.append(f"{name}: SKILL.md has no frontmatter block")
+            continue
+        if fields.get("name") != name:
+            errors.append(
+                f"{name}: frontmatter name is {fields.get('name')!r}, "
+                "must match the directory name"
+            )
+        desc = fields.get("description", "")
+        if not desc:
+            errors.append(f"{name}: frontmatter description is empty")
+        elif len(desc) > 1024:
+            errors.append(f"{name}: description is {len(desc)} chars (max 1024)")
+    return errors
+
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(
+        description="Install skills from the public agents-skills shelf "
+        "into a host agent's skills directory. Validates everything first; "
+        "on any failure nothing is written."
+    )
+    ap.add_argument("--host", choices=["copilot", "claude", "opencode", "custom"],
+                    default="copilot",
+                    help="target host (default: copilot); custom needs --dest")
+    ap.add_argument("--dest", type=Path,
+                    help="skills directory to install into (overrides --host)")
+    ap.add_argument("--skill", action="append", dest="skills", metavar="NAME",
+                    help="install only this skill; repeatable (default: all)")
+    ap.add_argument("--repo", default=DEFAULT_REPO,
+                    help=f"shelf repository (default: {DEFAULT_REPO})")
+    ap.add_argument("--pin", metavar="SHA",
+                    help="install this commit instead of latest main "
+                    "(still shown and confirmed unless --yes)")
+    ap.add_argument("--yes", action="store_true",
+                    help="skip the confirmation prompt (for scripting)")
+    ap.add_argument("--shelf-root", type=Path,
+                    help="use a local shelf checkout instead of downloading "
+                    "(offline / testing; no API lookup, no prompt)")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="show the commit and plan; ask nothing, write nothing")
+    args = ap.parse_args(argv)
+
+    dest = args.dest or host_dest(args.host)
+    if dest is None:
+        ap.error("--host custom requires --dest")
+    dest = dest.expanduser()
+
+    # Resolve exactly what would be installed, before downloading anything.
+    commit = None  # {sha, date, title} for remote installs
+    if args.shelf_root:
+        shelf_root = args.shelf_root.expanduser()
+        catalog = load_catalog(shelf_root)
+    else:
+        if args.pin:
+            commit = resolve_commit(args.repo, args.pin)
+            if commit is None:  # user named the commit; show it as given
+                commit = {"sha": args.pin, "date": None, "title": None}
+        else:
+            commit = resolve_commit(args.repo, "main")
+            if commit is None:
+                sys.exit("error: could not resolve latest main via the "
+                         "GitHub API; nothing was installed. "
+                         "Use --pin <sha> to install a known commit.")
+        catalog = fetch_remote_catalog(args.repo, commit["sha"])
+        shelf_root = None  # downloaded only after confirmation
+    names = args.skills or sorted(catalog)
+    unknown = [n for n in names if n not in catalog]
+    if unknown:
+        sys.exit(f"error: not in the shelf catalog: {', '.join(unknown)}; "
+                 "nothing was installed.")
+
+    if commit is None:
+        print(f"Shelf: {args.repo} (local checkout: {shelf_root})")
+    else:
+        label = "pinned" if args.pin else "latest main"
+        print(f"Shelf: {args.repo} @ {commit['sha'][:12]} ({label})")
+        if commit["date"] or commit["title"]:
+            print(f"Commit: {commit['date'] or '?'}  {commit['title'] or ''}")
+    print(f"Dest:  {dest}  (host: {args.host})")
+    for name in names:
+        print(f"  {name}  v{catalog[name].get('version', '?')}")
+    chosen_trackers = [t for t in TRACKERS if t in names]
+    if len(chosen_trackers) == 2:
+        print("note: both tracker adapters selected (jira, github-issues); "
+              "that is fine - the workflow picks one per context. "
+              "Use --skill to install only the one you need.")
+    elif not chosen_trackers:
+        print("note: no tracker adapter selected (jira / github-issues); "
+              "ticket-driven workflows will fall back to pasted text.")
+
+    if args.dry_run:
+        print("dry-run: nothing written.")
+        return 0
+
+    if commit is not None and not args.yes:
+        try:
+            answer = input(f"Install {len(names)} skill(s) from "
+                           f"{commit['sha'][:12]} into {dest}? [y/N] ")
+        except EOFError:
+            answer = ""
+        if answer.strip().lower() not in ("y", "yes"):
+            print("aborted: nothing was installed.")
+            return 1
+
+    if shelf_root is None:
+        shelf_root = fetch_shelf(args.repo, commit["sha"])
+        catalog = load_catalog(shelf_root)
+    errors = validate(shelf_root, catalog, names)
+    if errors:
+        for e in errors:
+            print(f"error: {e}", file=sys.stderr)
+        sys.exit("validation failed; nothing was installed.")
+
+    dest.mkdir(parents=True, exist_ok=True)
+    installed = []
+    for name in names:
+        src = shelf_root / catalog[name]["path"]
+        target = dest / name
+        if target.exists():
+            shutil.rmtree(target)
+        shutil.copytree(src, target)
+        installed.append({"name": name,
+                          "version": catalog[name].get("version"),
+                          "path": catalog[name]["path"]})
+    lock = {
+        "repo": args.repo,
+        "commit": commit["sha"] if commit else None,
+        "pin": commit["sha"] if commit else None,
+        "source": (f"{args.repo}@{commit['sha']}" if commit
+                   else f"local:{shelf_root}"),
+        "host": args.host,
+        "dest": str(dest),
+        "installed_at": datetime.now(timezone.utc).isoformat(),
+        "skills": installed,
+    }
+    (dest / LOCK_NAME).write_text(json.dumps(lock, indent=2) + "\n",
+                                  encoding="utf-8")
+    print(f"Installed {len(installed)} skill(s); lock: {dest / LOCK_NAME}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
