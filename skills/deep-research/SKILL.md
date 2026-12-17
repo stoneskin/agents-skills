@@ -1,9 +1,10 @@
 ---
 name: deep-research
-description: "Multi-source web research that keeps a source ledger: every claim cites a source that was actually opened, with its tier, date and supporting passage, and the report says whether the question was answered. Explicit invocation only, because it runs several sub-agents. Use for 'deep research', 'research this with sources', 'investigate and cite'."
-disable-model-invocation: true
+description: "Multi-source web research that keeps a source ledger: every claim cites a source that was actually opened, with its tier, date and supporting passage, and the report says whether the question was answered. Confirm with the user before running, because it runs several sub-agents. Use for 'deep research', 'research this with sources', 'investigate and cite'."
 argument-hint: "[quick|standard|thorough] <research question>"
 ---
+
+**Confirm before running:** this is a long-running, multi-agent task that spends significant tokens. Before starting, tell the user the research question, the scope you will run, and the report you expect to produce, and proceed only after they confirm. If the user has explicitly asked for deep research on this question, that request is the confirmation.
 
 # Deep Research
 

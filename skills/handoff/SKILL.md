@@ -2,8 +2,9 @@
 name: handoff
 description: "交接：把当前会话压缩成交接文档，让下一个会话、另一个 agent 或另一台机器接得上。用户说“交接 / handoff / 换个会话继续 / 收工写个交接”时使用。Compact the current conversation into a handoff document for a fresh agent: state with evidence, decisions, open questions, next step, and which skills and rules to load next."
 argument-hint: "下一个会话要做什么？ / What will the next session be used for?"
-disable-model-invocation: true
 ---
+
+**Confirm before running:** writing a handoff is a session-ending action. Before starting, confirm with the user that they want the handoff written now and what the next session will be used for, and proceed only after they confirm. If the user has explicitly asked for a handoff, that request is the confirmation.
 
 # handoff（交接）
 
