@@ -6,24 +6,67 @@ Agent Skills by Wei Sun — a shelf of on-demand skills for coding agents. Each 
 
 ## Install
 
+Two ways in: `npx` (needs Node) or the Python installer (stdlib only, Python 3.9+).
+Both work on Windows, macOS, and Linux.
+
+### npx (any OS, needs Node)
+
 ```bash
 npx skills add stoneskin/agents-skills
 ```
 
 Pick skills, target agent, and scope (project or global) when prompted. Update later with `npx skills update`.
 
-No Node? Use the Python installer (stdlib only, Windows/macOS/Linux):
+### Python installer — Windows PowerShell
+
+```powershell
+curl.exe -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
+python install.py
+```
+
+Note the `.exe`: in PowerShell, plain `curl` is an alias for `Invoke-WebRequest`, which
+does not accept `-O` and will prompt you for a `Uri` instead. The PowerShell-native
+equivalent also works:
+
+```powershell
+Invoke-WebRequest -Uri https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py -OutFile install.py
+python install.py
+```
+
+### Python installer — Windows cmd
+
+```bat
+curl -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
+python install.py
+```
+
+If `python` is not on PATH but the Python launcher is, use `py install.py` instead.
+
+### Python installer — macOS / Linux
 
 ```bash
-curl -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
-python install.py                   # all hosts: copilot + claude + opencode
+curl -fsSL https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py -o install.py
+python3 install.py
+```
+
+Or in one line, without keeping the file:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py | python3 -
+```
+
+### Installer options (all OSes)
+
+```bash
+python install.py                   # all hosts: copilot + claude + opencode (default)
 python install.py --host opencode   # one host; repeat --host to pick several
+python install.py --skill easy-helix  # one skill; repeat --skill to pick several
+python install.py --yes             # skip the confirmation prompt
 ```
 
 It shows the latest main commit, the skill list, and every destination first and installs
-only after you confirm. `--skill NAME` installs a subset, `--pin SHA` installs a specific
-commit, `--dry-run` only shows the plan, `--dest PATH` installs into a single custom
-directory, `--yes` skips the confirmation prompt. Destinations: Copilot
+only after you confirm. `--pin SHA` installs a specific commit, `--dry-run` only shows
+the plan, `--dest PATH` installs into a single custom directory. Destinations: Copilot
 `~/.copilot/skills`, Claude Code `~/.claude/skills`, OpenCode `~/.config/opencode/skills`.
 The lock file in each destination records the commit actually installed.
 

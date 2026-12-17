@@ -6,24 +6,67 @@ Wei Sun 的 Agent Skills 货架：给 coding agent 用的按需加载 skill。�
 
 ## 安装
 
+两条路：`npx`（需 Node）或 Python 版 installer（纯标准库，Python 3.9+）。
+两条都支持 Windows、macOS、Linux。
+
+### npx（各 OS 通用，需 Node）
+
 ```bash
 npx skills add stoneskin/agents-skills
 ```
 
 按提示挑 skill、挑目标 agent、挑安装范围（项目级或全局）。之后用 `npx skills update` 更新。
 
-没有 Node 就用 Python 版（纯标准库，Windows/macOS/Linux 通用）：
+### Python 版 — Windows PowerShell
 
-```bash
-curl -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
-python install.py                   # 全部宿主：copilot + claude + opencode
-python install.py --host opencode   # 单个宿主；--host 可重复选多个
+```powershell
+curl.exe -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
+python install.py
 ```
 
-它先显示 main 最新 commit、skill 清单和全部目标目录，你确认后才装。`--skill NAME`
-选装子集，`--pin SHA` 装指定 commit，`--dry-run` 只看计划，`--dest PATH` 装到单个
-自定义目录，`--yes` 跳过确认提示。目标目录：Copilot `~/.copilot/skills`、
-Claude Code `~/.claude/skills`、OpenCode `~/.config/opencode/skills`。每个目标目录的 lock 文件记录实际装的 commit。
+注意 `.exe`：PowerShell 里裸 `curl` 是 `Invoke-WebRequest` 的别名，不认 `-O`，
+会反过来问你要 `Uri`。纯 PowerShell 写法也可以：
+
+```powershell
+Invoke-WebRequest -Uri https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py -OutFile install.py
+python install.py
+```
+
+### Python 版 — Windows cmd
+
+```bat
+curl -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
+python install.py
+```
+
+`python` 不在 PATH、但装了 Python launcher 的，用 `py install.py`。
+
+### Python 版 — macOS / Linux
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py -o install.py
+python3 install.py
+```
+
+或者一条龙、不留文件：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py | python3 -
+```
+
+### installer 选项（各 OS 通用）
+
+```bash
+python install.py                   # 全部宿主：copilot + claude + opencode（默认）
+python install.py --host opencode   # 单个宿主；--host 可重复选多个
+python install.py --skill easy-helix  # 单个 skill；--skill 可重复选多个
+python install.py --yes             # 跳过确认提示
+```
+
+它先显示 main 最新 commit、skill 清单和全部目标目录，你确认后才装。`--pin SHA`
+装指定 commit，`--dry-run` 只看计划，`--dest PATH` 装到单个自定义目录。目标目录：
+Copilot `~/.copilot/skills`、Claude Code `~/.claude/skills`、
+OpenCode `~/.config/opencode/skills`。每个目标目录的 lock 文件记录实际装的 commit。
 
 ## Skill 清单
 
