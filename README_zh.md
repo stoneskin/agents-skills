@@ -43,9 +43,10 @@ Claude Code `~/.claude/skills`、OpenCode `~/.config/opencode/skills`。每个�
 | [todo](skills/todo/SKILL.md) | 两层 TODO.md（全局 + 每仓）作“下一步做什么”的单一事实源，附小脚本读、加、勾销。 | 原创 |
 | [jira](skills/jira/SKILL.md) | tracker adapter：经公开 REST API 读 Jira issue、加评论、流转状态、建单。凭证只走环境变量；写操作须明确批准、写后读回验证。 | 原创 |
 | [github-issues](skills/github-issues/SKILL.md) | tracker adapter：经 `gh` CLI 或 REST API 读 GitHub issue、加评论、关单/重开、建单，写操作纪律同上。 | 原创 |
+| [easy-helix](skills/easy-helix/SKILL.md) | 大型结构性改动的 ticket-to-plan 流程：agent 先读 ticket 和仓库，人只在 Gate 1 确认结论、Gate 2 审计划，然后实现与验证。持续演进项目，真实 ticket 试跑进行中。运行前先确认。 | 原创 |
 
 重流程或有副作用的 skill（deep-research、handoff、improve-codebase-architecture、
-ponytail-review、ponytail-debt、requesting-code-review）对 agent 可见，但运行前先与用户
+ponytail-review、ponytail-debt、requesting-code-review、easy-helix）对 agent 可见，但运行前先与用户
 确认；用户点名要求运行即视为已确认。`jira` 与 `github-issues` 是同一 tracker 角色的
 两个 adapter——按你的场景装一个（或都装，流程按上下文选），`todo` 是本地兜底。
 

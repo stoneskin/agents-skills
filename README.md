@@ -45,9 +45,10 @@ The lock file in each destination records the commit actually installed.
 | [todo](skills/todo/SKILL.md) | Two-layer TODO.md files (global and per-repo) as the single source of what is next, with a small script to read, add, and tick off. | Original |
 | [jira](skills/jira/SKILL.md) | Tracker adapter: read, comment on, transition, and create Jira issues via the public REST API. Credentials from environment variables only; writes need explicit approval and are verified by reading back. | Original |
 | [github-issues](skills/github-issues/SKILL.md) | Tracker adapter: read, comment on, close or reopen, and create GitHub issues via the `gh` CLI or REST API, with the same write discipline. | Original |
+| [easy-helix](skills/easy-helix/SKILL.md) | Ticket-to-plan workflow for large, structural changes: the agent reads the ticket and repo first, the human confirms at Gate 1 and reviews the plan at Gate 2, then implementation and verification. Continuing project; real-ticket trial in progress. Confirm before running. | Original |
 
 Heavy or side-effecting skills (deep-research, handoff, improve-codebase-architecture,
-ponytail-review, ponytail-debt, requesting-code-review) stay visible to the agent but
+ponytail-review, ponytail-debt, requesting-code-review, easy-helix) stay visible to the agent but
 confirm with the user before running; naming one explicitly counts as confirmation.
 `jira` and `github-issues` are tracker adapters for the same role — install the one your
 context uses (or both; the workflow picks per context), with `todo` as the local fallback.
