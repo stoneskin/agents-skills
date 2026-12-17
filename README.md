@@ -12,6 +12,17 @@ npx skills add stoneskin/agents-skills
 
 Pick skills, target agent, and scope (project or global) when prompted. Update later with `npx skills update`.
 
+No Node? Use the Python installer (stdlib only, Windows/macOS/Linux):
+
+```bash
+curl -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
+python install.py --host opencode   # or copilot / claude
+```
+
+It shows the latest main commit and the skill list first and installs only after you confirm.
+`--skill NAME` installs a subset, `--pin SHA` installs a specific commit, `--dry-run` only
+shows the plan. The lock file in the destination records the commit actually installed.
+
 ## Skills
 
 | Skill | What it does | Origin |

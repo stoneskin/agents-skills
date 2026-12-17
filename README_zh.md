@@ -12,6 +12,16 @@ npx skills add stoneskin/agents-skills
 
 按提示挑 skill、挑目标 agent、挑安装范围（项目级或全局）。之后用 `npx skills update` 更新。
 
+没有 Node 就用 Python 版（纯标准库，Windows/macOS/Linux 通用）：
+
+```bash
+curl -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
+python install.py --host opencode   # 或 copilot / claude
+```
+
+它先显示 main 最新 commit 和 skill 清单，你确认后才装。`--skill NAME` 选装子集，
+`--pin SHA` 装指定 commit，`--dry-run` 只看计划。目标目录的 lock 文件记录实际装的 commit。
+
 ## Skill 清单
 
 | Skill | 做什么 | 来源 |
