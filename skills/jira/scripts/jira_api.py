@@ -146,9 +146,14 @@ def load_config(env=None) -> Config:
 
 def ssl_context(config: Config):
     if config.ca_bundle:
-        return ssl.create_default_context(
+        ctx = ssl.create_default_context(
             cafile=str(Path(config.ca_bundle).expanduser())
         )
+        # Inspecting proxies often re-sign with a root CA that lacks a critical
+        # Basic Constraints extension; Python 3.13+ rejects that when strict.
+        # The bundle is still verified, only the strict X.509 profile is off.
+        ctx.verify_flags &= ~getattr(ssl, "VERIFY_X509_STRICT", 0)
+        return ctx
     return None
 
 

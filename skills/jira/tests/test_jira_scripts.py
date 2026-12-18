@@ -420,5 +420,21 @@ class WriteScriptGuardTests(unittest.TestCase):
         self.assertEqual(methods, ["GET"])
 
 
+class SslContextTests(unittest.TestCase):
+    def test_no_bundle_uses_the_default_context(self):
+        cfg = jira_api.Config(base_url="https://x", token="t", email="e")
+        self.assertIsNone(jira_api.ssl_context(cfg))
+
+    def test_bundle_context_drops_only_the_strict_x509_flag(self):
+        import ssl
+        ctx = ssl.create_default_context()
+        ctx.verify_flags |= ssl.VERIFY_X509_STRICT
+        with tempfile.NamedTemporaryFile(suffix=".pem") as bundle:
+            cfg = jira_api.Config(base_url="https://x", token="t", email="e", ca_bundle=bundle.name)
+            with mock.patch.object(ssl, "create_default_context", return_value=ctx):
+                out = jira_api.ssl_context(cfg)
+        self.assertFalse(out.verify_flags & ssl.VERIFY_X509_STRICT)
+        self.assertEqual(out.verify_mode, ssl.CERT_REQUIRED)
+
 if __name__ == "__main__":
     unittest.main()
