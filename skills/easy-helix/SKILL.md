@@ -258,6 +258,28 @@ have been a default, an Option always declined. Each with the exact
 diff to this skill. Show the diffs; never edit the installed copy
 silently. Write "none" if there are none; do not invent lessons.
 
+#### Skill changes pass a frozen eval set
+
+A lesson diff is a hypothesis, not an improvement. Before a diff to
+this skill is kept, run it against a frozen eval set: real past
+tickets rolled back to their pre-change state with the original
+solution hidden, deliberately mixing in structural tickets (where
+plan quality and saved human attention are the value), not only
+small bugfix PRs. Freeze the tasks and the scoring rubric before
+optimizing; the rubric includes Gate 1 corrections, dumb questions,
+how much of Gate 2 the human actually answered, Challenges and
+Options hit rates, and human attention minutes. Run three arms on
+the same set — no skill, current skill, changed skill — and keep
+the change only if it beats the current version beyond run-to-run
+variance (repeat runs, compare medians). Changing an eval task or
+the rubric after freezing is recorded and signed off by the human,
+never done silently to make a diff pass. This eval loop is a
+meta-level check run when the skill itself changes; it never runs
+inside a single ticket's flow. Mechanism adapted from RELAI's
+agent-eval-loop (Apache-2.0,
+<https://github.com/relai-ai/agent-eval-loop>), via
+<https://x.com/shao__meng/status/2133731840515301795>.
+
 ## High-risk changes (second review)
 
 High-risk if the plan or diff touches: **auth** (login, tokens,

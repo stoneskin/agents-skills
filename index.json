@@ -91,7 +91,7 @@
       "name": "easy-helix",
       "description": "Ticket-to-plan workflow for large, structural code changes: the agent reads the ticket and repo first, the human confirms conclusions at Gate 1 and reviews the plan at Gate 2, then implementation and verification follow. Continuing project; real-ticket trial in progress.",
       "path": "skills/easy-helix",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }
