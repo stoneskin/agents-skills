@@ -77,9 +77,9 @@
     },
     {
       "name": "jira",
-      "description": "Read, comment on, transition, and create Jira issues through the public Jira REST API; credentials from environment variables only, writes are hard stops with read-back verification.",
+      "description": "Read, comment on, transition, and create Jira issues through the public Jira REST API via bundled scripts; credentials from environment variables only so the token stays out of the agent context, writes are hard stops with read-back verification.",
       "path": "skills/jira",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "github-issues",
