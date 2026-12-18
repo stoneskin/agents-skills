@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 """Shared Jira REST API client for the jira skill scripts.
 
-Configuration comes from the environment only:
+Configuration, in priority order (environment wins per key):
 
-  JIRA_BASE_URL   e.g. https://your-site.atlassian.net (Jira Cloud)
-                  or the base URL of a self-hosted instance
-  JIRA_API_TOKEN  Atlassian API token (Cloud) or personal access
-                  token (self-hosted)
-  JIRA_EMAIL      set for Jira Cloud (HTTP Basic auth, API v3);
-                  leave unset for self-hosted Jira (Bearer token, API v2)
+  1. Environment variables:
+       JIRA_BASE_URL   e.g. https://your-site.atlassian.net (Jira Cloud)
+                       or the base URL of a self-hosted instance
+       JIRA_API_TOKEN  Atlassian API token (Cloud) or personal access
+                       token (self-hosted)
+       JIRA_EMAIL      set for Jira Cloud (HTTP Basic auth, API v3);
+                       leave unset for self-hosted Jira (Bearer token, API v2)
+       JIRA_CA_BUNDLE  optional path to a CA bundle, for instances
+                       behind a TLS-inspecting proxy
+  2. A key=value credentials file with the same keys, for users who
+     keep the token out of the process environment. Path:
+     $JIRA_CREDENTIALS_FILE, else %APPDATA%\\jira-skill\\credentials on
+     Windows, else $XDG_CONFIG_HOME/jira-skill/credentials (default
+     ~/.config/jira-skill/credentials). Lines starting with # are
+     comments. The file is plaintext; keep it readable only by you.
 
 The token is read here and sent in the Authorization header. It is
 never printed, logged, or included in error messages, so it stays out
@@ -20,10 +29,14 @@ import base64
 import http.client
 import json
 import os
+import ssl
 import sys
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from pathlib import Path
+
+KNOWN_KEYS = ("JIRA_BASE_URL", "JIRA_EMAIL", "JIRA_API_TOKEN", "JIRA_CA_BUNDLE")
 
 
 class ConfigError(Exception):
@@ -44,6 +57,7 @@ class Config:
     base_url: str
     token: str
     email: str = ""
+    ca_bundle: str = ""
 
     @property
     def cloud(self) -> bool:
@@ -64,11 +78,50 @@ class Config:
         return f"{self.base_url}/browse/{key}"
 
 
+def credentials_file_path(env) -> Path:
+    explicit = (env.get("JIRA_CREDENTIALS_FILE") or "").strip()
+    if explicit:
+        return Path(explicit).expanduser()
+    if os.name == "nt":
+        appdata = env.get("APPDATA") or str(Path.home() / "AppData" / "Roaming")
+        return Path(appdata) / "jira-skill" / "credentials"
+    config_home = env.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
+    return Path(config_home) / "jira-skill" / "credentials"
+
+
+def read_credentials_file(path: Path) -> dict:
+    """Parse a key=value credentials file. Values are never logged."""
+    values = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key = key.strip()
+        value = value.strip().strip("'\"")
+        if key in KNOWN_KEYS and value:
+            values[key] = value
+    return values
+
+
 def load_config(env=None) -> Config:
     env = os.environ if env is None else env
-    base = (env.get("JIRA_BASE_URL") or "").strip().rstrip("/")
-    token = (env.get("JIRA_API_TOKEN") or "").strip()
-    email = (env.get("JIRA_EMAIL") or "").strip()
+    path = credentials_file_path(env)
+    values = {}
+    if path.is_file():
+        values = read_credentials_file(path)
+    elif (env.get("JIRA_CREDENTIALS_FILE") or "").strip():
+        raise ConfigError(
+            f"JIRA_CREDENTIALS_FILE points at {path}, which does not exist"
+        )
+    for key in KNOWN_KEYS:
+        from_env = (env.get(key) or "").strip()
+        if from_env:
+            values[key] = from_env
+    base = (values.get("JIRA_BASE_URL") or "").rstrip("/")
+    token = values.get("JIRA_API_TOKEN") or ""
+    email = values.get("JIRA_EMAIL") or ""
+    ca_bundle = values.get("JIRA_CA_BUNDLE") or ""
     missing = [
         name
         for name, value in (("JIRA_BASE_URL", base), ("JIRA_API_TOKEN", token))
@@ -76,16 +129,27 @@ def load_config(env=None) -> Config:
     ]
     if missing:
         raise ConfigError(
-            "missing environment variable(s): "
+            "missing configuration: "
             + ", ".join(missing)
-            + ". Set JIRA_BASE_URL and JIRA_API_TOKEN (plus JIRA_EMAIL "
-            "for Jira Cloud) outside the chat; never paste a token in chat."
+            + f". Set them as environment variables or in {path} "
+            "(plus JIRA_EMAIL for Jira Cloud), outside the chat; "
+            "never paste a token in chat."
         )
     if not base.startswith(("https://", "http://")):
         raise ConfigError(
             f"JIRA_BASE_URL must start with https:// or http:// (got {base!r})"
         )
-    return Config(base_url=base, token=token, email=email)
+    if ca_bundle and not Path(ca_bundle).expanduser().is_file():
+        raise ConfigError(f"JIRA_CA_BUNDLE points at {ca_bundle}, which does not exist")
+    return Config(base_url=base, token=token, email=email, ca_bundle=ca_bundle)
+
+
+def ssl_context(config: Config):
+    if config.ca_bundle:
+        return ssl.create_default_context(
+            cafile=str(Path(config.ca_bundle).expanduser())
+        )
+    return None
 
 
 def _parse(body: bytes):
@@ -137,7 +201,7 @@ def request(config: Config, method: str, path: str, json_body=None,
         hdrs.update(headers)
     req = urllib.request.Request(url, data=data, method=method, headers=hdrs)
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=30, context=ssl_context(config)) as resp:
             return resp.status, _parse(resp.read())
     except urllib.error.HTTPError as e:
         raise JiraError(e.code, _error_message(e.code, e.read())) from None
@@ -152,7 +216,7 @@ def download(config: Config, url: str, dest_path: str) -> int:
         url, method="GET", headers={"Authorization": config.auth_header()}
     )
     try:
-        with urllib.request.urlopen(req, timeout=60) as resp, open(dest_path, "wb") as out:
+        with urllib.request.urlopen(req, timeout=60, context=ssl_context(config)) as resp, open(dest_path, "wb") as out:
             data = resp.read()
             out.write(data)
             return len(data)

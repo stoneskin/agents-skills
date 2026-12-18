@@ -4,9 +4,12 @@
 Run from the repo root:
   python -m unittest discover -s skills/jira/tests -v
 """
+import contextlib
+import io
 import json
 import os
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
@@ -27,10 +30,12 @@ CLOUD_ENV = {
     "JIRA_BASE_URL": "https://example.atlassian.net/",
     "JIRA_EMAIL": "user@example.com",
     "JIRA_API_TOKEN": "fake-token",
+    "XDG_CONFIG_HOME": "/nonexistent-jira-test",
 }
 SELF_HOSTED_ENV = {
     "JIRA_BASE_URL": "https://jira.example.com",
     "JIRA_API_TOKEN": "fake-pat",
+    "XDG_CONFIG_HOME": "/nonexistent-jira-test",
 }
 
 
@@ -50,7 +55,7 @@ class ConfigTests(unittest.TestCase):
 
     def test_missing_vars_are_named(self):
         with self.assertRaises(jira_api.ConfigError) as ctx:
-            jira_api.load_config({})
+            jira_api.load_config({"XDG_CONFIG_HOME": "/nonexistent-jira-test"})
         self.assertIn("JIRA_BASE_URL", str(ctx.exception))
         self.assertIn("JIRA_API_TOKEN", str(ctx.exception))
 
@@ -307,6 +312,112 @@ class TransitionTests(unittest.TestCase):
         self.assertIsNone(
             transition_issue.pick_transition(self.TRANSITIONS, "In Review")
         )
+
+
+class CredentialsFileTests(unittest.TestCase):
+    def _write(self, text):
+        tmp = tempfile.NamedTemporaryFile(
+            "w", suffix="-credentials", delete=False
+        )
+        tmp.write(text)
+        tmp.close()
+        self.addCleanup(os.unlink, tmp.name)
+        return tmp.name
+
+    FILE_TEXT = (
+        "# my jira\n"
+        "\n"
+        "JIRA_BASE_URL=https://file.example.com\n"
+        "JIRA_EMAIL=file@example.com\n"
+        "JIRA_API_TOKEN='file-token'\n"
+        "UNRELATED=ignored\n"
+    )
+
+    def test_file_used_when_env_empty(self):
+        path = self._write(self.FILE_TEXT)
+        config = jira_api.load_config({"JIRA_CREDENTIALS_FILE": path})
+        self.assertEqual(config.base_url, "https://file.example.com")
+        self.assertEqual(config.email, "file@example.com")
+        self.assertEqual(config.token, "file-token")
+
+    def test_env_wins_over_file(self):
+        path = self._write(self.FILE_TEXT)
+        env = {
+            "JIRA_CREDENTIALS_FILE": path,
+            "JIRA_BASE_URL": "https://env.example.com",
+            "JIRA_API_TOKEN": "env-token",
+        }
+        config = jira_api.load_config(env)
+        self.assertEqual(config.base_url, "https://env.example.com")
+        self.assertEqual(config.token, "env-token")
+        self.assertEqual(config.email, "file@example.com")  # file fills the gap
+
+    def test_default_path_under_xdg_config_home(self):
+        with tempfile.TemporaryDirectory() as home:
+            folder = os.path.join(home, "jira-skill")
+            os.makedirs(folder)
+            with open(os.path.join(folder, "credentials"), "w") as f:
+                f.write(self.FILE_TEXT)
+            config = jira_api.load_config({"XDG_CONFIG_HOME": home})
+        self.assertEqual(config.base_url, "https://file.example.com")
+
+    def test_explicit_missing_file_is_an_error(self):
+        with self.assertRaises(jira_api.ConfigError) as ctx:
+            jira_api.load_config(
+                {"JIRA_CREDENTIALS_FILE": "/nonexistent-jira-test/credentials"}
+            )
+        self.assertIn("does not exist", str(ctx.exception))
+
+    def test_error_messages_never_contain_the_token(self):
+        path = self._write("JIRA_API_TOKEN=super-secret-value\n")
+        with self.assertRaises(jira_api.ConfigError) as ctx:
+            jira_api.load_config({"JIRA_CREDENTIALS_FILE": path})
+        self.assertNotIn("super-secret-value", str(ctx.exception))
+
+    def test_ca_bundle_from_file_and_missing_ca(self):
+        ca = self._write("not a real CA, existence is what load checks\n")
+        path = self._write(self.FILE_TEXT + f"JIRA_CA_BUNDLE={ca}\n")
+        config = jira_api.load_config({"JIRA_CREDENTIALS_FILE": path})
+        self.assertEqual(config.ca_bundle, ca)
+        env = dict(CLOUD_ENV, JIRA_CA_BUNDLE="/nonexistent-jira-test/ca.pem")
+        with self.assertRaises(jira_api.ConfigError):
+            jira_api.load_config(env)
+
+
+class WriteScriptGuardTests(unittest.TestCase):
+    """Write scripts refuse to run without their explicit arguments."""
+
+    def _refuses(self, main, argv):
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as ctx:
+                main(argv)
+        self.assertNotEqual(ctx.exception.code, 0)
+
+    def test_add_comment_requires_text_or_file(self):
+        self._refuses(add_comment.main, ["ABC-123"])
+
+    def test_create_issue_requires_project_type_summary(self):
+        self._refuses(create_issue.main, [])
+
+    def test_add_attachment_requires_file(self):
+        self._refuses(add_attachment.main, ["ABC-123"])
+
+    def test_transition_without_to_only_lists(self):
+        methods = []
+
+        def fake_request(config, method, path, **kwargs):
+            methods.append(method)
+            return 200, {
+                "transitions": [
+                    {"id": "11", "name": "Start", "to": {"name": "In Progress"}}
+                ]
+            }
+
+        with mock.patch.dict(os.environ, CLOUD_ENV), mock.patch.object(
+            jira_api, "request", side_effect=fake_request
+        ), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(transition_issue.main(["ABC-123"]), 0)
+        self.assertEqual(methods, ["GET"])
 
 
 if __name__ == "__main__":

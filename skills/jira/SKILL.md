@@ -19,8 +19,9 @@ what is needed, say so and stop.
 
 ## Setup and credentials
 
-Credentials come from the environment, set up by the user outside
-the chat, on any machine and any Jira instance:
+Credentials come from the environment or a per-user credentials
+file, set up by the user outside the chat, on any machine and any
+Jira instance. Environment variables win over the file, key by key:
 
 - `JIRA_BASE_URL` — for example `https://your-site.atlassian.net`
   (Jira Cloud) or the base URL of a self-hosted instance.
@@ -28,9 +29,21 @@ the chat, on any machine and any Jira instance:
   token, sent as HTTP Basic auth, API v3).
 - Self-hosted Jira: `JIRA_API_TOKEN` as a personal access token,
   sent as a Bearer token (API v2); leave `JIRA_EMAIL` unset.
+- `JIRA_CA_BUNDLE` — optional path to a CA bundle, when the
+  instance sits behind a TLS-inspecting proxy and certificate
+  verification fails.
 
-Check the setup with `check_credentials.py`; it names any missing
-variable and confirms the API accepts the credentials, without
+Instead of environment variables, the same keys can live in a
+`key=value` credentials file (lines starting with `#` are
+comments), for users who keep the token out of every process
+environment. The path is `$JIRA_CREDENTIALS_FILE`, else
+`%APPDATA%\jira-skill\credentials` on Windows, else
+`$XDG_CONFIG_HOME/jira-skill/credentials` (default
+`~/.config/jira-skill/credentials`). The file is plaintext; it
+should be readable only by its owner.
+
+Check the setup with `check_credentials.py`; it names anything
+missing and confirms the API accepts the credentials, without
 printing the token.
 
 Rules:
