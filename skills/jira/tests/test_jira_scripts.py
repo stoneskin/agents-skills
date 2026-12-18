@@ -352,6 +352,7 @@ class CredentialsFileTests(unittest.TestCase):
         self.assertEqual(config.token, "env-token")
         self.assertEqual(config.email, "file@example.com")  # file fills the gap
 
+    @unittest.skipIf(os.name == "nt", "Windows uses APPDATA, not XDG")
     def test_default_path_under_xdg_config_home(self):
         with tempfile.TemporaryDirectory() as home:
             folder = os.path.join(home, "jira-skill")
@@ -359,6 +360,16 @@ class CredentialsFileTests(unittest.TestCase):
             with open(os.path.join(folder, "credentials"), "w") as f:
                 f.write(self.FILE_TEXT)
             config = jira_api.load_config({"XDG_CONFIG_HOME": home})
+        self.assertEqual(config.base_url, "https://file.example.com")
+
+    @unittest.skipUnless(os.name == "nt", "APPDATA path is Windows-only")
+    def test_default_path_under_appdata_on_windows(self):
+        with tempfile.TemporaryDirectory() as home:
+            folder = os.path.join(home, "jira-skill")
+            os.makedirs(folder)
+            with open(os.path.join(folder, "credentials"), "w") as f:
+                f.write(self.FILE_TEXT)
+            config = jira_api.load_config({"APPDATA": home})
         self.assertEqual(config.base_url, "https://file.example.com")
 
     def test_explicit_missing_file_is_an_error(self):

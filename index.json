@@ -79,7 +79,7 @@
       "name": "jira",
       "description": "Read, comment on, transition, and create Jira issues through the public Jira REST API via bundled scripts; credentials from environment variables or a per-user file so the token stays out of the agent context, writes are hard stops with read-back verification.",
       "path": "skills/jira",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "name": "github-issues",
