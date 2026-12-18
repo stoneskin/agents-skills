@@ -68,13 +68,13 @@ def main(argv=None) -> int:
     todo = skills / "todo" / "scripts" / "todo.py"
     if todo.exists():
         out, err = run([sys.executable, str(todo), "read", "--repo-root", cwd], cwd)
-        parts.append("### Open TODO items (todo.py read)\n" + (out or f"todo: {err}"))
+        parts.append("### Open TODO items (todo.py read)\n" + (out if err is None else f"todo: {err}"))
     else:
         parts.append("### Open TODO items\ntodo: skipped (todo companion not installed)")
 
     if args.memory_cmd:
         out, err = run(shlex.split(args.memory_cmd), cwd)
-        parts.append("### Saved memories\n" + (out or f"memory: {err}"))
+        parts.append("### Saved memories\n" + (out if err is None else f"memory: {err}"))
 
     sys.stdout.write(json.dumps({"additionalContext": "\n\n".join(parts)}))
     return 0
