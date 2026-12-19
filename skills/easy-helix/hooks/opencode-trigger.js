@@ -23,8 +23,14 @@ export default async ({ directory }) => ({
   "chat.message": async (input, output) => {
     try {
       if (!existsSync(join(directory, ".easy-helix", "active"))) return;
-      const parts = output?.parts;
-      if (!Array.isArray(parts)) return;
+      const parts = output?.parts ?? output?.message?.parts;
+      if (!Array.isArray(parts)) {
+        console.warn(
+          "easy-helix trigger reminder: marker present but chat.message " +
+            "output has no parts array; reminder not injected"
+        );
+        return;
+      }
       if (parts.some((p) => p?.type === "text" && p.text?.includes(REMINDER)))
         return;
       parts.push({ type: "text", text: REMINDER });

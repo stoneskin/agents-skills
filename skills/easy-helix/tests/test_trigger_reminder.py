@@ -62,6 +62,26 @@ class CliTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("Gate 1", json.loads(r.stdout)["modifiedTransformedPrompt"])
 
+    def test_cli_marker_without_prompt_field_warns_on_stderr(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            marker = Path(tmp) / ".easy-helix" / "active"
+            marker.parent.mkdir(parents=True)
+            marker.write_text("x\n", encoding="utf-8")
+            r = self.run_hook({"cwd": tmp}, tmp)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout), {})
+        self.assertIn("reminder not injected", r.stderr)
+
+    def test_cli_relative_cwd_resolves_against_process_cwd(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            marker = Path(tmp) / "repo" / ".easy-helix" / "active"
+            marker.parent.mkdir(parents=True)
+            marker.write_text("x\n", encoding="utf-8")
+            r = self.run_hook(
+                {"cwd": "repo", "transformedPrompt": "new idea"}, tmp)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Gate 1", json.loads(r.stdout)["modifiedTransformedPrompt"])
+
     def test_cli_garbage_input_exits_zero(self):
         r = subprocess.run(
             [sys.executable, str(SCRIPT)],

@@ -29,12 +29,20 @@ MARKER = Path(".easy-helix") / "active"
 
 
 def decide(payload: dict, cwd: str) -> dict:
+    marker = Path(cwd).resolve() / MARKER
     text = payload.get("transformedPrompt") or payload.get("prompt")
     if not isinstance(text, str) or not text:
+        if marker.exists():
+            # Marker present but no prompt field: the hook contract
+            # differs from what this script expects. Say so on stderr
+            # instead of failing silently; stdout stays valid JSON.
+            print("easy-helix trigger reminder: marker present but hook "
+                  "input has no transformedPrompt/prompt text; reminder "
+                  "not injected", file=sys.stderr)
         return {}
     if REMINDER in text:
         return {}
-    if not (Path(cwd) / MARKER).exists():
+    if not marker.exists():
         return {}
     return {"modifiedTransformedPrompt": text + "\n\n" + REMINDER}
 

@@ -99,7 +99,10 @@ text the model must remember. A hook can repeat it deterministically
 on every user message, but only while a plan is actually in progress:
 the skill writes `.easy-helix/active` in the repo root at Implement
 and deletes it when the work closes, and the hook stays silent
-without that marker, so unrelated sessions get no noise.
+without that marker, so unrelated sessions get no noise. If a session
+dies before cleanup, the marker goes stale and every later session in
+that repo gets the reminder; deleting `.easy-helix/active` by hand is
+the fix, and the reminder text names the file so the cause is obvious.
 
 The reminder is one line appended to the message the model sees:
 
