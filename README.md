@@ -2,7 +2,64 @@
 
 [Chinese version](README_zh.md)
 
-Agent Skills by Wei Sun — a shelf of on-demand skills for coding agents. Each skill is a folder with a `SKILL.md`; only its name and description sit in context, and the body loads when the description matches the task. Pick the ones you need, skip the rest.
+On-demand skills for coding agents, by Wei Sun — a public shelf of 15
+skills for **GitHub Copilot, Claude Code, and OpenCode**, on Windows,
+macOS, and Linux. Each skill is a folder with a `SKILL.md`; only its
+name and description sit in the agent's context, and the body loads
+when the description matches the task. Install the whole shelf or
+pick the ones you need — unused skills cost almost nothing.
+
+The flagship is **[easy-helix](skills/easy-helix/)**, a ticket-to-plan
+workflow for large structural changes: the agent reads the ticket and
+repo first and does the homework, the human grades at two gates
+instead of being interrogated, then implementation and verification
+follow. Around it sit tracker adapters (Jira, GitHub Issues), a TODO
+skill, and adapted community skills for research, review, handoff,
+and verification discipline. Adapted skills keep their upstream
+attribution; originals are marked in the table below.
+
+![easy-helix agentic loop](skills/easy-helix/diagrams/easy-helix-loop.svg)
+
+The easy-helix loop: the agent works the pipeline, the human confirms at Gate 1 and approves the plan at Gate 2; a failed verify loops back to Plan, a change request loops back to Gather.
+
+## Quick start
+
+New here? Start with three, add the rest as needed:
+
+```bash
+python install.py --skill easy-helix --skill todo --skill verification-before-completion
+```
+
+Then, in your agent:
+
+- `run easy-helix on PROJ-123` — start the ticket-to-plan workflow
+  (needs the `jira` or `github-issues` skill for ticket access, or
+  paste the ticket text)
+- `add this to my todo` — the todo skill tracks it in `TODO.md`
+- `verify before you say done` — verification-before-completion
+  demands evidence, not claims
+
+Add more as needed, for example `use doc-probe` (probe requirements
+before work) or `use handoff` (compact this session for a fresh
+agent) after installing those skills.
+
+## How skills trigger
+
+You rarely invoke a skill by name. The agent sees every installed
+skill's name and description and loads the body when the task
+matches — ask for a handoff and `handoff` loads; start a structural
+change and `easy-helix` offers itself. Naming a skill explicitly
+always works and counts as confirmation.
+
+Heavy or side-effecting skills (deep-research, handoff,
+improve-codebase-architecture, ponytail-review, ponytail-debt,
+requesting-code-review, easy-helix) stay visible to the agent but
+confirm with you before running — they are never hidden from the
+agent, because a skill the model cannot see is a skill it will never
+use. `jira` and `github-issues` are tracker adapters for the same
+role: install the one your context uses (or both), with `todo` as
+the local fallback. Their writes (comment, state change, create) need
+explicit approval and are verified by reading back.
 
 ## Install
 
@@ -70,10 +127,20 @@ the plan, `--dest PATH` installs into a single custom directory. Destinations: C
 `~/.copilot/skills`, Claude Code `~/.claude/skills`, OpenCode `~/.config/opencode/skills`.
 The lock file in each destination records the commit actually installed.
 
+### Update / uninstall
+
+Update by re-running the installer: it shows the latest main commit
+and what will change, and installs only after you confirm (the lock
+file in each destination records the commit you actually have).
+`npx skills update` does the same for npx installs. To uninstall,
+delete the skill folders from the destination directory — there is
+no registry or daemon to clean up.
+
 ## Skills
 
 | Skill | What it does | Origin |
 |---|---|---|
+| [easy-helix](skills/easy-helix/) | Ticket-to-plan workflow for large, structural changes: the agent reads the ticket and repo first, the human confirms at Gate 1 and reviews the plan at Gate 2, then implementation and verification. Continuing project; real-ticket trial in progress. Confirm before running. | Original |
 | [skill-discovery-first](skills/skill-discovery-first/SKILL.md) | When no installed skill fits, search the catalog and the ecosystem and adapt before building from scratch; audit source files before publishing a skill to a public repo. | Original |
 | [doc-probe](skills/doc-probe/SKILL.md) | Probe understanding or requirements in frontier rounds of questions, each with the agent's recommended answer — for learning acceptance and pre-work requirement clarification. | Adapted from mattpocock/skills (MIT) |
 | [handoff](skills/handoff/SKILL.md) | Compact the current session into a handoff document a fresh agent can pick up: state with evidence, decisions, open questions, next step, skills to load next. | Adapted from mattpocock/skills (MIT) |
@@ -88,13 +155,6 @@ The lock file in each destination records the commit actually installed.
 | [todo](skills/todo/SKILL.md) | Two-layer TODO.md files (global and per-repo) as the single source of what is next, with a small script to read, add, and tick off. | Original |
 | [jira](skills/jira/SKILL.md) | Tracker adapter: read, comment on, transition, and create Jira issues via the public REST API, through bundled scripts so the token stays out of the agent context. Credentials from environment variables or a per-user file; writes need explicit approval and are verified by reading back. | Original |
 | [github-issues](skills/github-issues/SKILL.md) | Tracker adapter: read, comment on, close or reopen, and create GitHub issues via the `gh` CLI or REST API, with the same write discipline. | Original |
-| [easy-helix](skills/easy-helix/SKILL.md) | Ticket-to-plan workflow for large, structural changes: the agent reads the ticket and repo first, the human confirms at Gate 1 and reviews the plan at Gate 2, then implementation and verification. Continuing project; real-ticket trial in progress. Confirm before running. | Original |
-
-Heavy or side-effecting skills (deep-research, handoff, improve-codebase-architecture,
-ponytail-review, ponytail-debt, requesting-code-review, easy-helix) stay visible to the agent but
-confirm with the user before running; naming one explicitly counts as confirmation.
-`jira` and `github-issues` are tracker adapters for the same role — install the one your
-context uses (or both; the workflow picks per context), with `todo` as the local fallback.
 
 `index.json` is the machine-readable registry (name, description, path, version) for tools that want to discover skills without scraping the README.
 

@@ -1,8 +1,58 @@
 # agents-skills
 
-[English](README.md)
+[English version](README.md)
 
-Wei Sun 的 Agent Skills 货架：给 coding agent 用的按需加载 skill。每个 skill 是一个文件夹加一份 `SKILL.md`；常驻上下文的只有 name 和 description，正文在 description 命中任务时才加载。挑需要的装，不用整库搬。
+给 coding agent 的按需 skill 货架，Wei Sun 维护——15 个 skill，
+支持 **GitHub Copilot、Claude Code、OpenCode**，Windows / macOS /
+Linux 通用。每个 skill 是一个带 `SKILL.md` 的文件夹；只有名字和
+描述常驻 agent 的 context，正文在描述匹配任务时才加载。整架装
+或挑需要的装都行，没用到的 skill 几乎不花 context。
+
+旗舰是 **[easy-helix](skills/easy-helix/)**：大型结构性改动的
+ticket-to-plan 流程——agent 先读 ticket 和仓库做作业，人只在
+两个 Gate 批改、不被盘问，然后实现与验证。周围是 tracker
+adapter（Jira、GitHub Issues）、todo skill，以及改编自社区的
+调研、评审、交接、验证纪律 skill。改编的保留上游归属，原创的
+在下表标明。
+
+![easy-helix agent loop](skills/easy-helix/diagrams/easy-helix-loop.svg)
+
+easy-helix 循环：agent 跑流水线，人在 Gate 1 确认、Gate 2 批计划；验证失败回 Plan，变更请求回 Gather。
+
+## 快速开始
+
+第一次来先装三个，需要再加：
+
+```bash
+python install.py --skill easy-helix --skill todo --skill verification-before-completion
+```
+
+然后在 agent 里：
+
+- `run easy-helix on PROJ-123` — 启动 ticket-to-plan 流程
+  （读 ticket 需要 `jira` 或 `github-issues` skill，或直接粘贴
+  ticket 文本）
+- `add this to my todo` — todo skill 记进 `TODO.md`
+- `verify before you say done` — verification-before-completion
+  要证据，不要口头宣称
+
+需要再加，比如装了之后 `use doc-probe`（动手前追问需求）或
+`use handoff`（把当前会话压缩成交接文档）。
+
+## skill 怎么触发
+
+很少需要点名调用。Agent 看得到每个已装 skill 的名字和描述，
+任务匹配时自动加载正文——说要交接，`handoff` 就加载；开始
+结构性改动，`easy-helix` 会自己站出来。明确点名永远有效，
+且视为已确认。
+
+重流程或有副作用的 skill（deep-research、handoff、
+improve-codebase-architecture、ponytail-review、ponytail-debt、
+requesting-code-review、easy-helix）对 agent 保持可见，但运行前
+先与你确认——绝不把 skill 藏起来，模型看不见的 skill 永远
+不会被用。`jira` 和 `github-issues` 是同一角色的 tracker
+adapter：装你环境用的那个（或都装），`todo` 作本地兜底。
+它们的写操作（评论、状态变更、建单）须明确批准、写后读回验证。
 
 ## 安装
 
@@ -68,10 +118,18 @@ python install.py --yes             # 跳过确认提示
 Copilot `~/.copilot/skills`、Claude Code `~/.claude/skills`、
 OpenCode `~/.config/opencode/skills`。每个目标目录的 lock 文件记录实际装的 commit。
 
+### 更新 / 卸载
+
+更新就是重跑 installer：它会显示最新 main commit 和将要改的
+内容，你确认后才装（每个目标目录的 lock 文件记录实际装的
+commit）。npx 安装用 `npx skills update`。卸载把 skill 文件夹
+从目标目录删掉即可——没有注册表或守护进程要清理。
+
 ## Skill 清单
 
 | Skill | 做什么 | 来源 |
 |---|---|---|
+| [easy-helix](skills/easy-helix/) | 大型结构性改动的 ticket-to-plan 流程：agent 先读 ticket 和仓库，人只在 Gate 1 确认结论、Gate 2 审计划，然后实现与验证。持续演进项目，真实 ticket 试跑进行中。运行前先确认。 | 原创 |
 | [skill-discovery-first](skills/skill-discovery-first/SKILL.md) | 没有现成 skill 适配新任务时，先查已装目录和生态、改编现成的，再考虑从零写；skill 发布到公仓前先审计源文件。 | 原创 |
 | [doc-probe](skills/doc-probe/SKILL.md) | 追问到底：沿理解前沿一轮轮发问、每题附推荐理解，用于学习验收和动手前的需求澄清。 | 改编自 mattpocock/skills（MIT） |
 | [handoff](skills/handoff/SKILL.md) | 交接：把当前会话压缩成交接文档——带证据的现状、决定、未决问题、下一步、下一个会话该加载的 skill。 | 改编自 mattpocock/skills（MIT） |
@@ -86,12 +144,6 @@ OpenCode `~/.config/opencode/skills`。每个目标目录的 lock 文件记录�
 | [todo](skills/todo/SKILL.md) | 两层 TODO.md（全局 + 每仓）作“下一步做什么”的单一事实源，附小脚本读、加、勾销。 | 原创 |
 | [jira](skills/jira/SKILL.md) | tracker adapter：经公开 REST API 读 Jira issue、加评论、流转状态、建单，调用自带 scripts，token 不进 agent context。凭证走环境变量或 per-user 文件；写操作须明确批准、写后读回验证。 | 原创 |
 | [github-issues](skills/github-issues/SKILL.md) | tracker adapter：经 `gh` CLI 或 REST API 读 GitHub issue、加评论、关单/重开、建单，写操作纪律同上。 | 原创 |
-| [easy-helix](skills/easy-helix/SKILL.md) | 大型结构性改动的 ticket-to-plan 流程：agent 先读 ticket 和仓库，人只在 Gate 1 确认结论、Gate 2 审计划，然后实现与验证。持续演进项目，真实 ticket 试跑进行中。运行前先确认。 | 原创 |
-
-重流程或有副作用的 skill（deep-research、handoff、improve-codebase-architecture、
-ponytail-review、ponytail-debt、requesting-code-review、easy-helix）对 agent 可见，但运行前先与用户
-确认；用户点名要求运行即视为已确认。`jira` 与 `github-issues` 是同一 tracker 角色的
-两个 adapter——按你的场景装一个（或都装，流程按上下文选），`todo` 是本地兜底。
 
 `index.json` 是机器可读的注册表（name、description、path、version），给不想刮 README 的工具做发现用。
 

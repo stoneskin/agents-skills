@@ -10,6 +10,8 @@ Open work on the shelf skills, mostly easy-helix (the AI SDLC loop). Team and co
 - [ ] Close the loop after Verify, exercised on a real ticket: step 8 "After the PR" exists (CI watch with one fix loop, merge confirmed on the user's word, deploy confirmation, one-time post-deploy check of the Impact alarms) but has not run end-to-end on a real change yet. Keep open until a trial ticket exercises it.
 - [ ] Build the frozen exam set behind the Retrospective gate: past merged changes and historical tickets with the solution hidden, so a change to the skill or its rules must prove it improves outcomes beyond run-to-run variance before it is kept. The gate text is in the skill; the exam set itself is not built yet.
 
+- [ ] Redraw the loop diagram (`skills/easy-helix/diagrams/easy-helix-loop.svg`, moved from private notes 2026-12-19) once trial runs settle the flow: the current version predates Challenges, the After-the-PR step, and the Retrospective.
+
 ## Done
 
 - [x] easy-helix 0.1.2 (2026-12-19): version bump for the session-start hook fix.
