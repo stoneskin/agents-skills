@@ -1,0 +1,52 @@
+# easy-helix
+
+[中文版](README_zh.md)
+
+A ticket-to-plan workflow for coding agents, for large structural
+changes only. The agent does the homework — reads the ticket, the
+repo, and the context, and writes down what it found with sources —
+and the human grades at two gates instead of being interrogated:
+**Gate 1** confirms the agent's conclusions and answers only what
+cannot be derived; **Gate 2** reviews the plan (decisions, impact,
+challenges, options) before any code is written. Then implement,
+verify with evidence, watch CI after the PR, and a short
+retrospective. Small fixes and one-file changes skip the gates
+entirely.
+
+Status: continuing project, real-ticket trials in progress. The open
+work list is the shelf [TODO.md](../../TODO.md); version history is
+in [CHANGELOG.md](CHANGELOG.md).
+
+## Install
+
+From the shelf root:
+
+```bash
+python install.py --skill easy-helix
+```
+
+or all skills to all hosts with `python install.py`. Companions it
+uses when present (none are hard dependencies): `jira` or
+`github-issues` for tickets, `todo` for deferred options,
+`requesting-code-review` for the high-risk second review.
+
+## Optional host hooks
+
+Two deterministic wirings, both optional — the flow works by
+instruction alone. See [references/host-hooks.md](references/host-hooks.md):
+
+- **Session start**: inject open TODO items (and optionally a memory
+  list) at session start (`scripts/session_start.py`).
+- **Mid-work trigger reminder**: while an approved plan is being
+  implemented (`.easy-helix/active` marker present), append a
+  one-line "scope change → re-enter Gate 1/Gate 2" reminder to every
+  user message (OpenCode plugin in `hooks/`, Copilot CLI script in
+  `scripts/trigger_reminder.py`).
+
+## Layout
+
+- `SKILL.md` — the flow itself (the only required file)
+- `references/` — spec/plan templates, AGENTS.md rules, host hooks
+- `scripts/` — preflight check, session-start and trigger-reminder hooks
+- `hooks/` — OpenCode trigger-reminder plugin
+- `tests/` — stdlib unittest for the scripts
