@@ -12,6 +12,10 @@ Agent 做作业——读 ticket、仓库和上下文，把结论连同来源写�
 状态：持续演进项目，真实 ticket 试跑中。待办见货架
 [TODO.md](../../TODO.md)，版本历史见 [CHANGELOG.md](CHANGELOG.md)。
 
+![easy-helix agent loop](diagrams/easy-helix-loop.svg)
+
+循环动画：验证失败 → 回 Plan；变更请求 → 回 Gather；验收通过 → Done。（[动画说明](diagrams/README.md)）
+
 ## 安装
 
 在货架根目录：
@@ -42,4 +46,5 @@ skill（都不是硬依赖）：`jira` 或 `github-issues` 读 ticket，
 - `references/` — spec/plan 模板、AGENTS.md 规则、宿主钩子
 - `scripts/` — preflight 检查、session-start 与触发提醒钩子
 - `hooks/` — OpenCode 触发提醒插件
+- `diagrams/` — 循环动画图
 - `tests/` — 脚本的 stdlib unittest

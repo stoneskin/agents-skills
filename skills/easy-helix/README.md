@@ -17,6 +17,10 @@ Status: continuing project, real-ticket trials in progress. The open
 work list is the shelf [TODO.md](../../TODO.md); version history is
 in [CHANGELOG.md](CHANGELOG.md).
 
+![easy-helix agentic loop](diagrams/easy-helix-loop.svg)
+
+The loop, animated: verify fails → back to Plan; change request → back to Gather; accepted → Done. ([How the animation works](diagrams/README.md))
+
 ## Install
 
 From the shelf root:
@@ -49,4 +53,5 @@ instruction alone. See [references/host-hooks.md](references/host-hooks.md):
 - `references/` — spec/plan templates, AGENTS.md rules, host hooks
 - `scripts/` — preflight check, session-start and trigger-reminder hooks
 - `hooks/` — OpenCode trigger-reminder plugin
+- `diagrams/` — the animated loop diagram
 - `tests/` — stdlib unittest for the scripts
