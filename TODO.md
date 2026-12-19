@@ -9,9 +9,10 @@ Open work on the shelf skills, mostly easy-helix (the AI SDLC loop). Team and co
 - [ ] Compaction drops standing rules: OpenCode auto-compacts long sessions and the summary is lossy — a rule that lives only in memory got dropped and behaviour reverted. Hard rules now live in global instruction files (re-sent every request, so they survive compaction); still open is the verification test: new session, `/compact`, then confirm the standing rule still holds.
 - [ ] Close the loop after Verify, exercised on a real ticket: step 8 "After the PR" exists (CI watch with one fix loop, merge confirmed on the user's word, deploy confirmation, one-time post-deploy check of the Impact alarms) but has not run end-to-end on a real change yet. Keep open until a trial ticket exercises it.
 - [ ] Build the frozen exam set behind the Retrospective gate: past merged changes and historical tickets with the solution hidden, so a change to the skill or its rules must prove it improves outcomes beyond run-to-run variance before it is kept. The gate text is in the skill; the exam set itself is not built yet.
-- [ ] Version bookkeeping: bump the easy-helix version in `index.json` for the session-start hook fix once it merges (deferred as non-urgent).
 
 ## Done
+
+- [x] easy-helix 0.1.2 (2026-12-19): version bump for the session-start hook fix.
 
 - [x] jira skill rebuilt generic (2026-12-18): bundled scripts, env vars or a credentials file, custom CA bundle for TLS-inspecting proxies; live-verified against a real Jira.
 - [x] Eval Loop frozen-exam gate added to easy-helix Step 9 (2026-12-18).
