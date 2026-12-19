@@ -50,7 +50,9 @@ during a structural implementation, the user states a new requirement,
 overturns an earlier decision, or raises an idea outside the approved
 scope, re-run Gate 1 and Gate 2 without waiting to be told. Inside the
 approved scope the agent still decides. A change amends the current
-spec/plan/tasks; no new feature directory.
+spec/plan/tasks; no new feature directory. While implementing, the
+`.easy-helix/active` marker (step 6) lets an optional host hook repeat
+this rule on every user message; see `references/host-hooks.md`.
 
 ## Untrusted input and secrets
 
@@ -210,6 +212,10 @@ means all five are ticked — say which one you did not check.
 
 ### 6. Implement
 
+- Write `.easy-helix/active` in the repo root (one line: the spec dir)
+  when implementation starts, so the optional trigger-reminder hook
+  knows a plan is in progress; delete it when the work closes (step 8
+  merge confirmed, or the work is abandoned). Never commit it.
 - Branch from the latest PR target (`git fetch` first); warn loudly if
 you would be on main or master.
 - Before documenting anything that cites files, check whether the
@@ -248,7 +254,8 @@ locally (pushing the fix is still a hard stop); a second failure stops
 and reports. When the user says it merged, confirm and list the Impact
 alarms/monitors to watch after deploy. When the user says it deployed,
 check each Impact alarm once and report its state with evidence; a
-check you cannot run is "not checked", with the reason.
+check you cannot run is "not checked", with the reason. When the merge
+is confirmed, delete `.easy-helix/active`.
 
 ### 9. Retrospective
 

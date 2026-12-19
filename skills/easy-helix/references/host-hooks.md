@@ -91,6 +91,74 @@ at the time of writing. Options, in order of effort:
    creation and injects the output, following OpenCode's current
    plugin documentation.
 
+## Mid-work trigger reminder (optional)
+
+The flow's mid-work rule — a new requirement, an overturned decision,
+or an idea outside the approved scope re-enters Gate 1/Gate 2 — is
+text the model must remember. A hook can repeat it deterministically
+on every user message, but only while a plan is actually in progress:
+the skill writes `.easy-helix/active` in the repo root at Implement
+and deletes it when the work closes, and the hook stays silent
+without that marker, so unrelated sessions get no noise.
+
+The reminder is one line appended to the message the model sees:
+
+> [easy-helix] An approved plan is in progress (.easy-helix/active).
+> If this message introduces a new requirement, overturns an earlier
+> decision, or goes beyond the approved scope, stop and re-run Gate 1
+> confirmation + Gate 2 mini-plan before acting. Inside the approved
+> scope, decide yourself.
+
+Judging whether a message really is a scope change still belongs to
+the model; the hook guarantees the rule is present and fresh, nothing
+more.
+
+### OpenCode
+
+Copy `hooks/opencode-trigger.js` to `~/.config/opencode/plugins/`
+(global) or `.opencode/plugins/` (project). It uses the stable
+`chat.message` hook: marker present → append the reminder as a text
+part; absent → untouched. Restart OpenCode to load it.
+
+### Copilot CLI
+
+`scripts/trigger_reminder.py` is written for the
+`userPromptTransformed` hook, whose command hooks may return
+`modifiedTransformedPrompt` to rewrite the prompt text the model
+sees. (The `userPromptSubmitted` hook's output is discarded for
+command hooks, so it cannot inject.) Create
+`~/.copilot/hooks/easy-helix-trigger.json`:
+
+```json
+{
+  "version": 1,
+  "hooks": {
+    "userPromptTransformed": [
+      {
+        "type": "command",
+        "powershell": "python \"<path-to>/trigger_reminder.py\"",
+        "bash": "python \"<path-to>/trigger_reminder.py\"",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}
+```
+
+The script reads the hook JSON from stdin, prints one JSON object,
+and always exits 0. Test it before wiring:
+
+```bash
+mkdir -p .easy-helix && echo specs/001-x > .easy-helix/active
+echo '{"cwd": ".", "transformedPrompt": "also change the API"}' \
+  | python scripts/trigger_reminder.py
+rm .easy-helix/active
+```
+
+Not yet verified on a real Copilot CLI install — confirm the appended
+line reaches the model on your version before relying on it; the
+text rule remains the fallback.
+
 ## Removing the hook
 
 Delete the JSON entry (or the plugin). The script itself is inert

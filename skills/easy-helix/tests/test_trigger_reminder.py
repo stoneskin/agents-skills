@@ -1,0 +1,75 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "trigger_reminder.py"
+sys.path.insert(0, str(SCRIPT.parent))
+import trigger_reminder as tr
+
+
+class DecideTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.cwd = self.tmp.name
+
+    def mark(self):
+        marker = Path(self.cwd) / ".easy-helix" / "active"
+        marker.parent.mkdir(parents=True)
+        marker.write_text("specs/001-x\n", encoding="utf-8")
+
+    def test_no_marker_leaves_prompt_untouched(self):
+        self.assertEqual(tr.decide({"transformedPrompt": "hi"}, self.cwd), {})
+
+    def test_marker_appends_reminder(self):
+        self.mark()
+        out = tr.decide({"transformedPrompt": "also change the API"}, self.cwd)
+        self.assertTrue(out["modifiedTransformedPrompt"].startswith("also change the API"))
+        self.assertIn(tr.REMINDER, out["modifiedTransformedPrompt"])
+
+    def test_prompt_fallback_field(self):
+        self.mark()
+        out = tr.decide({"prompt": "hi"}, self.cwd)
+        self.assertIn(tr.REMINDER, out["modifiedTransformedPrompt"])
+
+    def test_no_double_reminder(self):
+        self.mark()
+        text = "hi\n\n" + tr.REMINDER
+        self.assertEqual(tr.decide({"transformedPrompt": text}, self.cwd), {})
+
+    def test_missing_or_bad_text(self):
+        self.mark()
+        self.assertEqual(tr.decide({}, self.cwd), {})
+        self.assertEqual(tr.decide({"transformedPrompt": 42}, self.cwd), {})
+
+
+class CliTests(unittest.TestCase):
+    def run_hook(self, payload, cwd):
+        return subprocess.run(
+            [sys.executable, str(SCRIPT)],
+            input=json.dumps(payload), capture_output=True, text=True,
+            encoding="utf-8", cwd=cwd, timeout=30)
+
+    def test_cli_marker_present(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            marker = Path(tmp) / ".easy-helix" / "active"
+            marker.parent.mkdir(parents=True)
+            marker.write_text("x\n", encoding="utf-8")
+            r = self.run_hook({"cwd": tmp, "transformedPrompt": "new idea"}, tmp)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Gate 1", json.loads(r.stdout)["modifiedTransformedPrompt"])
+
+    def test_cli_garbage_input_exits_zero(self):
+        r = subprocess.run(
+            [sys.executable, str(SCRIPT)],
+            input="not json", capture_output=True, text=True,
+            encoding="utf-8", timeout=30)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout), {})
+
+
+if __name__ == "__main__":
+    unittest.main()
