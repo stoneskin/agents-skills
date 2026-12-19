@@ -11,6 +11,8 @@ Open work on the shelf skills, mostly easy-helix (the AI SDLC loop). Team and co
 - [ ] Build the frozen exam set behind the Retrospective gate: past merged changes and historical tickets with the solution hidden, so a change to the skill or its rules must prove it improves outcomes beyond run-to-run variance before it is kept. The gate text is in the skill; the exam set itself is not built yet.
 - [ ] Version bookkeeping: bump the easy-helix version in `index.json` for the session-start hook fix once it merges (deferred as non-urgent).
 
+- [ ] Redraw the loop diagram (`skills/easy-helix/diagrams/easy-helix-loop.svg`, moved from private notes 2026-12-19) once trial runs settle the flow: the current version predates Challenges, the After-the-PR step, and the Retrospective.
+
 ## Done
 
 - [x] jira skill rebuilt generic (2026-12-18): bundled scripts, env vars or a credentials file, custom CA bundle for TLS-inspecting proxies; live-verified against a real Jira.
