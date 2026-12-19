@@ -18,6 +18,10 @@ skill, and adapted community skills for research, review, handoff,
 and verification discipline. Adapted skills keep their upstream
 attribution; originals are marked in the table below.
 
+![easy-helix agentic loop](skills/easy-helix/diagrams/easy-helix-loop.svg)
+
+The easy-helix loop: the agent works the pipeline, the human confirms at Gate 1 and approves the plan at Gate 2; a failed verify loops back to Plan, a change request loops back to Gather.
+
 ## Quick start
 
 New here? Start with three, add the rest as needed:

@@ -15,6 +15,10 @@ adapter（Jira、GitHub Issues）、todo skill，以及改编自社区的
 调研、评审、交接、验证纪律 skill。改编的保留上游归属，原创的
 在下表标明。
 
+![easy-helix agent loop](skills/easy-helix/diagrams/easy-helix-loop.svg)
+
+easy-helix 循环：agent 跑流水线，人在 Gate 1 确认、Gate 2 批计划；验证失败回 Plan，变更请求回 Gather。
+
 ## 快速开始
 
 第一次来先装三个，需要再加：
