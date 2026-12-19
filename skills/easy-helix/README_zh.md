@@ -1,0 +1,50 @@
+# easy-helix
+
+[English](README.md)
+
+给 coding agent 的 ticket-to-plan 工作流，只用于大型结构性改动。
+Agent 做作业——读 ticket、仓库和上下文，把结论连同来源写下来；
+人只在两个 Gate 批改，不被盘问：**Gate 1** 确认 agent 的结论，
+只回答推导不出来的问题；**Gate 2** 在写任何代码之前审 plan
+（决策、影响、挑战、选项）。之后是实现、带证据验证、PR 后看 CI、
+简短复盘。小修复和单文件改动完全不走 Gate。
+
+状态：持续演进项目，真实 ticket 试跑中。待办见货架
+[TODO.md](../../TODO.md)，版本历史见 [CHANGELOG.md](CHANGELOG.md)。
+
+![easy-helix agentic loop](diagrams/easy-helix-loop.svg)
+
+循环动画：验证失败 → 回 Plan；变更请求 → 回 Gather；验收通过 → Done。（[动画说明](diagrams/README.md)）
+
+## 安装
+
+在货架根目录：
+
+```bash
+python install.py --skill easy-helix
+```
+
+或 `python install.py` 装全部 skill 到全部宿主。会用到的伙伴
+skill（都不是硬依赖）：`jira` 或 `github-issues` 读 ticket，
+`todo` 放延后的选项，`requesting-code-review` 做高风险二审。
+
+## 可选宿主钩子
+
+两处确定性接线，都可选——不接流程靠指令也能跑。见
+[references/host-hooks.md](references/host-hooks.md)：
+
+- **Session start**：会话开始注入未完成的 TODO（可选加记忆列表）
+  （`scripts/session_start.py`）。
+- **中途触发提醒**：已批准 plan 实施期间（`.easy-helix/active`
+  标记存在时），给每条用户消息追加一行"scope 变化 → 重进
+  Gate 1/Gate 2"提醒（OpenCode 插件在 `hooks/`，Copilot CLI
+  脚本是 `scripts/trigger_reminder.py`）。
+
+## 目录
+
+- `SKILL.md` — 流程本体（唯一必需文件）
+- `references/` — spec/plan 模板、AGENTS.md 规则、宿主钩子
+- `scripts/` — preflight 检查、session-start 与触发提醒钩子
+- `hooks/` — OpenCode 触发提醒插件
+- `diagrams/` — 循环动画图
+- `tests/` — 脚本的 stdlib unittest
