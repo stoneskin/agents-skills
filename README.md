@@ -35,8 +35,13 @@ Then, in your agent:
 - `run easy-helix on PROJ-123` — start the ticket-to-plan workflow
   (needs the `jira` or `github-issues` skill for ticket access, or
   paste the ticket text)
-- `use doc-probe` — probe requirements or understanding before work
-- `use handoff` — compact this session for a fresh agent
+- `add this to my todo` — the todo skill tracks it in `TODO.md`
+- `verify before you say done` — verification-before-completion
+  demands evidence, not claims
+
+Add more as needed, for example `use doc-probe` (probe requirements
+before work) or `use handoff` (compact this session for a fresh
+agent) after installing those skills.
 
 ## How skills trigger
 
@@ -53,7 +58,7 @@ confirm with you before running — they are never hidden from the
 agent, because a skill the model cannot see is a skill it will never
 use. `jira` and `github-issues` are tracker adapters for the same
 role: install the one your context uses (or both), with `todo` as
-the local fallback. Their writes (comment, transition, create) need
+the local fallback. Their writes (comment, state change, create) need
 explicit approval and are verified by reading back.
 
 ## Install

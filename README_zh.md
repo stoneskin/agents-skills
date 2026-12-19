@@ -32,8 +32,12 @@ python install.py --skill easy-helix --skill todo --skill verification-before-co
 - `run easy-helix on PROJ-123` — 启动 ticket-to-plan 流程
   （读 ticket 需要 `jira` 或 `github-issues` skill，或直接粘贴
   ticket 文本）
-- `use doc-probe` — 动手前追问需求或理解
-- `use handoff` — 把当前会话压缩成交接文档
+- `add this to my todo` — todo skill 记进 `TODO.md`
+- `verify before you say done` — verification-before-completion
+  要证据，不要口头宣称
+
+需要再加，比如装了之后 `use doc-probe`（动手前追问需求）或
+`use handoff`（把当前会话压缩成交接文档）。
 
 ## skill 怎么触发
 
@@ -48,7 +52,7 @@ requesting-code-review、easy-helix）对 agent 保持可见，但运行前
 先与你确认——绝不把 skill 藏起来，模型看不见的 skill 永远
 不会被用。`jira` 和 `github-issues` 是同一角色的 tracker
 adapter：装你环境用的那个（或都装），`todo` 作本地兜底。
-它们的写操作（评论、流转、建单）须明确批准、写后读回验证。
+它们的写操作（评论、状态变更、建单）须明确批准、写后读回验证。
 
 ## 安装
 
