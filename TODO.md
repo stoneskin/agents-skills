@@ -10,7 +10,20 @@ Open work on the shelf skills, mostly easy-helix (the AI SDLC loop). Team and co
 - [ ] Close the loop after Verify, exercised on a real ticket: step 8 "After the PR" exists (CI watch with one fix loop, merge confirmed on the user's word, deploy confirmation, one-time post-deploy check of the Impact alarms) but has not run end-to-end on a real change yet. Keep open until a trial ticket exercises it.
 - [ ] Build the frozen exam set behind the Retrospective gate: past merged changes and historical tickets with the solution hidden, so a change to the skill or its rules must prove it improves outcomes beyond run-to-run variance before it is kept. The gate text is in the skill; the exam set itself is not built yet.
 
-- [ ] Redraw the loop diagram (`skills/easy-helix/diagrams/easy-helix-loop.svg`, moved from private notes 2026-12-19) once trial runs settle the flow: the current version predates Challenges, the After-the-PR step, and the Retrospective.
+- [ ] Redraw the loop diagram (`skills/easy-helix/diagrams/easy-helix-loop.svg`,
+  moved from private notes 2026-12-19) once trial runs settle the flow.
+  The current version (2026-12-04) predates five additions: Challenges at
+  Gate 2, the After-the-PR step (CI watch, merge confirm, deploy alarm
+  check), the Retrospective with its frozen-eval gate, high-risk second
+  review, and the trigger-reminder hook with its `.easy-helix/active`
+  marker. Redraw plan: keep the layout and the dot's three trips; add a
+  "Challenges x3 + checklist" sub-line inside the Gate 2 box; extend the
+  tail after PR to CI -> Merge -> Deploy check -> Retrospective -> Done,
+  with a dashed CI-fail loop back to Implement mirroring verify-fail ->
+  Plan; add high-risk review and the trigger hook to the Guardrails rail.
+  Edit `diagrams/build_easy_helix_loop.py` and regenerate; do not
+  hand-edit the SVG. Wait for trial data first: if Gate 2's reply shape
+  changes under real use, the diagram changes with it.
 
 ## Done
 

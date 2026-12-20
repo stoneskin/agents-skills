@@ -34,6 +34,13 @@ uses when present (none are hard dependencies): `jira` or
 `github-issues` for tickets, `todo` for deferred options,
 `requesting-code-review` for the high-risk second review.
 
+Two external tools plug in the same optional way (not on this shelf):
+[open-memex](https://github.com/stoneskin/open-memex), a local-first
+memory plugin, feeds the session-start memory list and receives
+Retrospective lessons worth keeping; [graphify](https://github.com/Graphify-Labs/graphify)
+builds a queryable code graph the Gather step can consult (CLI only,
+built on request, never committed). The flow runs without either.
+
 ## Optional host hooks
 
 Two deterministic wirings, both optional — the flow works by
