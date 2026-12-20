@@ -99,7 +99,9 @@ def open_url(req, timeout):
             ctx.verify_flags &= ~strict
         print("note: TLS verification failed with strict checks "
               f"({exc.reason}); retrying with system trust store and "
-              "strict flag cleared (verification still required)",
+              "strict flag cleared (verification still required). "
+              "Behind a TLS-inspecting proxy you can also point "
+              "SSL_CERT_FILE at the proxy root CA bundle.",
               file=sys.stderr)
         return urllib.request.urlopen(req, timeout=timeout, context=ctx)
 

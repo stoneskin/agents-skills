@@ -91,6 +91,13 @@ python install.py
 
 `python` 不在 PATH、但装了 Python launcher 的，用 `py install.py`。
 
+在 TLS 检查型公司代理（Zscaler 之类）后面，Python 可能报
+`CERTIFICATE_VERIFY_FAILED ... Basic Constraints of CA cert not
+marked critical`，而 curl 没事。先让 Python 指向代理根 CA，
+例如 cmd 里：
+`set SSL_CERT_FILE=C:\ZscalerCerts\ZscalerRootCertificate-2048-SHA256.pem`
+（路径按你的机器改），再跑安装器。
+
 ### Python 版 — macOS / Linux
 
 ```bash
