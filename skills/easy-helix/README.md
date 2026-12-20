@@ -2,8 +2,10 @@
 
 [中文版](README_zh.md)
 
-A ticket-to-plan workflow for coding agents, for large structural
-changes only. The agent does the homework — reads the ticket, the
+An agentic SDLC loop for coding agents: ticket to merged PR in one
+loop — gather, confirm, spec, plan, implement, verify, CI,
+retrospective — with feedback loops instead of dead ends. It engages
+for large structural changes only; small fixes skip the gates. The agent does the homework — reads the ticket, the
 repo, and the context, and writes down what it found with sources —
 and the human grades at two gates instead of being interrogated:
 **Gate 1** confirms the agent's conclusions and answers only what
