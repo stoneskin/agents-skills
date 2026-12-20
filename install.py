@@ -30,6 +30,7 @@ import argparse
 import io
 import json
 import shutil
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -96,8 +97,35 @@ def resolve_commit(repo, ref):
             "date": commit["committer"]["date"],
             "title": commit["message"].splitlines()[0],
         }
-    except (urllib.error.URLError, OSError, ValueError, KeyError, IndexError):
+    except (urllib.error.URLError, OSError, ValueError, KeyError,
+            IndexError) as exc:
+        # Never swallow the reason: "could not resolve" with no cause
+        # leaves the user guessing (rate limit? TLS? proxy?).
+        detail = getattr(exc, "code", None)
+        print(f"note: GitHub API resolve failed for {ref}: {exc}"
+              + (f" (HTTP {detail})" if detail else ""), file=sys.stderr)
+        return resolve_via_git(repo, ref)
+
+
+def resolve_via_git(repo, ref):
+    """Fallback: `git ls-remote` needs no API quota. Branch/tag refs
+    only; returns {sha, date: None, title: None} or None."""
+    if not shutil.which("git"):
         return None
+    try:
+        out = subprocess.run(
+            ["git", "ls-remote", f"https://github.com/{repo}.git",
+             f"refs/heads/{ref}", f"refs/tags/{ref}"],
+            capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    for line in out.stdout.splitlines():
+        sha = line.split()[0] if line.split() else ""
+        if len(sha) == 40:
+            print(f"note: resolved {ref} via git ls-remote: {sha[:7]}",
+                  file=sys.stderr)
+            return {"sha": sha, "date": None, "title": None}
+    return None
 
 
 def fetch_remote_catalog(repo, sha):
