@@ -30,6 +30,8 @@ import argparse
 import io
 import json
 import shutil
+import ssl
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -75,6 +77,35 @@ def parse_frontmatter(text):
     return None  # no closing ---
 
 
+def open_url(req, timeout):
+    """urlopen with one retry for TLS-inspecting proxies.
+
+    Behind a corporate proxy (e.g. Zscaler) the intercepting root CA
+    sits in the OS trust store but may lack the critical Basic
+    Constraints extension Python 3.13+ strict verification demands
+    (CERTIFICATE_VERIFY_FAILED: Basic Constraints of CA cert not
+    marked critical), while curl/schannel accept it. On that specific
+    failure, retry with the system default context and only the
+    strict flag cleared; certificate verification stays required.
+    """
+    try:
+        return urllib.request.urlopen(req, timeout=timeout)
+    except urllib.error.URLError as exc:
+        if not isinstance(exc.reason, ssl.SSLCertVerificationError):
+            raise
+        ctx = ssl.create_default_context()
+        strict = getattr(ssl, "VERIFY_X509_STRICT", 0)
+        if strict:
+            ctx.verify_flags &= ~strict
+        print("note: TLS verification failed with strict checks "
+              f"({exc.reason}); retrying with system trust store and "
+              "strict flag cleared (verification still required). "
+              "Behind a TLS-inspecting proxy you can also point "
+              "SSL_CERT_FILE at the proxy root CA bundle.",
+              file=sys.stderr)
+        return urllib.request.urlopen(req, timeout=timeout, context=ctx)
+
+
 def resolve_commit(repo, ref):
     """Resolve ref to {sha, date, title} via the GitHub API (no token).
 
@@ -88,7 +119,7 @@ def resolve_commit(repo, ref):
         "User-Agent": "agents-skills-installer",
     })
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with open_url(req, timeout=30) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         commit = data["commit"]
         return {
@@ -96,15 +127,42 @@ def resolve_commit(repo, ref):
             "date": commit["committer"]["date"],
             "title": commit["message"].splitlines()[0],
         }
-    except (urllib.error.URLError, OSError, ValueError, KeyError, IndexError):
+    except (urllib.error.URLError, OSError, ValueError, KeyError,
+            IndexError) as exc:
+        # Never swallow the reason: "could not resolve" with no cause
+        # leaves the user guessing (rate limit? TLS? proxy?).
+        detail = getattr(exc, "code", None)
+        print(f"note: GitHub API resolve failed for {ref}: {exc}"
+              + (f" (HTTP {detail})" if detail else ""), file=sys.stderr)
+        return resolve_via_git(repo, ref)
+
+
+def resolve_via_git(repo, ref):
+    """Fallback: `git ls-remote` needs no API quota. Branch/tag refs
+    only; returns {sha, date: None, title: None} or None."""
+    if not shutil.which("git"):
         return None
+    try:
+        out = subprocess.run(
+            ["git", "ls-remote", f"https://github.com/{repo}.git",
+             f"refs/heads/{ref}", f"refs/tags/{ref}"],
+            capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    for line in out.stdout.splitlines():
+        sha = line.split()[0] if line.split() else ""
+        if len(sha) == 40:
+            print(f"note: resolved {ref} via git ls-remote: {sha[:7]}",
+                  file=sys.stderr)
+            return {"sha": sha, "date": None, "title": None}
+    return None
 
 
 def fetch_remote_catalog(repo, sha):
     """Fetch index.json at sha (for the pre-confirm skill list)."""
     url = f"https://raw.githubusercontent.com/{repo}/{sha}/index.json"
     try:
-        with urllib.request.urlopen(url, timeout=30) as resp:
+        with open_url(url, timeout=30) as resp:
             catalog = json.loads(resp.read().decode("utf-8"))
     except (urllib.error.URLError, OSError, ValueError) as exc:
         sys.exit(f"error: could not fetch shelf catalog ({exc}); "
@@ -117,7 +175,7 @@ def fetch_shelf(repo, sha):
     url = f"https://codeload.github.com/{repo}/tar.gz/{sha}"
     print(f"Downloading {url}")
     try:
-        with urllib.request.urlopen(url, timeout=60) as resp:
+        with open_url(url, timeout=60) as resp:
             data = resp.read()
     except (urllib.error.URLError, OSError) as exc:
         sys.exit(f"error: download failed ({exc}); nothing was installed.")

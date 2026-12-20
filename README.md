@@ -99,6 +99,24 @@ python install.py
 
 If `python` is not on PATH but the Python launcher is, use `py install.py` instead.
 
+Behind a TLS-inspecting corporate proxy (Zscaler and similar), Python
+may fail with `CERTIFICATE_VERIFY_FAILED ... Basic Constraints of CA
+cert not marked critical` while curl works. Point Python at the proxy
+root CA bundle first (adjust the path to your machine), then run the
+installer again:
+
+```bat
+:: cmd
+set SSL_CERT_FILE=C:\ZscalerCerts\ZscalerRootCertificate-2048-SHA256.pem
+python install.py
+```
+
+```powershell
+# PowerShell
+$env:SSL_CERT_FILE = "C:\ZscalerCerts\ZscalerRootCertificate-2048-SHA256.pem"
+python install.py
+```
+
 ### Python installer — macOS / Linux
 
 ```bash
