@@ -9,11 +9,14 @@ name and description sit in the agent's context, and the body loads
 when the description matches the task. Install the whole shelf or
 pick the ones you need — unused skills cost almost nothing.
 
-The flagship is **[easy-helix](skills/easy-helix/)**, a ticket-to-plan
-workflow for large structural changes: the agent reads the ticket and
-repo first and does the homework, the human grades at two gates
-instead of being interrogated, then implementation and verification
-follow. Around it sit tracker adapters (Jira, GitHub Issues), a TODO
+The flagship is **[easy-helix](skills/easy-helix/)**, an agentic
+SDLC loop for coding agents: ticket to merged PR in one loop —
+gather, confirm, spec, plan, implement, verify, CI, retrospective —
+with the agent doing the homework and the human deciding — start
+the work, grade at two gates, approve the merge, accept or send
+back at the end — instead of being interrogated along the way, and failed verification or a change
+request looping back instead of ending the run. It engages for large
+structural changes; small fixes skip the gates entirely. Around it sit tracker adapters (Jira, GitHub Issues), a TODO
 skill, and adapted community skills for research, review, handoff,
 and verification discipline. Adapted skills keep their upstream
 attribution; originals are marked in the table below.
@@ -32,7 +35,7 @@ python install.py --skill easy-helix --skill todo --skill verification-before-co
 
 Then, in your agent:
 
-- `run easy-helix on PROJ-123` — start the ticket-to-plan workflow
+- `run easy-helix on PROJ-123` — start the SDLC loop on a ticket
   (needs the `jira` or `github-issues` skill for ticket access, or
   paste the ticket text)
 - `add this to my todo` — the todo skill tracks it in `TODO.md`
@@ -158,7 +161,7 @@ no registry or daemon to clean up.
 
 | Skill | What it does | Origin |
 |---|---|---|
-| [easy-helix](skills/easy-helix/) | Ticket-to-plan workflow for large, structural changes: the agent reads the ticket and repo first, the human confirms at Gate 1 and reviews the plan at Gate 2, then implementation and verification. Continuing project; real-ticket trial in progress. Confirm before running. | Original |
+| [easy-helix](skills/easy-helix/) | Agentic SDLC loop: ticket to merged PR — gather, confirm, spec, plan, implement, verify, CI, retrospective; the agent does the homework; the human decides at the gates, the merge, and acceptance. Large structural changes only. Continuing project; real-ticket trial in progress. Confirm before running. | Original |
 | [skill-discovery-first](skills/skill-discovery-first/SKILL.md) | When no installed skill fits, search the catalog and the ecosystem and adapt before building from scratch; audit source files before publishing a skill to a public repo. | Original |
 | [doc-probe](skills/doc-probe/SKILL.md) | Probe understanding or requirements in frontier rounds of questions, each with the agent's recommended answer — for learning acceptance and pre-work requirement clarification. | Adapted from mattpocock/skills (MIT) |
 | [handoff](skills/handoff/SKILL.md) | Compact the current session into a handoff document a fresh agent can pick up: state with evidence, decisions, open questions, next step, skills to load next. | Adapted from mattpocock/skills (MIT) |

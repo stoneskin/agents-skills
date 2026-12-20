@@ -2,9 +2,13 @@
 
 [English](README.md)
 
-给 coding agent 的 ticket-to-plan 工作流，只用于大型结构性改动。
+给 coding agent 的 agentic SDLC loop：从 ticket 到 merge 的 PR
+一个循环走完——gather、confirm、spec、plan、implement、verify、
+CI、复盘——失败回环，不走死胡同。只对大型结构性改动启用，
+小修复不走 Gate。
 Agent 做作业——读 ticket、仓库和上下文，把结论连同来源写下来；
-人只在两个 Gate 批改，不被盘问：**Gate 1** 确认 agent 的结论，
+人做决定，不被盘问：启动、两个 Gate 批改、批准 merge、
+最后验收或打回。**Gate 1** 确认 agent 的结论，
 只回答推导不出来的问题；**Gate 2** 在写任何代码之前审 plan
 （决策、影响、挑战、选项）。之后是实现、带证据验证、PR 后看 CI、
 简短复盘。小修复和单文件改动完全不走 Gate。
