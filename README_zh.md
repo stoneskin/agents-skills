@@ -11,7 +11,8 @@ Linux 通用。每个 skill 是一个带 `SKILL.md` 的文件夹；只有名字�
 旗舰是 **[easy-helix](skills/easy-helix/)**：给 coding agent 的
 agentic SDLC loop——从 ticket 到 merge 的 PR 一个循环走完：
 gather、confirm、spec、plan、implement、verify、CI、复盘；
-agent 做作业，人只在两个 Gate 批改、不被盘问；验证失败或变更
+agent 做作业，人做决定——启动、两个 Gate 批改、批准 merge、
+最后验收或打回——而不是一路被盘问；验证失败或变更
 请求回环重跑，不终止。只对大型结构性改动启用，小修复完全
 不走 Gate。周围是 tracker
 adapter（Jira、GitHub Issues）、todo skill，以及改编自社区的
@@ -149,7 +150,7 @@ commit）。npx 安装用 `npx skills update`。卸载把 skill 文件夹
 
 | Skill | 做什么 | 来源 |
 |---|---|---|
-| [easy-helix](skills/easy-helix/) | Agentic SDLC loop：ticket 到 merge 的 PR 一个循环——gather、confirm、spec、plan、implement、verify、CI、复盘；agent 做作业，人只在 Gate 1 确认结论、Gate 2 审计划。只对大型结构性改动启用。持续演进项目，真实 ticket 试跑进行中。运行前先确认。 | 原创 |
+| [easy-helix](skills/easy-helix/) | Agentic SDLC loop：ticket 到 merge 的 PR 一个循环——gather、confirm、spec、plan、implement、verify、CI、复盘；agent 做作业，人做决定：Gate 1 确认结论、Gate 2 审计划、批准 merge、最后验收。只对大型结构性改动启用。持续演进项目，真实 ticket 试跑进行中。运行前先确认。 | 原创 |
 | [skill-discovery-first](skills/skill-discovery-first/SKILL.md) | 没有现成 skill 适配新任务时，先查已装目录和生态、改编现成的，再考虑从零写；skill 发布到公仓前先审计源文件。 | 原创 |
 | [doc-probe](skills/doc-probe/SKILL.md) | 追问到底：沿理解前沿一轮轮发问、每题附推荐理解，用于学习验收和动手前的需求澄清。 | 改编自 mattpocock/skills（MIT） |
 | [handoff](skills/handoff/SKILL.md) | 交接：把当前会话压缩成交接文档——带证据的现状、决定、未决问题、下一步、下一个会话该加载的 skill。 | 改编自 mattpocock/skills（MIT） |

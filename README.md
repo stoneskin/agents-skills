@@ -12,8 +12,9 @@ pick the ones you need — unused skills cost almost nothing.
 The flagship is **[easy-helix](skills/easy-helix/)**, an agentic
 SDLC loop for coding agents: ticket to merged PR in one loop —
 gather, confirm, spec, plan, implement, verify, CI, retrospective —
-with the agent doing the homework, the human grading at two gates
-instead of being interrogated, and failed verification or a change
+with the agent doing the homework and the human deciding — start
+the work, grade at two gates, approve the merge, accept or send
+back at the end — instead of being interrogated along the way, and failed verification or a change
 request looping back instead of ending the run. It engages for large
 structural changes; small fixes skip the gates entirely. Around it sit tracker adapters (Jira, GitHub Issues), a TODO
 skill, and adapted community skills for research, review, handoff,
@@ -160,7 +161,7 @@ no registry or daemon to clean up.
 
 | Skill | What it does | Origin |
 |---|---|---|
-| [easy-helix](skills/easy-helix/) | Agentic SDLC loop: ticket to merged PR — gather, confirm, spec, plan, implement, verify, CI, retrospective; the agent does the homework, the human grades at Gate 1 and Gate 2. Large structural changes only. Continuing project; real-ticket trial in progress. Confirm before running. | Original |
+| [easy-helix](skills/easy-helix/) | Agentic SDLC loop: ticket to merged PR — gather, confirm, spec, plan, implement, verify, CI, retrospective; the agent does the homework; the human decides at the gates, the merge, and acceptance. Large structural changes only. Continuing project; real-ticket trial in progress. Confirm before running. | Original |
 | [skill-discovery-first](skills/skill-discovery-first/SKILL.md) | When no installed skill fits, search the catalog and the ecosystem and adapt before building from scratch; audit source files before publishing a skill to a public repo. | Original |
 | [doc-probe](skills/doc-probe/SKILL.md) | Probe understanding or requirements in frontier rounds of questions, each with the agent's recommended answer — for learning acceptance and pre-work requirement clarification. | Adapted from mattpocock/skills (MIT) |
 | [handoff](skills/handoff/SKILL.md) | Compact the current session into a handoff document a fresh agent can pick up: state with evidence, decisions, open questions, next step, skills to load next. | Adapted from mattpocock/skills (MIT) |
