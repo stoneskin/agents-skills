@@ -28,6 +28,13 @@ python install.py --skill easy-helix
 skill（都不是硬依赖）：`jira` 或 `github-issues` 读 ticket，
 `todo` 放延后的选项，`requesting-code-review` 做高风险二审。
 
+两个外部工具以同样方式可选接入（不在本货架上）：
+[open-memex](https://github.com/stoneskin/open-memex) 本地优先的
+记忆插件，给 session-start 供记忆列表、收 Retrospective 里值得
+留的教训；[graphify](https://github.com/safishamsi/graphify) 建
+可查询的代码图谱供 Gather 步参考（只用 CLI、按需建、永不提交）。
+两个都没有流程照样跑。
+
 ## 可选宿主钩子
 
 两处确定性接线，都可选——不接流程靠指令也能跑。见
