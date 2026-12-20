@@ -1,6 +1,6 @@
 # agents-skills
 
-[English version](README.md)
+[English version](README.md) · [在线文档](https://stoneskin.github.io/agents-skills/)
 
 给 coding agent 的按需 skill 货架，Wei Sun 维护——15 个 skill，
 支持 **GitHub Copilot、Claude Code、OpenCode**，Windows / macOS /

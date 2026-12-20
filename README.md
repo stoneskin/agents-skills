@@ -1,6 +1,6 @@
 # agents-skills
 
-[Chinese version](README_zh.md)
+[Chinese version](README_zh.md) · [Rendered docs](https://stoneskin.github.io/agents-skills/)
 
 On-demand skills for coding agents, by Wei Sun — a public shelf of 15
 skills for **GitHub Copilot, Claude Code, and OpenCode**, on Windows,
