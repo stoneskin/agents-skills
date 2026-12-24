@@ -91,7 +91,7 @@
       "name": "easy-helix",
       "description": "Agentic SDLC loop for coding agents: ticket to merged PR — gather, confirm, spec, plan, implement, verify, CI, retrospective; the agent does the homework, the human decides at the gates, the merge, and acceptance. Large structural changes only. Continuing project; real-ticket trial in progress.",
       "path": "skills/easy-helix",
-      "version": "0.1.3"
+      "version": "0.1.4"
     }
   ]
 }

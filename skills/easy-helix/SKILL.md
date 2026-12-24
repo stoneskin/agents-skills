@@ -132,7 +132,17 @@ instead of starting over.
 
 ### 2. Gate 1: one confirm message
 
-Send one message, nothing else first:
+Send one message, nothing else first. It opens with the goal
+restatement, before any plan content — understanding is confirmed
+before approach, because a polished plan for the wrong problem is
+the most expensive rework:
+
+- **Goal restatement** (your own words, not the ticket's): the core
+goal; the real problem underneath it; implicit needs and
+constraints nobody wrote down; where the description is ambiguous,
+contradictory, or missing information. If a better reading of the
+goal exists, say so here. The user corrects this block first;
+`Y` confirms it together with A and C.
 
 - **A. What I read** (numbered): problem and outcome, actors, scope
 in/out, acceptance, constraints, deadline. Each row ends with

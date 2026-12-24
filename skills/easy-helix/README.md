@@ -10,8 +10,10 @@ repo, and the context, and writes down what it found with sources —
 and the human decides instead of being interrogated: start the
 work, grade at two gates, approve the merge, accept or send back
 at the end:
-**Gate 1** confirms the agent's conclusions and answers only what
-cannot be derived; **Gate 2** reviews the plan (decisions, impact,
+**Gate 1** opens with the agent restating the goal in its own
+words (core goal, real problem, implicit constraints, ambiguity),
+then confirms its conclusions and answers only what cannot be
+derived; **Gate 2** reviews the plan (decisions, impact,
 challenges, options) before any code is written. Then implement,
 verify with evidence, watch CI after the PR, and a short
 retrospective. Small fixes and one-file changes skip the gates
