@@ -25,11 +25,26 @@ easy-helix 循环：agent 跑流水线，人在 Gate 1 确认、Gate 2 批计划
 
 ## 快速开始
 
-第一次来先装三个，需要再加：
+第一次来先装三个，需要再加。installer 在这个仓库里，先下载再跑——
+整块复制：
 
-```bash
+Windows PowerShell：
+
+```powershell
+curl.exe -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
 python install.py --skill easy-helix --skill todo --skill verification-before-completion
 ```
+
+macOS / Linux：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py -o install.py
+python3 install.py --skill easy-helix --skill todo --skill verification-before-completion
+```
+
+（已经 clone 了这个仓库？跳过下载，在仓库根目录跑第二行。全部选项、
+npx 路线、公司代理注意事项见下面[安装](#安装)节——一台机器只用一种
+装法，不要两种都跑。）
 
 然后在 agent 里：
 
@@ -70,6 +85,21 @@ npx skills add stoneskin/agents-skills
 ```
 
 按提示挑 skill、挑目标 agent、挑安装范围（项目级或全局）。之后用 `npx skills update` 更新。
+
+跑之前知道三件事：
+
+- **安装范围默认是项目级。** 要全局装加 `-g`：
+  `npx skills add stoneskin/agents-skills --skill easy-helix -g`。
+  全局装进 `~/.agents/skills`，再 symlink 到各个 agent。
+- **安全扫描提示。** skills.sh 会扫每个 skill；带脚本或宿主 hook 的
+  （easy-helix 两样都有：preflight 脚本和 session/trigger hook）
+  会被 Snyk 标 Medium。那是扫描器看到可执行代码，不是针对这个仓库的
+  发现——看一眼链接的报告，确认后选 Yes 继续。
+- **一台机器只用一种装法。** Python installer 把 skill 拷贝进各宿主
+  自己的目录；npx 在 `~/.agents/skills` 留一份再 symlink。两种都跑
+  会留下同一 skill 的两份拷贝，agent 加载哪份看宿主——更新落在一份上、
+  agent 读的是另一份。换装法前先删旧拷贝（看各宿主的 skill 目录是
+  symlink 还是实体文件夹、`SKILL.md` 是哪个版本）。
 
 ### Python 版 — Windows PowerShell
 

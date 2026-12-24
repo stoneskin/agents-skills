@@ -28,7 +28,12 @@ Agent 做作业——读 ticket、仓库和上下文，把结论连同来源写�
 python install.py --skill easy-helix
 ```
 
-或 `python install.py` 装全部 skill 到全部宿主。会用到的伙伴
+或 `python install.py` 装全部 skill 到全部宿主。有 Node 也可以
+`npx skills add stoneskin/agents-skills --skill easy-helix -g`
+（`-g` 是全局，默认范围是当前项目；这个 skill 带脚本和 hook，
+会弹 Medium 安全扫描提示，看一眼报告后继续）。一台机器只用一种
+装法：两种混用会留下两份拷贝，宿主可能加载旧的那份。细节见货架
+README 的安装节。会用到的伙伴
 skill（都不是硬依赖）：`jira` 或 `github-issues` 读 ticket，
 `todo` 放延后的选项，`requesting-code-review` 做高风险二审。
 

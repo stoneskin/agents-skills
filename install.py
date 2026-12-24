@@ -352,6 +352,14 @@ def main(argv=None):
     installed = [{"name": name,
                   "version": catalog[name].get("version"),
                   "path": catalog[name]["path"]} for name in names]
+    npx_root = Path.home() / ".agents" / "skills"
+    dupes = [name for name in names if (npx_root / name).exists()]
+    if dupes:
+        print(f"warning: {', '.join(dupes)} also present under "
+              f"{npx_root} (npx skills install). Two copies of the same "
+              "skill can leave a host loading the stale one; remove the "
+              "copy you do not use.", file=sys.stderr)
+
     failures = []
     for host, dest in dests:
         try:
@@ -359,7 +367,9 @@ def main(argv=None):
             for name in names:
                 src = shelf_root / catalog[name]["path"]
                 target = dest / name
-                if target.exists():
+                if target.is_symlink():
+                    target.unlink()
+                elif target.exists():
                     shutil.rmtree(target)
                 shutil.copytree(src, target)
             lock = {
