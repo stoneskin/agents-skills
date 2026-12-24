@@ -25,11 +25,26 @@ easy-helix 循环：agent 跑流水线，人在 Gate 1 确认、Gate 2 批计划
 
 ## 快速开始
 
-第一次来先装三个，需要再加：
+第一次来先装三个，需要再加。installer 在这个仓库里，先下载再跑——
+整块复制：
 
-```bash
+Windows PowerShell：
+
+```powershell
+curl.exe -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
 python install.py --skill easy-helix --skill todo --skill verification-before-completion
 ```
+
+macOS / Linux：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py -o install.py
+python3 install.py --skill easy-helix --skill todo --skill verification-before-completion
+```
+
+（已经 clone 了这个仓库？跳过下载，在仓库根目录跑第二行。全部选项、
+npx 路线、公司代理注意事项见下面[安装](#安装)节——一台机器只用一种
+装法，不要两种都跑。）
 
 然后在 agent 里：
 

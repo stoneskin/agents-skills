@@ -27,11 +27,28 @@ The easy-helix loop: the agent works the pipeline, the human confirms at Gate 1 
 
 ## Quick start
 
-New here? Start with three, add the rest as needed:
+New here? Start with three, add the rest as needed. The installer
+lives in this repo, so download it first, then run it — one block,
+copy whole:
 
-```bash
+Windows PowerShell:
+
+```powershell
+curl.exe -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
 python install.py --skill easy-helix --skill todo --skill verification-before-completion
 ```
+
+macOS / Linux:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py -o install.py
+python3 install.py --skill easy-helix --skill todo --skill verification-before-completion
+```
+
+(Already cloned this repo? Skip the download and run the second line
+from the repo root. Full options, the npx route, and corporate-proxy
+notes are in [Install](#install) below — pick one installer per
+machine, do not run both.)
 
 Then, in your agent:
 
