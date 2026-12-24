@@ -35,7 +35,13 @@ From the shelf root:
 python install.py --skill easy-helix
 ```
 
-or all skills to all hosts with `python install.py`. Companions it
+or all skills to all hosts with `python install.py`. With Node,
+`npx skills add stoneskin/agents-skills --skill easy-helix -g` also
+works (`-g` for global — the default scope is the current project;
+expect a Medium security-scan prompt because this skill ships
+scripts and hooks, review and proceed). Use one installer per
+machine: mixing both leaves two copies of the skill and hosts may
+load the stale one. Details in the shelf README's Install section. Companions it
 uses when present (none are hard dependencies): `jira` or
 `github-issues` for tickets, `todo` for deferred options,
 `requesting-code-review` for the high-risk second review.

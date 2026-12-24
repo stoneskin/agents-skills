@@ -77,6 +77,25 @@ npx skills add stoneskin/agents-skills
 
 Pick skills, target agent, and scope (project or global) when prompted. Update later with `npx skills update`.
 
+Three things to know before you run it:
+
+- **Scope defaults to project.** For a user-wide install, add `-g`:
+  `npx skills add stoneskin/agents-skills --skill easy-helix -g`.
+  Global installs land in `~/.agents/skills` and symlink into each agent.
+- **Security scan prompt.** skills.sh scans every skill; ones that ship
+  scripts or host hooks (easy-helix has both: a preflight script and
+  session/trigger hooks) get flagged Medium by Snyk. That is the
+  scanner seeing executable code, not a finding against this repo —
+  review the linked report, then answer Yes to proceed.
+- **Pick one installer per machine.** The Python installer copies
+  skills into each host's own directory; npx keeps one copy in
+  `~/.agents/skills` and symlinks. Running both leaves two copies of
+  the same skill, and which one an agent loads depends on the host —
+  updates then land in one copy while the agent reads the other.
+  Switching methods? Remove the old copies first (check whether each
+  host's skill directory is a symlink or a real folder, and which
+  version its `SKILL.md` carries).
+
 ### Python installer — Windows PowerShell
 
 ```powershell

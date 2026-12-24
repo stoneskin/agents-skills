@@ -71,6 +71,21 @@ npx skills add stoneskin/agents-skills
 
 按提示挑 skill、挑目标 agent、挑安装范围（项目级或全局）。之后用 `npx skills update` 更新。
 
+跑之前知道三件事：
+
+- **安装范围默认是项目级。** 要全局装加 `-g`：
+  `npx skills add stoneskin/agents-skills --skill easy-helix -g`。
+  全局装进 `~/.agents/skills`，再 symlink 到各个 agent。
+- **安全扫描提示。** skills.sh 会扫每个 skill；带脚本或宿主 hook 的
+  （easy-helix 两样都有：preflight 脚本和 session/trigger hook）
+  会被 Snyk 标 Medium。那是扫描器看到可执行代码，不是针对这个仓库的
+  发现——看一眼链接的报告，确认后选 Yes 继续。
+- **一台机器只用一种装法。** Python installer 把 skill 拷贝进各宿主
+  自己的目录；npx 在 `~/.agents/skills` 留一份再 symlink。两种都跑
+  会留下同一 skill 的两份拷贝，agent 加载哪份看宿主——更新落在一份上、
+  agent 读的是另一份。换装法前先删旧拷贝（看各宿主的 skill 目录是
+  symlink 还是实体文件夹、`SKILL.md` 是哪个版本）。
+
 ### Python 版 — Windows PowerShell
 
 ```powershell
