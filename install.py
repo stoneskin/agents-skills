@@ -58,16 +58,22 @@ def host_dest(host):
     return None
 
 
+def is_link(target):
+    is_junction = getattr(target, "is_junction", None)
+    return (target.is_symlink()
+            or (is_junction is not None and is_junction())
+            or os.path.islink(target))
+
+
 def remove_target(target):
-    if target.is_symlink() or (os.name == "nt" and target.exists()
-                               and not any(target.iterdir())):
+    if is_link(target):
         try:
             target.unlink()
-            return
         except OSError:
-            pass
-    if target.is_symlink():
-        target.unlink()
+            # Windows directory symlinks and junctions are removed with
+            # rmdir; unlink only handles file links there. rmdir on a
+            # junction removes the junction, not the linked directory.
+            os.rmdir(target)
     elif target.exists():
         shutil.rmtree(target)
 
