@@ -32,6 +32,7 @@ import json
 import shutil
 import ssl
 import subprocess
+import os
 import sys
 import tarfile
 import tempfile
@@ -56,6 +57,57 @@ def host_dest(host):
         return home / ".config" / "opencode" / "skills"
     return None
 
+
+def remove_target(target):
+    if target.is_symlink() or (os.name == "nt" and target.exists()
+                               and not any(target.iterdir())):
+        try:
+            target.unlink()
+            return
+        except OSError:
+            pass
+    if target.is_symlink():
+        target.unlink()
+    elif target.exists():
+        shutil.rmtree(target)
+
+
+def make_link(src, target):
+    """Symlink target -> src; on Windows fall back to a junction."""
+    try:
+        target.symlink_to(src, target_is_directory=True)
+        return "symlink"
+    except OSError:
+        if os.name != "nt":
+            raise
+    result = subprocess.run(
+        ["cmd", "/c", "mklink", "/J", str(target), str(src)],
+        capture_output=True, text=True)
+    if result.returncode != 0:
+        raise OSError(result.stderr.strip() or "mklink /J failed")
+    return "junction"
+
+
+def link_supported(dest):
+    """Probe whether directory links can be created inside dest."""
+    probe_src = dest / ".link-probe-src"
+    probe_dst = dest / ".link-probe"
+    try:
+        dest.mkdir(parents=True, exist_ok=True)
+        probe_src.mkdir(exist_ok=True)
+        make_link(probe_src, probe_dst)
+        return True
+    except OSError:
+        return False
+    finally:
+        for probe in (probe_dst, probe_src):
+            try:
+                if probe.is_symlink():
+                    probe.unlink()
+                elif probe.exists():
+                    os.rmdir(probe)
+            except OSError:
+                pass
 
 def parse_frontmatter(text):
     """Return {key: value} from a leading --- YAML block (flat keys only)."""
@@ -259,6 +311,10 @@ def main(argv=None):
     ap.add_argument("--shelf-root", type=Path,
                     help="use a local shelf checkout instead of downloading "
                     "(offline / testing; no API lookup, no prompt)")
+    ap.add_argument("--copy", action="store_true",
+                    help="copy into each host directory instead of the "
+                    "default npx-compatible layout (one copy under "
+                    "~/.agents/skills, linked into each host)")
     ap.add_argument("--dry-run", action="store_true",
                     help="show the commit and plan; ask nothing, write nothing")
     args = ap.parse_args(argv)
@@ -352,25 +408,33 @@ def main(argv=None):
     installed = [{"name": name,
                   "version": catalog[name].get("version"),
                   "path": catalog[name]["path"]} for name in names]
-    npx_root = Path.home() / ".agents" / "skills"
-    dupes = [name for name in names if (npx_root / name).exists()]
-    if dupes:
-        print(f"warning: {', '.join(dupes)} also present under "
-              f"{npx_root} (npx skills install). Two copies of the same "
-              "skill can leave a host loading the stale one; remove the "
-              "copy you do not use.", file=sys.stderr)
+    central = Path.home() / ".agents" / "skills"
+    use_links = not args.copy and args.dest is None
+    if use_links and not all(link_supported(dest) for _, dest in dests):
+        print("note: directory links not permitted here (Windows needs "
+              "Developer Mode or admin); falling back to per-host copies. "
+              "If you also install with npx, remove the duplicate copy "
+              f"under {central}.", file=sys.stderr)
+        use_links = False
+    if use_links:
+        print(f"layout: npx-compatible - one copy under {central}, "
+              "linked into each host directory (--copy for per-host copies).")
+    elif args.copy:
+        dupes = [name for name in names if (central / name).exists()]
+        if dupes:
+            print(f"warning: {', '.join(dupes)} also present under "
+                  f"{central} (npx skills install). Two copies of the same "
+                  "skill can leave a host loading the stale one; remove the "
+                  "copy you do not use.", file=sys.stderr)
 
     failures = []
-    for host, dest in dests:
+    if use_links:
         try:
-            dest.mkdir(parents=True, exist_ok=True)
+            central.mkdir(parents=True, exist_ok=True)
             for name in names:
                 src = shelf_root / catalog[name]["path"]
-                target = dest / name
-                if target.is_symlink():
-                    target.unlink()
-                elif target.exists():
-                    shutil.rmtree(target)
+                target = central / name
+                remove_target(target)
                 shutil.copytree(src, target)
             lock = {
                 "repo": args.repo,
@@ -378,20 +442,51 @@ def main(argv=None):
                 "pin": commit["sha"] if commit else None,
                 "source": (f"{args.repo}@{commit['sha']}" if commit
                            else f"local:{shelf_root}"),
-                "host": host,
-                "dest": str(dest),
+                "layout": "link",
+                "dest": str(central),
                 "installed_at": datetime.now(timezone.utc).isoformat(),
                 "skills": installed,
             }
-            (dest / LOCK_NAME).write_text(json.dumps(lock, indent=2) + "\n",
-                                          encoding="utf-8")
+            (central / LOCK_NAME).write_text(
+                json.dumps(lock, indent=2) + "\n", encoding="utf-8")
+        except OSError as exc:
+            print(f"error: install into {central} failed: {exc}",
+                  file=sys.stderr)
+            return 1
+    for host, dest in dests:
+        try:
+            dest.mkdir(parents=True, exist_ok=True)
+            for name in names:
+                src = shelf_root / catalog[name]["path"]
+                target = dest / name
+                remove_target(target)
+                if use_links:
+                    make_link(central / name, target)
+                else:
+                    shutil.copytree(src, target)
+            if not use_links:
+                lock = {
+                    "repo": args.repo,
+                    "commit": commit["sha"] if commit else None,
+                    "pin": commit["sha"] if commit else None,
+                    "source": (f"{args.repo}@{commit['sha']}" if commit
+                               else f"local:{shelf_root}"),
+                    "host": host,
+                    "dest": str(dest),
+                    "installed_at": datetime.now(timezone.utc).isoformat(),
+                    "skills": installed,
+                }
+                (dest / LOCK_NAME).write_text(
+                    json.dumps(lock, indent=2) + "\n", encoding="utf-8")
         except OSError as exc:
             failures.append((host, dest, exc))
             print(f"error: install into {dest} (host: {host}) failed: {exc}",
                   file=sys.stderr)
             continue
         print(f"Installed {len(installed)} skill(s) into {dest} "
-              f"(host: {host}); lock: {dest / LOCK_NAME}")
+              f"(host: {host})"
+              + (f"; linked from {central}" if use_links
+                 else f"; lock: {dest / LOCK_NAME}"))
     if failures:
         print(f"{len(failures)} of {len(dests)} destination(s) failed; "
               "see errors above.", file=sys.stderr)

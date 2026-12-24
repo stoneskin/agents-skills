@@ -95,11 +95,11 @@ npx skills add stoneskin/agents-skills
   （easy-helix 两样都有：preflight 脚本和 session/trigger hook）
   会被 Snyk 标 Medium。那是扫描器看到可执行代码，不是针对这个仓库的
   发现——看一眼链接的报告，确认后选 Yes 继续。
-- **一台机器只用一种装法。** Python installer 把 skill 拷贝进各宿主
-  自己的目录；npx 在 `~/.agents/skills` 留一份再 symlink。两种都跑
-  会留下同一 skill 的两份拷贝，agent 加载哪份看宿主——更新落在一份上、
-  agent 读的是另一份。换装法前先删旧拷贝（看各宿主的 skill 目录是
-  symlink 还是实体文件夹、`SKILL.md` 是哪个版本）。
+- **两种装法落在同一处。** Python installer 默认用 npx 兼容布局：
+  `~/.agents/skills` 留一份，链接进各宿主目录（先测链接权限；
+  Windows 没有开发者模式/管理员权限时自动退回逐宿主拷贝并说明）。
+  `--copy` 强制旧的逐宿主拷贝。只有拷贝模式下混用两种装法才会留下
+  两份拷贝——installer 检测到会警告。
 
 ### Python 版 — Windows PowerShell
 

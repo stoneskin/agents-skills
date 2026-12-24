@@ -104,14 +104,13 @@ Three things to know before you run it:
   session/trigger hooks) get flagged Medium by Snyk. That is the
   scanner seeing executable code, not a finding against this repo —
   review the linked report, then answer Yes to proceed.
-- **Pick one installer per machine.** The Python installer copies
-  skills into each host's own directory; npx keeps one copy in
-  `~/.agents/skills` and symlinks. Running both leaves two copies of
-  the same skill, and which one an agent loads depends on the host —
-  updates then land in one copy while the agent reads the other.
-  Switching methods? Remove the old copies first (check whether each
-  host's skill directory is a symlink or a real folder, and which
-  version its `SKILL.md` carries).
+- **Both installers land in the same place.** The Python installer
+  uses the npx-compatible layout by default: one copy under
+  `~/.agents/skills`, linked into each host directory (it probes
+  link permission first; on Windows without Developer Mode/admin it
+  falls back to per-host copies and says so). `--copy` forces the
+  old per-host copies. Only in copy mode can mixing installers leave
+  two copies — the installer warns when it sees one.
 
 ### Python installer — Windows PowerShell
 
