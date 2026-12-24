@@ -3,6 +3,13 @@
 Versions match `index.json` at the shelf root. Bump the version and
 add the entry in the same PR that changes the skill.
 
+## 0.1.4 (unreleased)
+
+- Gate 1 message opens with a goal restatement block (core goal,
+  real problem, implicit constraints, ambiguity — in the agent's
+  own words, corrected before any plan content), so a misunderstood
+  goal surfaces before the spec is written.
+
 ## 0.1.3 (unreleased)
 
 - Mid-work trigger reminder hooks: while `.easy-helix/active` exists
