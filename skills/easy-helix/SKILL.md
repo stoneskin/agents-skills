@@ -220,6 +220,17 @@ risk; every assumption confirmable; every challenge answered). `Y`
 means all five are ticked — say which one you did not check.
 **Do not write code before approval.**
 
+Gate 2 weight depends on the autonomy mode chosen at Gate 1
+(Conservative / Balanced / Aggressive — see
+`references/autonomy-modes.md`): Conservative keeps Gate 2 as
+written; Balanced posts the plan as a notification and proceeds
+unless vetoed; Aggressive (mature system, cheap reversibility,
+long task) drops Gate 2 — direction is set at Gate 1, the agent
+builds open-ended inside it, and the human returns at acceptance
+or when a stop condition fires (permission wall, irreversible act,
+genuine fork, broken premise, budget). Reducing Gate 2 is a sign
+of maturity; Gate 1 and irreversible-act approval never shrink.
+
 ### 6. Implement
 
 - Write `.easy-helix/active` in the repo root (one line: the spec dir)

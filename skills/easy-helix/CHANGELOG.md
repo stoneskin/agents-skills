@@ -3,6 +3,15 @@
 Versions match `index.json` at the shelf root. Bump the version and
 add the entry in the same PR that changes the skill.
 
+## 0.1.5 (unreleased)
+
+- Autonomy modes design note (`references/autonomy-modes.md`):
+  plan short / build long, human involvement at the two ends;
+  Conservative / Balanced / Aggressive modes set how far Build
+  ranges; Gate 2 shrinks with system maturity, Gate 1 and
+  irreversible-act approval never do; stop conditions are the
+  contract. SKILL.md Gate 2 section points at it.
+
 ## 0.1.4 (unreleased)
 
 - Gate 1 message opens with a goal restatement block (core goal,
