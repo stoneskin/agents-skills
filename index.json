@@ -89,9 +89,9 @@
     },
     {
       "name": "easy-helix",
-      "description": "Agentic SDLC loop for coding agents: ticket to merged PR — gather, confirm, spec, plan, implement, verify, CI, retrospective; the agent does the homework, the human decides at the gates, the merge, and acceptance. Large structural changes only. Continuing project; real-ticket trial in progress.",
+      "description": "Agentic SDLC loop, plan short / build long: ticket to merged PR — gather, confirm, spec, plan, implement, verify, CI, retrospective; the agent does the homework, the human decides at Gate 1, merge, and acceptance; autonomy mode (Conservative / Balanced / Aggressive) sets Gate 2 weight. Large structural changes only. Continuing project; real-ticket trial in progress.",
       "path": "skills/easy-helix",
-      "version": "0.1.5"
+      "version": "2.0.0"
     }
   ]
 }

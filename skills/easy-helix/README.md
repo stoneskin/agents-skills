@@ -2,30 +2,34 @@
 
 [中文版](README_zh.md)
 
-An agentic SDLC loop for coding agents: ticket to merged PR in one
-loop — gather, confirm, spec, plan, implement, verify, CI,
-retrospective — with feedback loops instead of dead ends. It engages
-for large structural changes only; small fixes skip the gates. The agent does the homework — reads the ticket, the
-repo, and the context, and writes down what it found with sources —
-and the human decides instead of being interrogated: start the
-work, grade at two gates, approve the merge, accept or send back
-at the end:
-**Gate 1** opens with the agent restating the goal in its own
-words (core goal, real problem, implicit constraints, ambiguity),
-then confirms its conclusions and answers only what cannot be
-derived; **Gate 2** reviews the plan (decisions, impact,
-challenges, options) before any code is written. Then implement,
-verify with evidence, watch CI after the PR, and a short
-retrospective. Small fixes and one-file changes skip the gates
-entirely.
+An agentic SDLC loop for coding agents, **plan short, build long**
+(2.0): ticket to merged PR in one loop — gather, confirm, spec,
+plan, implement, verify, CI, retrospective — with feedback loops
+instead of dead ends. It engages for large structural changes only;
+small fixes skip the gates. The agent does the homework — reads the
+ticket, the repo, and the context, and writes down what it found
+with sources — and the human decides at the two ends instead of
+being interrogated along the way. **Plan** is short and shared:
+**Gate 1** opens with the agent restating the goal in its own words
+(core goal, real problem, implicit constraints, ambiguity), confirms
+its conclusions, and agrees direction, autonomy mode and stop
+conditions. **Gate 2** is a switch set by mode — Conservative
+reviews the plan before code, Balanced posts it as a notification,
+Aggressive drops it. **Build** is long and agent-only: implement,
+verify with evidence, queue discoveries, keep going; stage reports
+are checkpoints, not stops. The human returns at acceptance (or on
+a stop condition), approves the merge, and accepts, sends back, or
+redefines the goal for the next loop. Reducing Gate 2 is a sign of
+maturity; Gate 1 and irreversible-act approval never shrink. See
+[references/autonomy-modes.md](references/autonomy-modes.md).
 
 Status: continuing project, real-ticket trials in progress. The open
 work list is the shelf [TODO.md](../../TODO.md); version history is
 in [CHANGELOG.md](CHANGELOG.md).
 
-![easy-helix agentic loop](diagrams/easy-helix-loop.svg)
+![easy-helix 2.0 loop](diagrams/easy-helix-loop-v2.svg)
 
-The loop, animated: verify fails → back to Plan; change request → back to Gather; accepted → Done. ([How the animation works](diagrams/README.md))
+The 2.0 loop, animated: Plan once, Build twice around the discoveries queue, exit on a stop condition, accepted → Done. ([Diagram notes](diagrams/README.md); the 1.x diagram is in [archived/v1/](archived/v1/diagrams/))
 
 ## Install
 
@@ -72,5 +76,6 @@ instruction alone. See [references/host-hooks.md](references/host-hooks.md):
 - `references/` — spec/plan templates, AGENTS.md rules, host hooks
 - `scripts/` — preflight check, session-start and trigger-reminder hooks
 - `hooks/` — OpenCode trigger-reminder plugin
-- `diagrams/` — the animated loop diagram
+- `diagrams/` — the animated 2.0 loop diagram
+- `archived/` — superseded 1.x diagram and notes, kept for reference
 - `tests/` — stdlib unittest for the scripts

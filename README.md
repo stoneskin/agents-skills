@@ -12,18 +12,19 @@ pick the ones you need — unused skills cost almost nothing.
 The flagship is **[easy-helix](skills/easy-helix/)**, an agentic
 SDLC loop for coding agents: ticket to merged PR in one loop —
 gather, confirm, spec, plan, implement, verify, CI, retrospective —
-with the agent doing the homework and the human deciding — start
-the work, grade at two gates, approve the merge, accept or send
-back at the end — instead of being interrogated along the way, and failed verification or a change
-request looping back instead of ending the run. It engages for large
+plan short, build long: the agent does the homework, the human
+decides at the two ends (Gate 1 direction and mode, merge approval,
+acceptance), and Gate 2 weight is set by autonomy mode —
+Conservative reviews the plan, Balanced notifies, Aggressive drops
+it — instead of interrogation along the way. It engages for large
 structural changes; small fixes skip the gates entirely. Around it sit tracker adapters (Jira, GitHub Issues), a TODO
 skill, and adapted community skills for research, review, handoff,
 and verification discipline. Adapted skills keep their upstream
 attribution; originals are marked in the table below.
 
-![easy-helix agentic loop](skills/easy-helix/diagrams/easy-helix-loop.svg)
+![easy-helix 2.0 loop](skills/easy-helix/diagrams/easy-helix-loop-v2.svg)
 
-The easy-helix loop: the agent works the pipeline, the human confirms at Gate 1 and approves the plan at Gate 2; a failed verify loops back to Plan, a change request loops back to Gather.
+The easy-helix 2.0 loop: Plan is short and shared, Build is long and agent-only with a discoveries queue; stop conditions exit to human acceptance, which can redefine the goal for the next Plan.
 
 ## Quick start
 
@@ -196,7 +197,7 @@ no registry or daemon to clean up.
 
 | Skill | What it does | Origin |
 |---|---|---|
-| [easy-helix](skills/easy-helix/) | Agentic SDLC loop: ticket to merged PR — gather, confirm, spec, plan, implement, verify, CI, retrospective; the agent does the homework; the human decides at the gates, the merge, and acceptance. Large structural changes only. Continuing project; real-ticket trial in progress. Confirm before running. | Original |
+| [easy-helix](skills/easy-helix/) | Agentic SDLC loop, plan short / build long: ticket to merged PR; the agent does the homework and builds long with a discoveries queue; the human decides at Gate 1, merge, and acceptance; autonomy mode sets Gate 2 weight. Large structural changes only. Continuing project; real-ticket trial in progress. Confirm before running. | Original |
 | [skill-discovery-first](skills/skill-discovery-first/SKILL.md) | When no installed skill fits, search the catalog and the ecosystem and adapt before building from scratch; audit source files before publishing a skill to a public repo. | Original |
 | [doc-probe](skills/doc-probe/SKILL.md) | Probe understanding or requirements in frontier rounds of questions, each with the agent's recommended answer — for learning acceptance and pre-work requirement clarification. | Adapted from mattpocock/skills (MIT) |
 | [handoff](skills/handoff/SKILL.md) | Compact the current session into a handoff document a fresh agent can pick up: state with evidence, decisions, open questions, next step, skills to load next. | Adapted from mattpocock/skills (MIT) |

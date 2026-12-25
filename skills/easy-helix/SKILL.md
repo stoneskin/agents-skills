@@ -1,6 +1,6 @@
 ---
 name: easy-helix
-description: Ticket-to-plan workflow for large, structural code changes. Use when the user gives an issue/ticket link or number and wants a spec, a reviewed plan, then implementation and verification; or says "run easy-helix". The agent reads the ticket and the repo first; the human only confirms conclusions, answers truly missing questions (options first, recommendation first), and reviews the plan before any code. Only for large structural changes — not small fixes, one-file changes, questions, reviews or investigations, which are done directly with no gates. Also re-enter this flow mid-implementation when a structural new requirement appears, an earlier decision is overturned, or a new idea falls outside the approved scope.
+description: Agentic SDLC loop for large, structural code changes — plan short, build long. Use when the user gives an issue/ticket link or number and wants a spec, a plan, then implementation and verification; or says "run easy-helix". The agent reads the ticket and the repo first; the human confirms conclusions and direction at Gate 1 (options first, recommendation first), chooses an autonomy mode (Conservative / Balanced / Aggressive) that sets Gate 2 weight, and returns at acceptance. Only for large structural changes — not small fixes, one-file changes, questions, reviews or investigations, which are done directly with no gates. Also re-enter this flow mid-implementation when a structural new requirement appears, an earlier decision is overturned, or a new idea falls outside the agreed direction.
 ---
 
 **Confirm before running:** this is a heavy, multi-step workflow. Before
@@ -10,16 +10,26 @@ explicitly asked to run easy-helix, that request is the confirmation.
 
 # easy-helix
 
-Ticket in, reviewed plan out, then implement and verify. Two human gates
-only: **Gate 1** (confirm what the agent read) and **Gate 2** (review the
-plan). Everything else the agent does itself.
+Ticket in, merged PR out, in one loop — **plan short, build long**
+(2.0). Plan is a short human+agent phase: Gather, **Gate 1** (confirm
+conclusions, direction, autonomy mode, stop conditions), spec and
+plan, then the **Gate 2 switch** — its weight is set by mode
+(Conservative reviews the plan, Balanced posts it as a notification,
+Aggressive drops it). Build is a long agent-only phase: implement,
+verify, queue discoveries, keep going; stage reports are checkpoints,
+not stops. The human returns at acceptance, or when a stop condition
+fires. Human involvement concentrates at the two ends. Reducing or
+dropping Gate 2 is a sign of maturity; Gate 1 and approval of
+irreversible acts never shrink. Mode definitions and stop conditions:
+`references/autonomy-modes.md`.
 
 **Status: continuing project; real-ticket trial in progress.** This
 workflow is published while it evolves, not after it is finished: the
 design is complete and reviewed, and it is now being run on real
 tickets, with lessons folded back into this skill as they land. Treat
-the gates as designed and under trial, not yet proven — especially
-Gate 2, where one reply carries several decisions at once.
+the gates and modes as designed and under trial, not yet proven —
+especially Gate 2, where one reply carries several decisions at
+once, and mode selection, which has no track record yet.
 
 This skill stands on its own: the flow below needs no companion skill.
 Optional companions sharpen individual steps (questioning, verification,
@@ -33,23 +43,35 @@ AND a wrong guess is costly. Otherwise write the default and let the
 user veto it. Never ask a question whose answer is obvious. Never ask
 to fill a quota.
 
-## Scope rule: do what the goal needs, list the rest
+## Scope rule: direction is the contract, mode sets the range
 
-Do only what the ticket's acceptance needs. Anything else is **not done
-by default**: an extra feature, refactor, helper, option, test group,
-doc, config, file or cleanup. List it as an **Option** (one line: what,
-why, cost) and do it only if the user selects it at Gate 2. Before you
-add a file, function, parameter, dependency or doc, ask what breaks if
-it is skipped; if nothing does, it is an Option. Never an Option: what
-the acceptance needs, verification, the Impact check and the hard stops.
+The contract agreed at Gate 1 is direction plus stop conditions, not
+a fixed scope with a finish line. How far Build ranges inside that
+direction is set by the autonomy mode:
+
+- **Conservative**: do only what the ticket's acceptance needs;
+  acceptance met means stop and report. Anything else is an
+  **Option** (one line: what, why, cost), done only if selected.
+- **Balanced**: also fix problems discovered along the way and take
+  the obvious next step inside the direction; anything that changes
+  direction or scope is an Option or a stop.
+- **Aggressive**: Build is open-ended inside the direction —
+  discoveries enter the queue and get solved, results spawn next
+  experiments, stage acceptance does not stop the run.
+
+Before you add a file, function, parameter, dependency or doc, ask
+what breaks if it is skipped; if nothing does and it is outside the
+direction, it is an Option in every mode. Never an Option: what the
+acceptance needs, verification, the Impact check and the hard stops.
 
 ## Mid-work changes: re-enter the flow
 
 Small fixes and one-file changes are done directly, no gates. But when,
 during a structural implementation, the user states a new requirement,
-overturns an earlier decision, or raises an idea outside the approved
-scope, re-run Gate 1 and Gate 2 without waiting to be told. Inside the
-approved scope the agent still decides. A change amends the current
+overturns an earlier decision, or raises an idea outside the agreed
+direction, re-run Gate 1 (and Gate 2 at the mode's weight) without
+waiting to be told. Inside the direction the agent still decides —
+that is what the mode is for. A change amends the current
 spec/plan/tasks; no new feature directory. While implementing, the
 `.easy-helix/active` marker (step 6) lets an optional host hook repeat
 this rule on every user message; see `references/host-hooks.md`.
@@ -152,8 +174,15 @@ Each: options, recommended first, one-line why, trade-off. If none:
 "None".
 - **C. Defaults I will use unless you veto**: every other judgement
 call.
-- Reply format: `Y` confirms A and C; `N2: <correction>` fixes row 2;
-`B1: A` answers question 1.
+- **D. Autonomy mode and stop conditions**: propose a mode
+(Conservative / Balanced / Aggressive) from task length, system
+maturity and reversibility — when in doubt propose one mode lower —
+and list which stop conditions fire (permission wall, irreversible
+act, genuine fork, broken premise, budget with its limit). The user
+confirms or adjusts; the mode is recorded in the Confirmation
+Record. See `references/autonomy-modes.md`.
+- Reply format: `Y` confirms A, C and D; `N2: <correction>` fixes
+row 2; `B1: A` answers question 1; `D: Balanced` changes the mode.
 
 After the reply, apply corrections and continue. Re-ask only if a
 correction contradicts the sources.
@@ -167,8 +196,9 @@ technology-agnostic; at most 3 `[NEEDS CLARIFICATION]`, resolved in
 Gate 1 where possible. Omit sections that do not apply; no
 "not applicable" filler.
 - End with a `## Confirmation Record`: what was read (with sources),
-questions and answers, defaults accepted, assumptions. Gate 2 adds
-the declined options. No gate, just an audit trail.
+questions and answers, defaults accepted, assumptions, the autonomy
+mode and stop conditions agreed. Gate 2 adds the declined options.
+No gate, just an audit trail.
 
 ### 4. Write the plan, then a minimal tasks.md
 
@@ -202,9 +232,17 @@ write fewer and say so.
 lines exactly `- [] T001 [P] [US1] <description> <exact file path>`.
 No task packages, lanes or workstream tables.
 
-### 5. Gate 2: plan review
+### 5. Gate 2: the switch (weight set by mode)
 
-Present: paths of spec/plan/tasks, Decisions for review, Impact,
+Conservative: full plan review as below, no code before approval.
+Balanced: post the same material as a notification and proceed
+unless vetoed — do not wait idle for a reply the user may not send;
+if a veto arrives, stop and re-plan. Aggressive: no Gate 2; record
+the plan paths and proceed. In every mode the plan material below is
+written and linked in the stage report, so the human can inspect it
+at acceptance.
+
+Present (Conservative review / Balanced notification): paths of spec/plan/tasks, Decisions for review, Impact,
 Challenges (the user answers each: agree, change, or don't know), any
 FR coverage gap, and **Options (not planned)**: numbered, one line each
 (what, why, cost), or "none". Reply `Y` to approve, `O1,O3` to approve
@@ -218,20 +256,22 @@ needs confirmation), `S3` both. Show a five-line checklist (FR coverage
 complete; Impact evidenced with a way to undo; every decision states
 risk; every assumption confirmable; every challenge answered). `Y`
 means all five are ticked — say which one you did not check.
-**Do not write code before approval.**
+**Conservative: do not write code before approval.** Balanced and
+Aggressive proceed per the switch above; the checklist is still
+self-checked and any unchecked line is named in the notification or
+stage report.
 
-Gate 2 weight depends on the autonomy mode chosen at Gate 1
-(Conservative / Balanced / Aggressive — see
-`references/autonomy-modes.md`): Conservative keeps Gate 2 as
-written; Balanced posts the plan as a notification and proceeds
-unless vetoed; Aggressive (mature system, cheap reversibility,
-long task) drops Gate 2 — direction is set at Gate 1, the agent
-builds open-ended inside it, and the human returns at acceptance
-or when a stop condition fires (permission wall, irreversible act,
-genuine fork, broken premise, budget). Reducing Gate 2 is a sign
-of maturity; Gate 1 and irreversible-act approval never shrink.
+### 6. Implement (the Build loop)
 
-### 6. Implement
+Build runs long and alone. Work the tasks, verify as you go, and
+when results reveal new problems or next experiments, add them to a
+discoveries queue (the repo backlog file or the spec dir's queue
+section — agree where at Gate 1) and keep going at the mode's range.
+Report at stage checkpoints — what was done, what evidence, what was
+found, what is queued next — without treating the checkpoint as a
+stopping point (Conservative excepted: acceptance met means stop).
+Stop only on a stop condition agreed at Gate 1; when one fires,
+report what fired, what is prepared, and the options, then wait.
 
 - Write `.easy-helix/active` in the repo root (one line: the spec dir)
   when implementation starts, so the optional trigger-reminder hook
@@ -242,12 +282,15 @@ you would be on main or master.
 - Before documenting anything that cites files, check whether the
 target moved since your branch point; rebase (backup branch first,
 stop on conflict) or cite the target's version.
-- Work through tasks.md in order, tick boxes as done. Edit only what a
-task names; anything else is an Option in the verification report.
-Run what you change — reading code is not verification.
+- Work through tasks.md in order, tick boxes as done. Edit what a
+task names, plus what the mode's range allows (discovered fixes in
+Balanced, queued work in Aggressive); anything outside the direction
+is an Option in the verification report. Run what you change —
+reading code is not verification.
 - Commit locally on the feature branch without asking. Stop and report
-instead of looping: same failure twice, scope growing past the plan,
-or a plan assumption proved false.
+instead of looping: same failure twice, direction exceeded, a plan
+assumption proved false (premise broken), or any other stop
+condition firing.
 
 **Hard stops: ask first, every time:** pushing, creating a PR,
 commenting on or transitioning a ticket, creating issues or tickets,
@@ -276,11 +319,18 @@ and reports. When the user says it merged, confirm and list the Impact
 alarms/monitors to watch after deploy. When the user says it deployed,
 check each Impact alarm once and report its state with evidence; a
 check you cannot run is "not checked", with the reason. When the merge
-is confirmed, delete `.easy-helix/active`.
+is confirmed, delete `.easy-helix/active`. Acceptance is also where
+the goal gets redefined: present the result and the discoveries
+queue together; if the human revises the goal, that starts the next
+Plan (Gate 1) — redefining at acceptance is normal, not a failure of
+the first Plan.
 
 ### 9. Retrospective
 
-Once CI is reported, add at most 3 lessons to the verification report:
+Once CI is reported, record which mode ran, which stop conditions
+fired, and whether the mode was right — that record is how the next
+task's mode is chosen on evidence. Then add at most 3 lessons to the
+verification report:
 a step that was wrong, missing or wasted effort, a question that should
 have been a default, an Option always declined. Each with the exact
 diff to this skill. Show the diffs; never edit the installed copy
@@ -336,6 +386,8 @@ into a repo's or user's `AGENTS.md` at install time; not loaded
 per ticket.
 - `references/host-hooks.md` — optional session-start hook wiring
 per host; manual paste, never auto-applied.
+- `references/autonomy-modes.md` — the 2.0 design: plan short /
+build long, three modes, stop conditions (Gate 1 D block, step 5).
 - `scripts/preflight.py` — read-only environment report (step 0).
 - `scripts/session_start.py` — optional session-start hook script.
 
@@ -350,5 +402,6 @@ An original workflow by Wei Sun. It was written after using GitHub
 Spec Kit ([github/spec-kit](https://github.com/github/spec-kit),
 MIT), a spec-driven development toolkit whose interview-first
 approach cost too much human attention. easy-helix keeps the
-spec/plan/tasks artifact shape and replaces the interview with two
-confirmation gates. No code or text from Spec Kit is included.
+spec/plan/tasks artifact shape and replaces the interview with human
+judgment at the two ends of the loop. No code or text from Spec Kit
+is included.

@@ -3,14 +3,22 @@
 Versions match `index.json` at the shelf root. Bump the version and
 add the entry in the same PR that changes the skill.
 
-## 0.1.5 (unreleased)
+## 2.0.0 (unreleased)
 
-- Autonomy modes design note (`references/autonomy-modes.md`):
-  plan short / build long, human involvement at the two ends;
-  Conservative / Balanced / Aggressive modes set how far Build
-  ranges; Gate 2 shrinks with system maturity, Gate 1 and
-  irreversible-act approval never do; stop conditions are the
-  contract. SKILL.md Gate 2 section points at it.
+- Autonomy modes: plan short / build long. Human involvement moves
+  to the two ends — Gate 1 (goal, direction, mode, stop conditions)
+  and acceptance; Gate 2 becomes a switch set by mode (Conservative
+  reviews the plan, Balanced notifies, Aggressive drops it).
+  Reducing Gate 2 is a sign of maturity; Gate 1 and irreversible-act
+  approval never shrink. The contract is direction + stop
+  conditions, not fixed scope; Build queues discoveries and keeps
+  going, stage reports are checkpoints not stops. Design note:
+  `references/autonomy-modes.md`. Conservative mode is compatible
+  with the 1.x flow. Version jumps to 2.0.0 because the mental
+  model changed (power distribution), not because it is finished —
+  trials continue.
+- New 2.0 loop diagram (`diagrams/easy-helix-loop-v2.svg`); the 1.x
+  diagram and its generator move to `archived/v1/`.
 
 ## 0.1.4 (unreleased)
 

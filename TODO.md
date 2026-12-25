@@ -13,22 +13,12 @@ Open work on the shelf skills, mostly easy-helix (the AI SDLC loop). Team and co
 
 - [ ] Shadow-mode rollout for new automation (e.g. tier-2 scope-guard edit blocking): manual run first, then shadow mode (evaluate only, no actions; align miss/false-alarm rate against human decisions), then automate; pause if the rollback rate rises; rerun the eval set whenever rules, skills, or the model change. Source: Anthropic, "The path to an AI-native SDLC: where and how to start" (2026-12-17).
 - [ ] Correction-mined eval cases: scan session records for where the human corrected the agent mid-task; those corrections are ready-made eval cases for the frozen exam set, complementing PR-mined and ticket-mined exams. Same source as above.
-- [ ] Redraw the loop diagram (`skills/easy-helix/diagrams/easy-helix-loop.svg`,
-  moved from private notes 2026-12-19) once trial runs settle the flow.
-  The current version (2026-12-04) predates five additions: Challenges at
-  Gate 2, the After-the-PR step (CI watch, merge confirm, deploy alarm
-  check), the Retrospective with its frozen-eval gate, high-risk second
-  review, and the trigger-reminder hook with its `.easy-helix/active`
-  marker. Redraw plan: keep the layout and the dot's three trips; add a
-  "Challenges x3 + checklist" sub-line inside the Gate 2 box; extend the
-  tail after PR to CI -> Merge -> Deploy check -> Retrospective -> Done,
-  with a dashed CI-fail loop back to Implement mirroring verify-fail ->
-  Plan; add high-risk review and the trigger hook to the Guardrails rail.
-  Edit `diagrams/build_easy_helix_loop.py` and regenerate; do not
-  hand-edit the SVG. Wait for trial data first: if Gate 2's reply shape
-  changes under real use, the diagram changes with it.
-
 ## Done
+
+- [x] Loop diagram redrawn for 2.0 (2026-12-25): plan short / build
+  long, Gate 2 switch by autonomy mode, discoveries queue, stop
+  conditions exit to acceptance. 1.x diagram archived under
+  `skills/easy-helix/archived/v1/`.
 
 - [x] easy-helix 0.1.2 (2026-12-19): version bump for the session-start hook fix.
 
