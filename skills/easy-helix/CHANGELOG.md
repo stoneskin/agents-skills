@@ -3,6 +3,26 @@
 Versions match `index.json` at the shelf root. Bump the version and
 add the entry in the same PR that changes the skill.
 
+## 2.0.0 (unreleased)
+
+- Autonomy modes: plan short / build long. Human involvement moves
+  to the two ends — Gate 1 (goal, direction, mode, stop conditions)
+  and acceptance; Gate 2 becomes a switch set by mode (Conservative
+  reviews the plan, Balanced notifies, Aggressive drops it).
+  Reducing Gate 2 is a sign of maturity; Gate 1 and irreversible-act
+  approval never shrink. The contract is direction + stop
+  conditions, not fixed scope; Build queues discoveries and keeps
+  going, stage reports are checkpoints not stops. Design note:
+  `references/autonomy-modes.md`. Conservative mode is compatible
+  with the 1.x flow. Version jumps to 2.0.0 because the mental
+  model changed (power distribution), not because it is finished —
+  trials continue.
+- New 2.0 macro loop diagram (`diagrams/easy-helix-loop-v2.svg`);
+  the detailed inner-loop diagram stays alongside it — two scales
+  of the same loop. Plan is itself a mini loop; Build streams
+  status and accepts correction at any time; Aggressive mode
+  self-improves.
+
 ## 0.1.4 (unreleased)
 
 - Gate 1 message opens with a goal restatement block (core goal,
