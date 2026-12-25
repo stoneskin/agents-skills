@@ -11,7 +11,7 @@
 <text x="62" y="134" font-size="16" font-weight="800" fill="#17705c">PLAN — SHORT LOOP · HUMAN + AGENT</text>
 <rect x="40" y="360" width="1120" height="300" rx="20" fill="none" stroke="#c2511f" stroke-width="2.4" stroke-dasharray="10 7"/>
 <text x="62" y="390" font-size="16" font-weight="800" fill="#c2511f">BUILD — LONG LOOP · AGENT ALONE</text>
-<text x="62" y="428" font-size="15" fill="#66737a">Stage report = checkpoint, not a stop (outside Conservative mode).</text>
+<text x="62" y="428" font-size="15" fill="#66737a">Stage reports stream out; human may correct anytime — absence just defers correction to acceptance.</text>
 <line x1="260" y1="211" x2="300" y2="211" stroke="#17705c" stroke-width="2.2" marker-end="url(#arrow)"/>
 <line x1="530" y1="211" x2="570" y2="211" stroke="#17705c" stroke-width="2.2" marker-end="url(#arrow)"/>
 <line x1="775" y1="211" x2="815" y2="211" stroke="#17705c" stroke-width="2.2" marker-end="url(#arrow)"/>
@@ -23,14 +23,23 @@
 <text x="620" y="622" text-anchor="middle" font-size="15" fill="#c2511f">queue drains, loop continues</text>
 <line x1="850" y1="490" x2="900" y2="455" stroke="#b3261e" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
 <path d="M 975 450 L 975 690 L 940 690" fill="none" stroke="#b3261e" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<path d="M 675 257 L 675 292 L 418 292 L 418 262" fill="none" stroke="#17705c" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<text x="420" y="284" text-anchor="middle" font-size="15" fill="#17705c">plan loop: iterate until the plan is done</text>
+<rect x="70" y="695" width="330" height="72" rx="14" fill="#dcefe7" stroke="#17705c" stroke-width="2"/>
+<text x="235" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#263238">Human on call</text>
+<text x="235" y="748" text-anchor="middle" font-size="14.5" fill="#66737a">reads status, may inject correction anytime</text>
+<path d="M 300 660 L 300 690" fill="none" stroke="#c2511f" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="312" y="682" font-size="14" fill="#c2511f">status</text>
+<path d="M 170 695 L 170 592" fill="none" stroke="#17705c" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<text x="120" y="682" font-size="14" fill="#17705c">correction</text>
 <polygon points="880,683 985,735 880,787 775,735" fill="#dcefe7" stroke="#17705c" stroke-width="2.4"/>
 <text x="880" y="731" text-anchor="middle" font-size="19" font-weight="700" fill="#263238">Acceptance</text>
 <text x="880" y="755" text-anchor="middle" font-size="14" fill="#66737a">human judges</text>
 <line x1="985" y1="735" x2="1042" y2="735" stroke="#2e7d32" stroke-width="2.2" marker-end="url(#arrow)"/>
 <circle cx="1085" cy="735" r="40" fill="#e2f0e4" stroke="#2e7d32" stroke-width="2.4"/>
 <text x="1085" y="741" text-anchor="middle" font-size="18" font-weight="800" fill="#2e7d32">Done</text>
-<path d="M 775 735 L 90 735 L 90 262" fill="none" stroke="#17705c" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
-<text x="430" y="723" text-anchor="middle" font-size="15" fill="#17705c">redefine goal → next Plan</text>
+<path d="M 775 735 L 470 735 L 470 800 L 90 800 L 90 262" fill="none" stroke="#17705c" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<text x="560" y="723" text-anchor="middle" font-size="15" fill="#17705c">redefine goal → next Plan</text>
 <text x="48" y="825" font-size="14.5" fill="#66737a">Gate 1 and irreversible-act approval never shrink. Reducing Gate 2 is earned by maturity.</text>
 <g id="gather">
 <rect x="70" y="165" width="190" height="92" rx="14" fill="#dcefe7" stroke="#17705c" stroke-width="2"/>
@@ -58,8 +67,8 @@
 <rect x="820" y="150" width="310" height="122" rx="14" fill="#c2511f" opacity="0"><animate attributeName="opacity" dur="26.0s" repeatCount="indefinite" values="0;0;0.35;0;0" keyTimes="0;0.139;0.155;0.171;1"/></rect>
 <text x="975.0" y="180" text-anchor="middle" font-size="21" font-weight="700" fill="#263238">Gate 2 switch</text>
 <text x="975.0" y="204" text-anchor="middle" font-size="15.5" fill="#66737a">Conservative: review</text>
-<text x="975.0" y="224" text-anchor="middle" font-size="15.5" fill="#66737a">Balanced: notify</text>
-<text x="975.0" y="244" text-anchor="middle" font-size="15.5" fill="#66737a">Aggressive: off</text>
+<text x="975.0" y="224" text-anchor="middle" font-size="15.5" fill="#66737a">Balanced: notify + minor fixes</text>
+<text x="975.0" y="244" text-anchor="middle" font-size="15.5" fill="#66737a">Aggressive: off, self-improves</text>
 </g>
 <g id="implement">
 <rect x="90" y="490" width="215" height="96" rx="14" fill="#f7e3d7" stroke="#c2511f" stroke-width="2"/>
@@ -82,8 +91,8 @@
 <rect x="660" y="490" width="235" height="96" rx="14" fill="#c2511f" opacity="0"><animate attributeName="opacity" dur="26.0s" repeatCount="indefinite" values="0;0;0.35;0;0" keyTimes="0;0.462;0.478;0.494;1"/></rect>
 <rect x="660" y="490" width="235" height="96" rx="14" fill="#c2511f" opacity="0"><animate attributeName="opacity" dur="26.0s" repeatCount="indefinite" values="0;0;0.35;0;0" keyTimes="0;0.822;0.838;0.854;1"/></rect>
 <text x="777.5" y="524" text-anchor="middle" font-size="21" font-weight="700" fill="#263238">Discoveries queue</text>
-<text x="777.5" y="548" text-anchor="middle" font-size="15.5" fill="#66737a">new problems found</text>
-<text x="777.5" y="568" text-anchor="middle" font-size="15.5" fill="#66737a">next experiments</text>
+<text x="777.5" y="548" text-anchor="middle" font-size="15.5" fill="#66737a">problems + improvements</text>
+<text x="777.5" y="568" text-anchor="middle" font-size="15.5" fill="#66737a">agent adds, mode decides</text>
 </g>
 <g id="next">
 <rect x="955" y="490" width="175" height="96" rx="14" fill="#f7e3d7" stroke="#c2511f" stroke-width="2"/>

@@ -35,10 +35,10 @@ BOXES = [
     ("gate1", 305, 165, 225, 92, "Gate 1", ["goal + mode", "stop conditions"], "teal"),
     ("plan", 575, 165, 200, 92, "Spec + Plan", ["direction", "evidence bar"], "teal"),
     ("gate2", 820, 150, 310, 122, "Gate 2 switch", [
-        "Conservative: review", "Balanced: notify", "Aggressive: off"], "switch"),
+        "Conservative: review", "Balanced: notify + minor fixes", "Aggressive: off, self-improves"], "switch"),
     ("implement", 90, 490, 215, 96, "Implement", ["tasks in order", "run what changed"], "orange"),
     ("verify", 375, 490, 215, 96, "Verify", ["evidence, not claims", "fail -> fix / re-plan"], "orange"),
-    ("queue", 660, 490, 235, 96, "Discoveries queue", ["new problems found", "next experiments"], "orange"),
+    ("queue", 660, 490, 235, 96, "Discoveries queue", ["problems + improvements", "agent adds, mode decides"], "orange"),
     ("next", 955, 490, 175, 96, "Next step", ["pick from queue", "keep going"], "orange"),
     ("stop", 820, 392, 310, 58, "Stop conditions exit", [
         "permission · irreversible · fork · premise · budget"], "stop"),
@@ -165,8 +165,8 @@ def build():
     s.append(f'<text x="62" y="390" font-size="16" font-weight="800" '
              f'fill="{ORANGE}">BUILD — LONG LOOP · AGENT ALONE</text>')
     s.append(f'<text x="62" y="428" font-size="15" fill="{MUTED}">'
-             'Stage report = checkpoint, not a stop '
-             '(outside Conservative mode).</text>')
+             'Stage reports stream out; human may correct anytime — '
+             'absence just defers correction to acceptance.</text>')
 
     # Arrows under boxes
     s.append(arrow(260, 211, 300, 211, TEAL))
@@ -191,6 +191,32 @@ def build():
     s.append(f'<path d="M 975 450 L 975 690 L 940 690" fill="none" '
              f'stroke="#b3261e" stroke-width="2.2" '
              f'stroke-dasharray="7 6" marker-end="url(#arrow)"/>')
+    # Plan is itself a mini loop: iterate until the plan is done
+    s.append(f'<path d="M 675 257 L 675 292 L 418 292 L 418 262" '
+             f'fill="none" stroke="{TEAL}" stroke-width="2.2" '
+             f'stroke-dasharray="7 6" marker-end="url(#arrow)"/>')
+    s.append(f'<text x="420" y="284" text-anchor="middle" '
+             f'font-size="15" fill="{TEAL}">plan loop: iterate until '
+             f'the plan is done</text>')
+    # Human on call during Build: status out, correction in, anytime
+    s.append(f'<rect x="70" y="695" width="330" height="72" rx="14" '
+             f'fill="{TEAL_BG}" stroke="{TEAL}" stroke-width="2"/>')
+    s.append(f'<text x="235" y="724" text-anchor="middle" '
+             f'font-size="18" font-weight="700" fill="{INK}">'
+             'Human on call</text>')
+    s.append(f'<text x="235" y="748" text-anchor="middle" '
+             f'font-size="14.5" fill="{MUTED}">reads status, may '
+             'inject correction anytime</text>')
+    s.append(f'<path d="M 300 660 L 300 690" fill="none" '
+             f'stroke="{ORANGE}" stroke-width="2.2" '
+             f'marker-end="url(#arrow)"/>')
+    s.append(f'<text x="312" y="682" font-size="14" '
+             f'fill="{ORANGE}">status</text>')
+    s.append(f'<path d="M 170 695 L 170 592" fill="none" '
+             f'stroke="{TEAL}" stroke-width="2.2" '
+             f'stroke-dasharray="7 6" marker-end="url(#arrow)"/>')
+    s.append(f'<text x="120" y="682" font-size="14" '
+             f'fill="{TEAL}">correction</text>')
     # Acceptance diamond + Done
     ax, ay = CENTERS["accept"]
     s.append(f'<polygon points="{ax},{ay - 52} {ax + 105},{ay} '
@@ -207,10 +233,10 @@ def build():
     s.append(f'<text x="1085" y="{ay + 6}" text-anchor="middle" '
              f'font-size="18" font-weight="800" fill="{GREEN}">Done</text>')
     # Redefine-goal return
-    s.append(f'<path d="M {ax - 105} {ay} L 90 {ay} L 90 262" '
+    s.append(f'<path d="M {ax - 105} {ay} L 470 {ay} L 470 800 L 90 800 L 90 262" '
              f'fill="none" stroke="{TEAL}" stroke-width="2.2" '
              f'stroke-dasharray="7 6" marker-end="url(#arrow)"/>')
-    s.append(f'<text x="430" y="{ay - 12}" text-anchor="middle" '
+    s.append(f'<text x="560" y="{ay - 12}" text-anchor="middle" '
              f'font-size="15" fill="{TEAL}">redefine goal → next '
              f'Plan</text>')
     s.append(f'<text x="48" y="825" font-size="14.5" fill="{MUTED}">'

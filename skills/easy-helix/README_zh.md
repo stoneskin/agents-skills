@@ -9,10 +9,12 @@ spec、plan、implement、verify、CI、复盘——失败回环，不走死胡�
 ticket、仓库和上下文，把结论连同来源写下来；人在两头做决定，
 不一路被盘问。**Plan** 短、人机一起：**Gate 1** 先由 agent 用
 自己的话复述目标（核心目标、真正的问题、隐含约束、歧义），确认
-结论，并定方向、自主模式和停止条件。**Gate 2** 是按模式拨的
-开关——保守模式写代码前审 plan，平衡模式发通知后继续，激进
-模式不用 Gate 2。**Build** 长、agent 独自跑：实现、带证据验证、
-发现的问题进队列、继续推进；阶段汇报是检查点，不是停工点。
+结论，并定方向、自主模式和停止条件；Plan 本身也是个小 loop，
+迭代到 plan 完成。**Gate 2** 是按模式拨的开关——保守模式写
+代码前审 plan，平衡模式发通知、做少许修改，激进模式不用
+Gate 2、主动改进 application。**Build** 长、agent 独自跑：实现、
+带证据验证、发现的问题和改进目标进队列、继续推进；状态持续
+汇报，人随时可以传入纠偏。
 人到验收时回来（或停止条件触发时），批准 merge，验收、打回，
 或重定 goal 进下一轮。减少 Gate 2 是成熟的标志；Gate 1 和
 不可逆动作拍板永不缩水。见
@@ -23,7 +25,7 @@ ticket、仓库和上下文，把结论连同来源写下来；人在两头做�
 
 ![easy-helix 2.0 loop](diagrams/easy-helix-loop-v2.svg)
 
-2.0 循环动画：Plan 一次，Build 绕发现队列两圈，停止条件退出，验收 → Done。（[图说明](diagrams/README.md)；1.x 图在 [archived/v1/](archived/v1/diagrams/)）
+2.0 大循环动画：Plan 迭代到 plan 完成，Build 绕发现队列转、状态持续汇报给 on call 的人，停止条件退出，验收 → Done。详细的内层 loop 图也保留——同一循环的两个尺度。（[图说明](diagrams/README.md)）
 
 ## 安装
 
@@ -67,6 +69,6 @@ skill（都不是硬依赖）：`jira` 或 `github-issues` 读 ticket，
 - `references/` — spec/plan 模板、AGENTS.md 规则、宿主钩子
 - `scripts/` — preflight 检查、session-start 与触发提醒钩子
 - `hooks/` — OpenCode 触发提醒插件
-- `diagrams/` — 2.0 循环动画图
-- `archived/` — 已 supersede 的 1.x 图与说明，留作查阅
+- `diagrams/` — 两个尺度的循环动画图（2.0 大循环 + 详细内层 loop）
+- `archived/` — 1.x 到 2.0 改了什么，留作查阅
 - `tests/` — 脚本的 stdlib unittest

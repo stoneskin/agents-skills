@@ -17,8 +17,11 @@ add the entry in the same PR that changes the skill.
   with the 1.x flow. Version jumps to 2.0.0 because the mental
   model changed (power distribution), not because it is finished —
   trials continue.
-- New 2.0 loop diagram (`diagrams/easy-helix-loop-v2.svg`); the 1.x
-  diagram and its generator move to `archived/v1/`.
+- New 2.0 macro loop diagram (`diagrams/easy-helix-loop-v2.svg`);
+  the detailed inner-loop diagram stays alongside it — two scales
+  of the same loop. Plan is itself a mini loop; Build streams
+  status and accepts correction at any time; Aggressive mode
+  self-improves.
 
 ## 0.1.4 (unreleased)
 

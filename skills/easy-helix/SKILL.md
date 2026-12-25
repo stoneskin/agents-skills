@@ -15,10 +15,13 @@ Ticket in, merged PR out, in one loop — **plan short, build long**
 conclusions, direction, autonomy mode, stop conditions), spec and
 plan, then the **Gate 2 switch** — its weight is set by mode
 (Conservative reviews the plan, Balanced posts it as a notification,
-Aggressive drops it). Build is a long agent-only phase: implement,
-verify, queue discoveries, keep going; stage reports are checkpoints,
-not stops. The human returns at acceptance, or when a stop condition
-fires. Human involvement concentrates at the two ends. Reducing or
+Aggressive drops it). Plan is itself a mini loop: iterate
+gather/confirm/draft/challenge until the plan is done, rarely one
+pass. Build is a long agent-only phase: implement, verify, queue
+discoveries, keep going; stage reports stream out as checkpoints,
+not stops, and the human may inject a correction at any time —
+absence defers correction to acceptance. The human returns at
+acceptance, or when a stop condition fires. Human involvement concentrates at the two ends. Reducing or
 dropping Gate 2 is a sign of maturity; Gate 1 and approval of
 irreversible acts never shrink. Mode definitions and stop conditions:
 `references/autonomy-modes.md`.
@@ -52,12 +55,17 @@ direction is set by the autonomy mode:
 - **Conservative**: do only what the ticket's acceptance needs;
   acceptance met means stop and report. Anything else is an
   **Option** (one line: what, why, cost), done only if selected.
-- **Balanced**: also fix problems discovered along the way and take
-  the obvious next step inside the direction; anything that changes
+- **Balanced**: complete the agreed tasks, also fix problems
+  discovered along the way, make minor improvements, and take the
+  obvious next step inside the direction; anything that changes
   direction or scope is an Option or a stop.
-- **Aggressive**: Build is open-ended inside the direction —
-  discoveries enter the queue and get solved, results spawn next
-  experiments, stage acceptance does not stop the run.
+- **Aggressive**: the goal may be higher or fuzzier and the agent
+  improves the application on its own initiative — noticing
+  insufficiencies while building/testing, adding improvement goals
+  to the queue, pursuing them inside the direction. Discoveries
+  get solved, results spawn next experiments, stage acceptance
+  does not stop the run. Self-set goals stay visible in the queue
+  and bounded by direction, stop conditions and budget.
 
 Before you add a file, function, parameter, dependency or doc, ask
 what breaks if it is skipped; if nothing does and it is outside the
@@ -267,9 +275,13 @@ Build runs long and alone. Work the tasks, verify as you go, and
 when results reveal new problems or next experiments, add them to a
 discoveries queue (the repo backlog file or the spec dir's queue
 section — agree where at Gate 1) and keep going at the mode's range.
-Report at stage checkpoints — what was done, what evidence, what was
-found, what is queued next — without treating the checkpoint as a
-stopping point (Conservative excepted: acceptance met means stop).
+Report status continuously at stage checkpoints — what was done,
+what evidence, what was found, what is queued next — without
+treating the checkpoint as a stopping point (Conservative
+excepted: acceptance met means stop). The human may inject a
+correction at any time off that stream; when one lands, re-plan
+around it (Gate 1 if direction changes). Silence means continue,
+not approval of every step.
 Stop only on a stop condition agreed at Gate 1; when one fires,
 report what fired, what is prepared, and the options, then wait.
 

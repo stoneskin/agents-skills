@@ -13,11 +13,13 @@ being interrogated along the way. **Plan** is short and shared:
 **Gate 1** opens with the agent restating the goal in its own words
 (core goal, real problem, implicit constraints, ambiguity), confirms
 its conclusions, and agrees direction, autonomy mode and stop
-conditions. **Gate 2** is a switch set by mode — Conservative
-reviews the plan before code, Balanced posts it as a notification,
-Aggressive drops it. **Build** is long and agent-only: implement,
-verify with evidence, queue discoveries, keep going; stage reports
-are checkpoints, not stops. The human returns at acceptance (or on
+conditions; Plan itself loops until the plan is done. **Gate 2**
+is a switch set by mode — Conservative reviews the plan before
+code, Balanced notifies and allows minor fixes, Aggressive drops
+it and improves the application on its own initiative. **Build**
+is long and agent-only: implement, verify with evidence, queue
+discoveries and improvement goals, keep going; status streams out
+and the human may inject a correction at any time. The human returns at acceptance (or on
 a stop condition), approves the merge, and accepts, sends back, or
 redefines the goal for the next loop. Reducing Gate 2 is a sign of
 maturity; Gate 1 and irreversible-act approval never shrink. See
@@ -29,7 +31,7 @@ in [CHANGELOG.md](CHANGELOG.md).
 
 ![easy-helix 2.0 loop](diagrams/easy-helix-loop-v2.svg)
 
-The 2.0 loop, animated: Plan once, Build twice around the discoveries queue, exit on a stop condition, accepted → Done. ([Diagram notes](diagrams/README.md); the 1.x diagram is in [archived/v1/](archived/v1/diagrams/))
+The 2.0 macro loop, animated: Plan iterates until the plan is done, Build loops around the discoveries queue while status streams to the human on call, exit on a stop condition, accepted → Done. The detailed inner-loop diagram is kept alongside it — two scales of the same loop. ([Diagram notes](diagrams/README.md))
 
 ## Install
 
@@ -76,6 +78,6 @@ instruction alone. See [references/host-hooks.md](references/host-hooks.md):
 - `references/` — spec/plan templates, AGENTS.md rules, host hooks
 - `scripts/` — preflight check, session-start and trigger-reminder hooks
 - `hooks/` — OpenCode trigger-reminder plugin
-- `diagrams/` — the animated 2.0 loop diagram
-- `archived/` — superseded 1.x diagram and notes, kept for reference
+- `diagrams/` — animated loop diagrams at two scales (2.0 macro + detailed inner loop)
+- `archived/` — what changed from 1.x, kept for reference
 - `tests/` — stdlib unittest for the scripts

@@ -17,8 +17,8 @@ Open work on the shelf skills, mostly easy-helix (the AI SDLC loop). Team and co
 
 - [x] Loop diagram redrawn for 2.0 (2026-12-25): plan short / build
   long, Gate 2 switch by autonomy mode, discoveries queue, stop
-  conditions exit to acceptance. 1.x diagram archived under
-  `skills/easy-helix/archived/v1/`.
+  conditions exit to acceptance. Detailed inner-loop diagram kept
+  alongside — two scales of the same loop.
 
 - [x] easy-helix 0.1.2 (2026-12-19): version bump for the session-start hook fix.
 
