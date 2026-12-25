@@ -3,7 +3,13 @@
 Versions match `index.json` at the shelf root. Bump the version and
 add the entry in the same PR that changes the skill.
 
-## 2.0.0 (unreleased)
+## 2.0.1 (unreleased)
+
+- Permission model: allow most, ask where it matters — rules lock
+  the irreversible line, model judgment covers the grey zone.
+  Copilot wiring in `references/host-hooks.md`.
+
+## 2.0.0
 
 - Autonomy modes: plan short / build long. Human involvement moves
   to the two ends — Gate 1 (goal, direction, mode, stop conditions)
