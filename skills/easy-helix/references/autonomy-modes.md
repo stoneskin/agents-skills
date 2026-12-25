@@ -126,6 +126,33 @@ itself a stop condition outside Conservative mode.
   fired, and whether the mode was right. That record is how the
   next task's mode gets chosen on evidence.
 
+## Permissions: allow most, ask where it matters
+
+Host permission prompts are the same problem in miniature. A host
+that asks about almost everything does not make the human a
+gatekeeper; it makes them a rubber stamp pressing Enter, and the
+gatekeeping quietly stops happening while the agent stalls. Approval
+fatigue destroys the signal the prompts were meant to create.
+
+So the permission model mirrors the modes: allow most, ask only
+where asking carries information. Two layers:
+
+- **Rules (deterministic).** Reversible and inside the agreed
+  direction: auto-allow, no prompt. Irreversible (push, merge,
+  delete, send, publish, change shared config) or outside the
+  direction: always ask. This layer is written down — host deny
+  rules, hard stops — and never depends on model discretion. It is
+  the stop-conditions list enforced by the host.
+- **Model judgment (the grey zone).** What the rules do not cover,
+  the model assesses itself and asks only when the risk warrants
+  it (Copilot's assisted permissions are this shape). Model
+  judgment can be wrong, so it governs the grey zone only — never
+  the irreversible line.
+
+Without this, a long Build is unusable: the human becomes the
+bottleneck the loop was designed to remove. Host wiring is in
+[host-hooks.md](host-hooks.md#permissions-allow-most).
+
 ## Open questions
 
 - Mode selection: human picks at Plan, or agent proposes from

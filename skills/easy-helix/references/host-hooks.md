@@ -162,6 +162,39 @@ Not yet verified on a real Copilot CLI install — confirm the appended
 line reaches the model on your version before relying on it; the
 text rule remains the fallback.
 
+## Permissions: allow most
+
+easy-helix assumes the host allows most tool calls and asks only at
+stop conditions (see
+[autonomy-modes.md](autonomy-modes.md#permissions-allow-most-ask-where-it-matters)).
+A host that prompts for almost everything turns the human into a
+rubber stamp and makes a long Build unusable.
+
+Copilot CLI:
+
+- Start with `copilot --allow-all-tools` — every tool runs without
+  a prompt; path and URL checks still apply. `--allow-all` /
+  `--yolo` also drops those two; prefer the narrower flag.
+- Already in a session: `/yolo` (or `/permissions allow-all`)
+  turns it on without restarting; `/reset-allowed-tools` revokes.
+- Keep the irreversible line with deny rules, which win over
+  allow-all: e.g. `--deny-tool` for the shell commands that push,
+  merge, delete or publish. Deny syntax follows the CLI reference
+  (`shell(git push:*)` style filters).
+- Grey zone: assisted permissions (`/permissions assisted`) lets a
+  model review decide what needs the human, instead of asking
+  about everything.
+
+VS Code Copilot: pick **Allow all** in the chat permissions
+picker (or `/yolo` in session); permanent form is
+`"chat.tools.global.autoApprove": true` in user settings, with
+`chat.tools.terminal.autoApprove` rules keeping destructive
+commands prompting.
+
+Business/Enterprise licences may have allow-all disabled by an
+administrator; if the flag has no effect, that is why, and assisted
+permissions are the fallback.
+
 ## Removing the hook
 
 Delete the JSON entry (or the plugin). The script itself is inert
