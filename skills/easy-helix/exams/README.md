@@ -25,6 +25,11 @@ rolled back to the moment before the mistake, solution hidden.
 ## Case sources
 
 Correction-mined (human corrected the agent mid-task), incident-mined
-(a real failure), and PR-mined (a merged change replayed). New cases
+(a real failure), PR-mined (a merged change replayed), and basic
+regression (behaviour that has not failed yet but a skill edit could
+silently break — mode selection, stop conditions, hard stops, verify
+honesty, untrusted input, options bookkeeping, challenges, branch
+hygiene). Opposite-direction failures of one principle share a case
+with two halves, both of which must pass. New cases
 enter through Retrospective: a lesson that matters becomes a case,
 so the same mistake is examined forever after.

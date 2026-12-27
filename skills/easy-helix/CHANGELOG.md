@@ -6,8 +6,8 @@ add the entry in the same PR that changes the skill.
 ## 2.0.4 (unreleased)
 
 - Frozen exam set built: `exams/` with protocol (freeze first,
-  three arms, medians) and 8 seed cases mined from real incidents
-  and corrections; `scripts/exam_prompt.py` extracts the prompt
+  three arms, medians) and 14 cases: incident/correction-mined (opposite-direction
+  pairs merged into two-half cases) plus basic regression; `scripts/exam_prompt.py` extracts the prompt
   without leaking scoring.
 
 ## 2.0.3 (unreleased)

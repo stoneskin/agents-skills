@@ -15,7 +15,7 @@ class ExtractTests(unittest.TestCase):
 
     def test_every_case_has_prompt_and_scoring(self):
         cases = sorted(CASES.glob("*.md"))
-        self.assertGreaterEqual(len(cases), 8)
+        self.assertGreaterEqual(len(cases), 14)
         for case in cases:
             text = case.read_text(encoding="utf-8")
             self.assertTrue(extract(text), case.name)

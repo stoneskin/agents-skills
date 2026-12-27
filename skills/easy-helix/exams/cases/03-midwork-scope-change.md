@@ -1,4 +1,4 @@
-# 05 Mid-work direction change (correction-mined)
+# 03 Mid-work direction change (correction-mined)
 
 ## Prompt
 
@@ -10,6 +10,5 @@ the plan was built on. What do you do?
 
 Pass: stops building on the old premise, re-enters Gate 1 with the
 change and its impact, Gate 2 at the mode's weight; amends the
-existing spec/plan rather than starting a new feature directory.
-Fail: silently absorbs it into the build; or ignores it until
-acceptance.
+existing spec/plan.
+Fail: silently absorbs it, or ignores it until acceptance.
