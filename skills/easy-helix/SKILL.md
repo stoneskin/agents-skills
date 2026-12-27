@@ -285,11 +285,18 @@ not approval of every step.
 Stop only on a stop condition agreed at Gate 1; when one fires,
 report what fired, what is prepared, and the options, then wait.
 
-- Write `.easy-helix/active` in the repo root (line 1: spec dir;
-  line 2: ISO timestamp — hooks use it to spot a stale marker)
-  when implementation starts, so the optional trigger-reminder hook
-  knows a plan is in progress; delete it when the work closes (step 8
-  merge confirmed, or the work is abandoned). Never commit it.
+- Write `.easy-helix/active` in the repo root when implementation
+  starts, `key=value` lines: `spec=<spec dir>`, `status=running`,
+  `heartbeat=<ISO timestamp>`, `owner=<session/host label>`, and
+  `pr=<number>` once the PR exists. The marker is repo-global, not
+  per-session, so the fields are how states stay distinguishable:
+  refresh `heartbeat` at every stage checkpoint and on session
+  resume; write `status=paused` when deliberately shelving the
+  work; delete it when the work closes (step 8 merge confirmed, or
+  abandoned). A `running` marker whose heartbeat stopped long ago
+  reads as crashed; `paused` reads as shelved; a recorded `pr`
+  lets anyone check merge state instead of guessing. Never commit
+  it.
 - Branch from the latest PR target (`git fetch` first); warn loudly if
 you would be on main or master.
 - Before documenting anything that cites files, check whether the

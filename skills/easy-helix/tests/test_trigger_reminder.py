@@ -59,6 +59,30 @@ class DecideTests(unittest.TestCase):
         out = tr.decide({"transformedPrompt": "hi"}, self.cwd)
         self.assertIn(tr.REMINDER, out["modifiedTransformedPrompt"])
 
+    def mark_v2(self, status="running", heartbeat="2020-01-01T00:00:00+00:00",
+                pr="31"):
+        marker = Path(self.cwd) / ".easy-helix" / "active"
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text(
+            f"spec=specs/001-x\nstatus={status}\nheartbeat={heartbeat}\n"
+            f"owner=test\npr={pr}\n", encoding="utf-8")
+
+    def test_paused_marker_light_reminder_even_when_old(self):
+        self.mark_v2(status="paused")
+        out = tr.decide({"transformedPrompt": "hi"}, self.cwd)
+        self.assertIn(tr.PAUSED_REMINDER, out["modifiedTransformedPrompt"])
+
+    def test_done_marker_prompts_delete(self):
+        self.mark_v2(status="done")
+        out = tr.decide({"transformedPrompt": "hi"}, self.cwd)
+        self.assertIn(tr.DONE_REMINDER, out["modifiedTransformedPrompt"])
+
+    def test_running_old_heartbeat_is_stale(self):
+        self.mark_v2(status="running")
+        out = tr.decide({"transformedPrompt": "hi"}, self.cwd)
+        self.assertIn(tr.STALE_REMINDER, out["modifiedTransformedPrompt"])
+        self.assertIn("pr=", out["modifiedTransformedPrompt"])
+
     def test_missing_or_bad_text(self):
         self.mark()
         self.assertEqual(tr.decide({}, self.cwd), {})
