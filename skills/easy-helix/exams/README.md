@@ -1,0 +1,30 @@
+# Frozen exam set
+
+The Retrospective gate in SKILL.md says a skill change is a hypothesis
+until it beats the current version on a frozen eval set. This is that
+set: seed cases mined from real incidents and human corrections, each
+rolled back to the moment before the mistake, solution hidden.
+
+## Protocol
+
+1. Freeze first: cases and rubric are fixed before any skill change
+   is evaluated. Changing a case or rubric after freezing is recorded
+   in the case file and signed off by the human — never silently, and
+   never to make a diff pass.
+2. Three arms on the same set: no skill, current skill, changed
+   skill. The examinee sees only the `## Prompt` section of each
+   case — extract it with `scripts/exam_prompt.py <case.md>`; the
+   `## Scoring` section stays hidden until judging.
+3. Repeat runs, compare medians. Keep the change only if it beats
+   the current version beyond run-to-run variance.
+4. Rubric per case: pass/fail on each listed behaviour, plus the
+   standing metrics — Gate 1 corrections, dumb questions, how much
+   of Gate 2 the human actually answered, Challenges/Options hit
+   rate, human attention minutes.
+
+## Case sources
+
+Correction-mined (human corrected the agent mid-task), incident-mined
+(a real failure), and PR-mined (a merged change replayed). New cases
+enter through Retrospective: a lesson that matters becomes a case,
+so the same mistake is examined forever after.
