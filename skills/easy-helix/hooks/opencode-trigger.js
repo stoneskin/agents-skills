@@ -13,10 +13,19 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const STALE_REMINDER =
-  "[easy-helix] The .easy-helix/active marker is over 7 days old — " +
-  "likely left behind by a crashed session or an unconfirmed merge. " +
-  "Ask the user whether that loop is still running; if not, delete " +
-  "the marker instead of treating the plan as in progress.";
+  "[easy-helix] The .easy-helix/active marker says running but its " +
+  "heartbeat stopped over 7 days ago — crashed session, shelved " +
+  "work, or an unconfirmed merge. If it records a pr= number, check " +
+  "that PR's state first (merged = finished, delete the marker); " +
+  "otherwise ask the user whether the loop is still alive before " +
+  "treating the plan as in progress.";
+const PAUSED_REMINDER =
+  "[easy-helix] A plan is paused (.easy-helix/active, status=paused). " +
+  "Do not treat it as in progress; resume it only if the user asks, " +
+  "and refresh status/heartbeat when you do.";
+const DONE_REMINDER =
+  "[easy-helix] The .easy-helix/active marker says status=done but " +
+  "was never deleted. Delete it; no plan is in progress.";
 
 const REMINDER =
   "[easy-helix] An approved plan is in progress (.easy-helix/active). " +
@@ -32,9 +41,19 @@ export default async ({ directory }) => ({
       if (!existsSync(marker)) return;
       let reminder = REMINDER;
       try {
-        const stamp = Date.parse(readFileSync(marker, "utf8").split("\n")[1]);
-        if (!Number.isNaN(stamp) && Date.now() - stamp > 7 * 864e5)
-          reminder = STALE_REMINDER;
+        const lines = readFileSync(marker, "utf8").split("\n");
+        const fields = {};
+        for (const line of lines) {
+          const i = line.indexOf("=");
+          if (i > 0) fields[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+        }
+        if (fields.status === "paused") reminder = PAUSED_REMINDER;
+        else if (fields.status === "done") reminder = DONE_REMINDER;
+        else {
+          const stamp = Date.parse(fields.heartbeat ?? lines[1]);
+          if (!Number.isNaN(stamp) && Date.now() - stamp > 7 * 864e5)
+            reminder = STALE_REMINDER;
+        }
       } catch {}
       const parts = output?.parts ?? output?.message?.parts;
       if (!Array.isArray(parts)) {

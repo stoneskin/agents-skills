@@ -3,6 +3,14 @@
 Versions match `index.json` at the shelf root. Bump the version and
 add the entry in the same PR that changes the skill.
 
+## 2.0.3 (unreleased)
+
+- Marker v2: `.easy-helix/active` is `key=value` (spec, status,
+  heartbeat, owner, pr). Hooks route by status — paused gets a
+  light reminder, done prompts deletion, running with a stopped
+  heartbeat is stale and points at the recorded PR for a merge
+  check. Crashed vs shelved vs finished are now distinguishable.
+
 ## 2.0.2 (unreleased)
 
 - Stale-marker recovery: `.easy-helix/active` carries an ISO

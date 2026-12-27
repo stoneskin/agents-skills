@@ -29,23 +29,54 @@ REMINDER = (
 MARKER = Path(".easy-helix") / "active"
 STALE_AFTER = timedelta(days=7)
 STALE_REMINDER = (
-    "[easy-helix] The .easy-helix/active marker is over 7 days old — "
-    "likely left behind by a crashed session or an unconfirmed merge. "
-    "Ask the user whether that loop is still running; if not, delete "
-    "the marker instead of treating the plan as in progress."
+    "[easy-helix] The .easy-helix/active marker says running but its "
+    "heartbeat stopped over 7 days ago — crashed session, shelved "
+    "work, or an unconfirmed merge. If it records a pr= number, check "
+    "that PR's state first (merged = finished, delete the marker); "
+    "otherwise ask the user whether the loop is still alive before "
+    "treating the plan as in progress."
+)
+PAUSED_REMINDER = (
+    "[easy-helix] A plan is paused (.easy-helix/active, status=paused). "
+    "Do not treat it as in progress; resume it only if the user asks, "
+    "and refresh status/heartbeat when you do."
+)
+DONE_REMINDER = (
+    "[easy-helix] The .easy-helix/active marker says status=done but "
+    "was never deleted. Delete it; no plan is in progress."
 )
 
 
-def reminder_for(marker: Path) -> str:
+def parse_marker(marker: Path) -> dict:
+    fields = {}
     try:
         lines = marker.read_text(encoding="utf-8").splitlines()
-        stamp = datetime.fromisoformat(lines[1].strip())
+    except Exception:
+        return fields
+    for line in lines:
+        if "=" in line:
+            key, _, value = line.partition("=")
+            fields[key.strip()] = value.strip()
+    if "heartbeat" not in fields and len(lines) > 1:
+        fields["heartbeat"] = lines[1].strip()  # pre-v2 two-line format
+    return fields
+
+
+def reminder_for(marker: Path) -> str:
+    fields = parse_marker(marker)
+    status = fields.get("status", "running")
+    if status == "paused":
+        return PAUSED_REMINDER
+    if status == "done":
+        return DONE_REMINDER
+    try:
+        stamp = datetime.fromisoformat(fields["heartbeat"])
         if stamp.tzinfo is None:
             stamp = stamp.replace(tzinfo=timezone.utc)
         if datetime.now(timezone.utc) - stamp > STALE_AFTER:
             return STALE_REMINDER
     except Exception:
-        pass  # No/unreadable timestamp: treat as fresh, never break.
+        pass  # No/unreadable heartbeat: treat as fresh, never break.
     return REMINDER
 
 
