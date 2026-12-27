@@ -9,8 +9,14 @@
 // Install: copy to ~/.config/opencode/plugins/ (global) or
 // .opencode/plugins/ (project). See references/host-hooks.md.
 
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+
+const STALE_REMINDER =
+  "[easy-helix] The .easy-helix/active marker is over 7 days old — " +
+  "likely left behind by a crashed session or an unconfirmed merge. " +
+  "Ask the user whether that loop is still running; if not, delete " +
+  "the marker instead of treating the plan as in progress.";
 
 const REMINDER =
   "[easy-helix] An approved plan is in progress (.easy-helix/active). " +
@@ -22,7 +28,14 @@ const REMINDER =
 export default async ({ directory }) => ({
   "chat.message": async (input, output) => {
     try {
-      if (!existsSync(join(directory, ".easy-helix", "active"))) return;
+      const marker = join(directory, ".easy-helix", "active");
+      if (!existsSync(marker)) return;
+      let reminder = REMINDER;
+      try {
+        const stamp = Date.parse(readFileSync(marker, "utf8").split("\n")[1]);
+        if (!Number.isNaN(stamp) && Date.now() - stamp > 7 * 864e5)
+          reminder = STALE_REMINDER;
+      } catch {}
       const parts = output?.parts ?? output?.message?.parts;
       if (!Array.isArray(parts)) {
         console.warn(
@@ -31,9 +44,9 @@ export default async ({ directory }) => ({
         );
         return;
       }
-      if (parts.some((p) => p?.type === "text" && p.text?.includes(REMINDER)))
+      if (parts.some((p) => p?.type === "text" && p.text?.includes(reminder)))
         return;
-      parts.push({ type: "text", text: REMINDER });
+      parts.push({ type: "text", text: reminder });
     } catch {
       // A hook must never break the session.
     }
