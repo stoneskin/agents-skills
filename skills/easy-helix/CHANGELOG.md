@@ -3,6 +3,14 @@
 Versions match `index.json` at the shelf root. Bump the version and
 add the entry in the same PR that changes the skill.
 
+## 2.0.2 (unreleased)
+
+- Stale-marker recovery: `.easy-helix/active` carries an ISO
+  timestamp; both trigger hooks prompt to clear it when over
+  7 days old instead of nagging forever.
+- Rule retirement in Retrospective; check negative control in
+  the Verify test check.
+
 ## 2.0.1 (unreleased)
 
 - Permission model: allow most, ask where it matters — rules lock

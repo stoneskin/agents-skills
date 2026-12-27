@@ -285,7 +285,8 @@ not approval of every step.
 Stop only on a stop condition agreed at Gate 1; when one fires,
 report what fired, what is prepared, and the options, then wait.
 
-- Write `.easy-helix/active` in the repo root (one line: the spec dir)
+- Write `.easy-helix/active` in the repo root (line 1: spec dir;
+  line 2: ISO timestamp — hooks use it to spot a stale marker)
   when implementation starts, so the optional trigger-reminder hook
   knows a plan is in progress; delete it when the work closes (step 8
   merge confirmed, or the work is abandoned). Never commit it.
@@ -318,7 +319,9 @@ deviations; task closure X of Y. Mark Tested only if you ran it;
 anything not run is "not run", with the reason. Doc check: a code change
 whose standing docs were not updated in the same change is a Deviation.
 Test check: a code change with no covering test run in this session is
-a Deviation. If a row is Deviated or Missing, loop back to plan or
+a Deviation. Negative control: a new check (test/lint/hook/gate) ships
+with evidence it fails when the fix is removed, catching the error
+class, not just this instance — passing alone proves nothing. If a row is Deviated or Missing, loop back to plan or
 implementation once and re-verify; a second failure stops and reports.
 
 ### 8. After the PR
@@ -347,6 +350,9 @@ a step that was wrong, missing or wasted effort, a question that should
 have been a default, an Option always declined. Each with the exact
 diff to this skill. Show the diffs; never edit the installed copy
 silently. Write "none" if there are none; do not invent lessons.
+Rule retirement: when a lint/test/hook now covers a written rule,
+propose deleting the MD line and keeping only intent and why — a
+line in MD is a request; a failing build is a check.
 
 #### Skill changes pass a frozen eval set
 

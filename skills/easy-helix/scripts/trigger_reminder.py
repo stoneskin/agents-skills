@@ -16,6 +16,7 @@ always exits 0 — a hook must never break the session.
 import json
 import os
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REMINDER = (
@@ -26,6 +27,26 @@ REMINDER = (
     "scope, decide yourself."
 )
 MARKER = Path(".easy-helix") / "active"
+STALE_AFTER = timedelta(days=7)
+STALE_REMINDER = (
+    "[easy-helix] The .easy-helix/active marker is over 7 days old — "
+    "likely left behind by a crashed session or an unconfirmed merge. "
+    "Ask the user whether that loop is still running; if not, delete "
+    "the marker instead of treating the plan as in progress."
+)
+
+
+def reminder_for(marker: Path) -> str:
+    try:
+        lines = marker.read_text(encoding="utf-8").splitlines()
+        stamp = datetime.fromisoformat(lines[1].strip())
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+        if datetime.now(timezone.utc) - stamp > STALE_AFTER:
+            return STALE_REMINDER
+    except Exception:
+        pass  # No/unreadable timestamp: treat as fresh, never break.
+    return REMINDER
 
 
 def decide(payload: dict, cwd: str) -> dict:
@@ -40,11 +61,12 @@ def decide(payload: dict, cwd: str) -> dict:
                   "input has no transformedPrompt/prompt text; reminder "
                   "not injected", file=sys.stderr)
         return {}
-    if REMINDER in text:
-        return {}
     if not marker.exists():
         return {}
-    return {"modifiedTransformedPrompt": text + "\n\n" + REMINDER}
+    reminder = reminder_for(marker)
+    if reminder in text:
+        return {}
+    return {"modifiedTransformedPrompt": text + "\n\n" + reminder}
 
 
 def main() -> int:

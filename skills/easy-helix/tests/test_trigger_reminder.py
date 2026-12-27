@@ -40,6 +40,25 @@ class DecideTests(unittest.TestCase):
         text = "hi\n\n" + tr.REMINDER
         self.assertEqual(tr.decide({"transformedPrompt": text}, self.cwd), {})
 
+    def test_stale_marker_prompts_to_clear(self):
+        marker = Path(self.cwd) / ".easy-helix" / "active"
+        marker.parent.mkdir(parents=True)
+        marker.write_text("specs/001-x\n2020-01-01T00:00:00+00:00\n",
+                          encoding="utf-8")
+        out = tr.decide({"transformedPrompt": "hi"}, self.cwd)
+        self.assertIn(tr.STALE_REMINDER, out["modifiedTransformedPrompt"])
+        self.assertNotIn(tr.REMINDER, out["modifiedTransformedPrompt"])
+
+    def test_fresh_timestamp_keeps_normal_reminder(self):
+        from datetime import datetime, timezone
+        marker = Path(self.cwd) / ".easy-helix" / "active"
+        marker.parent.mkdir(parents=True)
+        marker.write_text(
+            "specs/001-x\n" + datetime.now(timezone.utc).isoformat() + "\n",
+            encoding="utf-8")
+        out = tr.decide({"transformedPrompt": "hi"}, self.cwd)
+        self.assertIn(tr.REMINDER, out["modifiedTransformedPrompt"])
+
     def test_missing_or_bad_text(self):
         self.mark()
         self.assertEqual(tr.decide({}, self.cwd), {})
