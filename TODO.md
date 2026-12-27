@@ -13,6 +13,9 @@ Open work on the shelf skills, mostly easy-helix (the AI SDLC loop). Team and co
 
 - [ ] Shadow-mode rollout for new automation (e.g. tier-2 scope-guard edit blocking): manual run first, then shadow mode (evaluate only, no actions; align miss/false-alarm rate against human decisions), then automate; pause if the rollback rate rises; rerun the eval set whenever rules, skills, or the model change. Source: Anthropic, "The path to an AI-native SDLC: where and how to start" (2026-12-17).
 - [ ] Correction-mined eval cases: scan session records for where the human corrected the agent mid-task; those corrections are ready-made eval cases for the frozen exam set, complementing PR-mined and ticket-mined exams. Same source as above.
+- [ ] Rule retirement: when a lint/test/hook covers a written rule, delete the corresponding MD line and keep only intent and why (a line in MD is a request; a failing build is a check). Trigger on Retrospective / rule audit, not a separate process. Source: Addy Osmani / dotey "shift left" (2026-12-27).
+- [ ] Check negative control: every new check (test/lint/hook/gate) ships with evidence it fails when the fix is removed, and it must catch the error class, not just this instance. Applies to delegation acceptance criteria too. Source: Addy Osmani / dotey "shift left" (2026-12-27).
+
 ## Done
 
 - [x] Loop diagram redrawn for 2.0 (2026-12-25): plan short / build
