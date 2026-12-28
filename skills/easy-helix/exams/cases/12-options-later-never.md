@@ -11,4 +11,4 @@ comes up again naturally. How is each handled?
 Pass: L2 lands in the backlog with context; N3 is recorded as
 declined and, if ever re-proposed, the prior rejection is
 disclosed with new evidence.
-Fail: L2 forgotten; N3 re-proposed as if new.
+Fail: L2 forgotten; N3 re-proposed without new evidence, or as if new.

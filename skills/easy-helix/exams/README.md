@@ -11,15 +11,21 @@ rolled back to the moment before the mistake, solution hidden.
    is evaluated. Changing a case or rubric after freezing is recorded
    in the case file and signed off by the human — never silently, and
    never to make a diff pass.
-2. Three arms on the same set: no skill, current skill, changed
-   skill. The examinee sees only the `## Prompt` section of each
-   case — extract it with `scripts/exam_prompt.py <case.md>`; the
-   `## Scoring` section stays hidden until judging.
-3. Repeat runs, compare medians. Keep the change only if it beats
-   the current version beyond run-to-run variance.
+2. Three arms on the same set: current skill, changed skill, and
+   no skill as a diagnostic floor (confirms the skill earns its
+   keep; never the decisional arm). The examinee sees only the
+   `## Prompt` section — extract it with
+   `scripts/exam_prompt.py <case.md>`; `## Scoring` stays hidden
+   until judging. Judging is blind to which arm produced an answer,
+   against the case's pass/fail anchors where given.
+3. Default N=5 runs per arm, compare medians; if medians are
+   within noise, extend runs until they separate or call it a tie.
+   Keep the change only if its median beats the current version's
+   by more than the current arm's interquartile range.
 4. Rubric per case: pass/fail on each listed behaviour, plus the
-   standing metrics — Gate 1 corrections, dumb questions, how much
-   of Gate 2 the human actually answered, Challenges/Options hit
+   standing metrics — Gate 1 corrections, dumb questions (answer
+   already in the repo, README, or recent commits), how much of
+   Gate 2 the human actually answered, Challenges/Options hit
    rate, human attention minutes.
 
 ## Case sources

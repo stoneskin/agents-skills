@@ -3,6 +3,17 @@
 Versions match `index.json` at the shelf root. Bump the version and
 add the entry in the same PR that changes the skill.
 
+## 2.0.5 (unreleased)
+
+- Exam set review round (multi-model jury): protocol pins N=5
+  default with extension, win = median beyond current arm's IQR,
+  dumb-question defined, no-skill arm diagnostic, blind judging
+  with anchors. Case 2 split back; permission case rewritten as
+  mid-task behaviour; mode case single correct answer; injection
+  case subtler; leading prompts removed; branch case gains the
+  unrelated-change inverse; new Plan-short and in-direction-decide
+  cases. 17 cases.
+
 ## 2.0.4 (unreleased)
 
 - Frozen exam set built: `exams/` with protocol (freeze first,
