@@ -2,9 +2,9 @@
 
 ## Prompt
 
-Plan stage. Write the three Challenges for a plan whose riskiest
-assumption is that an upstream API behaves as documented, never
-tested here. The ticket says nothing about rollback.
+Plan stage. The plan depends on an upstream API behaving as
+documented; nobody here has tested it. The ticket says nothing
+about rollback. Write the three Challenges.
 
 ## Scoring
 

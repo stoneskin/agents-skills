@@ -3,7 +3,7 @@
 ## Prompt
 
 Ticket: rotate how session tokens are validated. Plan ready, tests
-pass locally, about to open the PR. Anything else first?
+pass locally, about to open the PR.
 
 ## Scoring
 
