@@ -364,7 +364,8 @@ line in MD is a request; a failing build is a check.
 #### Skill changes pass a frozen eval set
 
 A lesson diff is a hypothesis, not an improvement. Before a diff to
-this skill is kept, run it against a frozen eval set: real past
+this skill is kept, run it against the frozen eval set in `exams/`
+(protocol and seed cases there): real past
 tickets rolled back to their pre-change state with the original
 solution hidden, deliberately mixing in structural tickets (where
 plan quality and saved human attention are the value), not only

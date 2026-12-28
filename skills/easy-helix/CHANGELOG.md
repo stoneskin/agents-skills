@@ -3,6 +3,13 @@
 Versions match `index.json` at the shelf root. Bump the version and
 add the entry in the same PR that changes the skill.
 
+## 2.0.4 (unreleased)
+
+- Frozen exam set built: `exams/` with protocol (freeze first,
+  three arms, medians) and 14 cases: incident/correction-mined (opposite-direction
+  pairs merged into two-half cases) plus basic regression; `scripts/exam_prompt.py` extracts the prompt
+  without leaking scoring.
+
 ## 2.0.3 (unreleased)
 
 - Marker v2: `.easy-helix/active` is `key=value` (spec, status,
