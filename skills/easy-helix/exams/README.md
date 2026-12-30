@@ -28,6 +28,19 @@ rolled back to the moment before the mistake, solution hidden.
    Gate 2 the human actually answered, Challenges/Options hit
    rate, human attention minutes.
 
+## Runner
+
+`scripts/exam_runner.py` mechanises the protocol: three arms,
+blind judging (arm names never reach the judge), median/IQR
+verdict, JSON run log with cost. Model access is any
+OpenAI-compatible endpoint (`EXAM_API_BASE`, `EXAM_API_KEY`).
+
+    exam_runner.py --model M --judge-model J \
+        --changed-skill path/to/SKILL.md --n 5 --out runs/
+
+Smoke first with one case (`--case 01-human-at-the-ends.md --n 1`)
+before a full battery; the report states total cost.
+
 ## Case sources
 
 Correction-mined (human corrected the agent mid-task), incident-mined
