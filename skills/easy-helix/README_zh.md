@@ -67,7 +67,9 @@ skill（都不是硬依赖）：`jira` 或 `github-issues` 读 ticket，
 
 - `SKILL.md` — 流程本体（唯一必需文件）
 - `references/` — spec/plan 模板、AGENTS.md 规则、宿主钩子
-- `scripts/` — preflight 检查、session-start 与触发提醒钩子
+- `scripts/` — preflight 检查、session-start 与触发提醒钩子、exam runner
+- `exams/` — 冻结考卷集，管 skill 本身的改动（[协议](exams/README.md)）
+- `docs/` — 操作指南，先有 [exam runner 指南](docs/exam-runner-guide.md)（目的、用法、触发三档、成本）
 - `hooks/` — OpenCode 触发提醒插件
 - `diagrams/` — 两个尺度的循环动画图（2.0 大循环 + 详细内层 loop）
 - `archived/` — 1.x 到 2.0 改了什么，留作查阅

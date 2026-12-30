@@ -76,7 +76,9 @@ instruction alone. See [references/host-hooks.md](references/host-hooks.md):
 
 - `SKILL.md` — the flow itself (the only required file)
 - `references/` — spec/plan templates, AGENTS.md rules, host hooks
-- `scripts/` — preflight check, session-start and trigger-reminder hooks
+- `scripts/` — preflight check, session-start and trigger-reminder hooks, exam runner
+- `exams/` — frozen exam set gating changes to the skill itself ([protocol](exams/README.md))
+- `docs/` — operator guides, starting with the [exam runner guide](docs/exam-runner-guide.md) (purpose, use, trigger tiers, cost)
 - `hooks/` — OpenCode trigger-reminder plugin
 - `diagrams/` — animated loop diagrams at two scales (2.0 macro + detailed inner loop)
 - `archived/` — what changed from 1.x, kept for reference
