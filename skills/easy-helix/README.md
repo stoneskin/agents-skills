@@ -42,7 +42,7 @@ The 2.0 macro loop, animated: Plan iterates until the plan is done, Build loops 
 
 ![easy-helix detailed inner loop](diagrams/easy-helix-loop.svg)
 
-The detailed inner loop: gather → Gate 1 → spec → plan → Gate 2 → implement → verify, with the feedback paths back. Same loop, smaller scale.
+The detailed loop: gather → Gate 1 → spec → plan → Gate 2 switch → implement → verify, with the discoveries queue, status stream, and the Memory / Skills / Human rail. Same 2.0 loop, step by step.
 
 ## Install
 

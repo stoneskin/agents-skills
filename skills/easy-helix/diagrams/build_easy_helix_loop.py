@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Build the easy-helix loop as an ANIMATED SVG (SMIL, no JS).
+"""Build the easy-helix 2.0 detailed loop as an ANIMATED SVG (SMIL, no JS).
 
-Spec: the easy-helix loop (2026-12-03), three-trip revision.
+Spec: detailed view of the 2.0 loop (plan short, build long;
+updated 2027-01-02), three-trip revision. Supplement to the 2.0
+macro diagram (easy-helix-loop-v2.svg): same loop, step-by-step,
+with the Memory / Tools and Skills / Guardrails / Human rail.
 The dot tells one story in three trips, all on a single open path:
 
 - Trip 1: Preflight (outside the loop box) -> Gather -> Gate 1 -> Spec
@@ -551,7 +554,7 @@ def rail_box(y, title, subs, fill=None, stroke=None, h=None):
 # ---------- header ----------
 add(f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
  width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-<title>easy-helix — Agent Loop</title>
+<title>easy-helix 2.0 — detailed loop</title>
 <desc>Three trips through one loop. Trip 1: Preflight -&gt; Gather -&gt;
 Gate 1 -&gt; Spec -&gt; Plan -&gt; Gate 2 -&gt; Implement -&gt; Verify; first
 time at Verify the case fails and returns to Plan on the right-side
@@ -581,8 +584,8 @@ moving through the loop.</desc>
 </defs>
 <rect x="0" y="0" width="{W}" height="{H}" fill="{C["paper"]}" />''')
 
-text(48, 56, "easy-helix — Agent Loop", size=38, bold=True)
-text(48, 96, "Three trips through the loop — a verify failure, a change request, then Done",
+text(48, 56, "easy-helix 2.0 — detailed loop", size=38, bold=True)
+text(48, 96, "Detailed view of the 2.0 loop: plan short, build long — human at the two ends",
      size=24, fill=C["muted"])
 
 # ---------- AGENT LOOP container (steps 5-8; Preflight, Gather, Gate 1
@@ -594,7 +597,7 @@ text(48, 96, "Three trips through the loop — a verify failure, a change reques
 add(f'<rect x="60" y="918" width="608" height="840" rx="16" fill="none"'
     f' stroke="{C["accent"]}" stroke-width="2" stroke-dasharray="14 8" />')
 add(f'<rect x="76" y="903" width="256" height="30" rx="6" fill="{C["badge_fill"]}" />')
-text(204, 924, "AGENT LOOP · STEPS 5–8", size=16, fill="#FFFFFF", bold=True, anchor="middle")
+text(204, 924, "DETAILED LOOP · STEPS 5–8", size=16, fill="#FFFFFF", bold=True, anchor="middle")
 
 # ---------- pipeline boxes (outside the loop: 1-4; inside: 5-8) ----------
 # Preflight is 148 tall: 4 sublines at the tighter pitch (v16, the author
@@ -619,15 +622,17 @@ step_box(STEP_Y[0], "Preflight",
 # here), not in the Gate 1 human box (that box is the human's; an
 # agent skill there would confuse the two sides).
 step_box(STEP_Y[1], "Gather",
-         ["Read Jira ticket + repo",
+         ["Read ticket + repo (agent homework)",
           "change requests restart here",
-          [("jira", True), (" skill · ", False), ("todo", True), (" skill", False)],
+          [("jira", True), (" / ", False), ("github-issues", True), (" tracker · ", False), ("todo", True), (" skill", False)],
           [("doc-probe", True), (" — ask until clear", False)]],
          h=HEIGHTS[1])
 step_box(STEP_Y[2], "Gate 1",
-         ["One confirm message · Source per row",
+         ["One confirm message · goal restated, sources cited",
           "options + recommendation where you decide",
-          "defaults stand unless vetoed"])
+          "autonomy mode + stop conditions set here",
+          "defaults stand unless vetoed"],
+         sub_size=16, pitch=21, sub_y0=78)
 # Spec carries 4 sublines: the "(only if needed)" parenthetical does
 # not fit on one line with "Confirmation Record" at any readable size,
 # so the note gets its own line (tighter pitch, box height unchanged —
@@ -656,11 +661,11 @@ step_box(STEP_Y[4], "Plan + tasks.md",
 # one line at 16px in the narrower box (424.6px vs 388px available),
 # so it wraps to two sublines — same words, same size — at the
 # tighter pitch (like Spec's 4-line box; box height unchanged).
-step_box(STEP_Y[5], "Gate 2",
-         ["No code before approval",
-          "plan + tasks.md approved first",
-          "Options (not planned): what · why · cost",
-          "Reply Y / O1,O3"],
+step_box(STEP_Y[5], "Gate 2 switch",
+         ["Conservative: human reviews the plan",
+          "Balanced: notify + minor fixes, keep going",
+          "Aggressive: off — agent self-improves",
+          "Options (not planned): what · why · cost"],
          sub_size=16, pitch=21, sub_y0=78, x=GATE2_X, w=GATE2_W)
 # Implement is 174 tall: 4 sublines at the tighter pitch (the graph
 # refresh line is GONE in v16 — 2026-12-04 dedup: the Implement
@@ -669,10 +674,10 @@ step_box(STEP_Y[5], "Gate 2",
 # todo skill line stays: "write tasks" is not in the new box (its todo
 # line only says "tick TODO.md done").
 step_box(STEP_Y[6], "Implement",
-         ["Branch from latest PR target",
-          "Hard stops: git push · PR · Jira comments/transitions",
-          "new ticket · delete outside plan · main",
-          [("todo", True), (" skill · write tasks · tick done", False)]],
+         ["Branch from latest PR target · tasks in order",
+          "discoveries → queue; keep going, no per-item asks",
+          "status stream out; human may correct anytime",
+          "Hard stops: push · PR · tracker writes · delete · main"],
          sub_size=16, pitch=21, sub_y0=78, h=HEIGHTS[6])
 # Verify is 174 tall: 6 sublines — the verification-before-completion
 # skill (v15, 2026-12-04) is the 5th line, and the Doc check
@@ -685,10 +690,10 @@ step_box(STEP_Y[6], "Implement",
 # ("Doc check (easy-helix): docs updated with code"). The box height
 # and the dot path do not move.
 step_box(STEP_Y[7], "Verify",
-         ["verification-report.md · author self-check",
-          "not independent · FR table",
-          "file:line + evidence",
-          "human reviews result",
+         ["verification-report.md · agent evidence self-check",
+          "evidence, not claims · FR table · file:line",
+          "fail → fix / re-plan · queue drains, loop continues",
+          "human judges at acceptance, not every Verify",
           [("verification-before-completion", True),
            (" — evidence first", False)],
           [("Doc check (", False), ("easy-helix", True),
@@ -698,6 +703,11 @@ step_box(STEP_Y[7], "Verify",
 # "Re-entry point" chip on the Gather box (top right)
 add(f'<rect x="452" y="360" width="136" height="26" rx="6" fill="{C["accent"]}" />')
 text(520, 378, "↺ Re-entry point", size=13, fill="#FFFFFF", bold=True, anchor="middle")
+# 2.0 chips: discoveries queue on Implement, status stream on Verify
+add(f'<rect x="408" y="{STEP_Y[6] + 14}" width="178" height="26" rx="6" fill="{C["accent"]}" />')
+text(497, STEP_Y[6] + 32, "↺ discoveries queue", size=13, fill="#FFFFFF", bold=True, anchor="middle")
+add(f'<rect x="428" y="{STEP_Y[7] + 14}" width="158" height="26" rx="6" fill="{C["human_line"]}" />')
+text(507, STEP_Y[7] + 32, "status → human", size=13, fill="#FFFFFF", bold=True, anchor="middle")
 
 # ---------- right rail (8 boxes) ----------
 # Memory at Gather, Human input at Gate 1, Guardrails at Spec,
@@ -705,15 +715,17 @@ text(520, 378, "↺ Re-entry point", size=13, fill="#FFFFFF", bold=True, anchor=
 # tools beside Implement, Goal completion beside Verify, PR below
 # Goal completion.
 rail_box(STEP_Y[1], "Memory",
-         [[("TODO.md files + ", False), ("open-memex", True)],
-          "read at Gather · written after human input",
-          "ticked done at Implement"])
+         [[("open-memex", True), (" + TODO.md files", False)],
+          "read at Gather · written at Retrospective",
+          "decisions + lessons survive the session"])
 rail_box(STEP_Y[2], "Human input",
-         ["Human confirms what was read",
-          "answers open questions",
+         ["Sets the goal at Gate 1 (front end)",
+          "answers only what cannot be derived",
           "veto or let defaults stand"], fill=C["human"], stroke=C["human_line"])
 rail_box(STEP_Y[3], "Guardrails",
-         ["Scope rule", "when to ask a human"])
+         ["Scope rule · direction is the contract",
+          "stop conditions exit Build to the human",
+          "irreversible acts always need approval"])
 # Tools and Skills (v13, 2026-12-04): the tools / skills the
 # agent loop calls, and the code graph they work with. The graph is
 # the memory the diagram was missing — Plan reads it (graphify
@@ -751,16 +763,16 @@ rail_box(IMPL_TOOLS_Y, "Implement tools",
           "code graph: graphify-out/graph.json"],
          h=IMPL_TOOLS_H)
 rail_box(STEP_Y[5], "Human decision",
-         ["Human approves the plan",
-          "Decisions + tasks.md reviewed",
-          "no code before approval"], fill=C["human"], stroke=C["human_line"])
+         ["Conservative: reviews plan at Gate 2",
+          "Balanced: notified, may correct anytime",
+          "Aggressive: acceptance at the far end"], fill=C["human"], stroke=C["human_line"])
 # Goal completion is only "the work is done and verified" now: the
 # PR (code review + open + merge) lives in the PR box below, the
 # ticket closes at Done, and the "human Accept / Change request
 # next" line went with it.
 rail_box(GC_Y, "Goal completion",
-         ["implementation done · verified",
-          "ready for PR"])
+         ["queue drained · verified with evidence",
+          "ready for acceptance + PR"])
 # PR: pre-PR code review first, then open the PR and merge it
 # (human approval). The ticket is closed only at Done, not here.
 rail_box(PR_Y, "PR",
@@ -860,7 +872,7 @@ for _i in range(7):
 # flow goes straight from Plan to Implement on the direct solid arrow
 # below. The inter-step arrow above is already dashed (all inter-step
 # arrows are); the label is what marks it conditional.
-text(352, 1162, "only if needed", size=13, fill=C["muted"], anchor="start")
+text(352, 1162, "mode switch", size=13, fill=C["muted"], anchor="start")
 # (g) Plan -> Implement, direct (2026-12-04, v14: straight
 # line now, no left-lane detour): the main path when Gate 2 has
 # nothing to ask — solid ink, straight down from Plan's bottom edge
@@ -1045,7 +1057,7 @@ arrow([(680, CY[5]), (600, CY[5])], dashed=True, dash="8 6",
       double=True)
 add(f'<rect x="614" y="{CY[5] - 47}" width="52" height="36" fill="{C["paper"]}" />')
 text(640, CY[5] - 32, "input", size=13, fill=C["human_line"], anchor="middle")
-text(640, CY[5] - 16, "approve", size=13, fill=C["human_line"], anchor="middle")
+text(640, CY[5] - 16, "mode", size=13, fill=C["human_line"], anchor="middle")
 # Memory is read at Gather (dashed, pointing left into Gather; dashes
 # march toward Gather only while the dot is inside it)
 line_dashed(680, CY[1], 600, CY[1], C["muted"], end_marker="arr-d",
@@ -1147,7 +1159,7 @@ rich_text(48, 2518,
           [("Blue italic text is a skill / tool name the agent calls — e.g. ", False),
            ("jira", True), (".", False)], size=18)
 rich_text(48, 2544,
-          [("jira", True), (" (skill) — read the Jira ticket · ", False),
+          [("jira", True), (" / ", False), ("github-issues", True), (" (skills) — read the ticket · ", False),
            ("todo", True), (" (skill) — read / write TODO.md", False)], size=18)
 rich_text(48, 2570,
           [("requesting-code-review", True),

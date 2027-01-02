@@ -4,9 +4,13 @@
 
 ## easy-helix-loop.svg
 
-An animated SVG of the easy-helix agentic loop, in the ByteByteGo layout
-(vertical numbered pipeline, the agent loop in a dashed box, Memory /
-Guardrails / Human review on the right rail).
+An animated SVG of the easy-helix 2.0 detailed loop, in the ByteByteGo
+layout (vertical numbered pipeline, steps 5-8 in a dashed box, Memory /
+Tools and Skills / Guardrails / Human on the right rail). It is the
+detailed supplement to the 2.0 macro diagram: Gate 2 is the mode switch
+(Conservative reviews, Balanced notifies, Aggressive off), Implement and
+Verify run the discoveries queue with a status stream to the human, and
+the human judges at acceptance.
 
 ### The story the dot tells
 

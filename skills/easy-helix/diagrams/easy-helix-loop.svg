@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
  width="1160" height="2650" viewBox="0 0 1160 2650">
-<title>easy-helix — Agent Loop</title>
+<title>easy-helix 2.0 — detailed loop</title>
 <desc>Three trips through one loop. Trip 1: Preflight -&gt; Gather -&gt;
 Gate 1 -&gt; Spec -&gt; Plan -&gt; Gate 2 -&gt; Implement -&gt; Verify; first
 time at Verify the case fails and returns to Plan on the right-side
@@ -29,11 +29,11 @@ moving through the loop.</desc>
   </marker>
 </defs>
 <rect x="0" y="0" width="1160" height="2650" fill="#f5f5f5" />
-<text x="48" y="56" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="38" fill="#2d3142" font-weight="bold" text-anchor="start">easy-helix — Agent Loop</text>
-<text x="48" y="96" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="24" fill="#5a5f73" text-anchor="start">Three trips through the loop — a verify failure, a change request, then Done</text>
+<text x="48" y="56" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="38" fill="#2d3142" font-weight="bold" text-anchor="start">easy-helix 2.0 — detailed loop</text>
+<text x="48" y="96" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="24" fill="#5a5f73" text-anchor="start">Detailed view of the 2.0 loop: plan short, build long — human at the two ends</text>
 <rect x="60" y="918" width="608" height="840" rx="16" fill="none" stroke="#bf4520" stroke-width="2" stroke-dasharray="14 8" />
 <rect x="76" y="903" width="256" height="30" rx="6" fill="#2d3142" />
-<text x="204" y="924" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="bold" text-anchor="middle">AGENT LOOP · STEPS 5–8</text>
+<text x="204" y="924" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="bold" text-anchor="middle">DETAILED LOOP · STEPS 5–8</text>
 <rect x="84" y="160" width="516" height="148" rx="12" fill="#ffffff" stroke="#2d3142" stroke-width="2" />
 <text x="116" y="212" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Preflight</text>
 <text x="116" y="238" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">Read AGENTS.md</text>
@@ -42,15 +42,16 @@ moving through the loop.</desc>
 <text x="116" y="301" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">open-memex</tspan> — memory</text>
 <rect x="84" y="348" width="516" height="174" rx="12" fill="#ffffff" stroke="#2d3142" stroke-width="2" />
 <text x="116" y="400" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Gather</text>
-<text x="116" y="432" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">Read Jira ticket + repo</text>
+<text x="116" y="432" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">Read ticket + repo (agent homework)</text>
 <text x="116" y="458" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">change requests restart here</text>
-<text x="116" y="484" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">jira</tspan> skill · <tspan fill="#2563eb" font-style="italic">todo</tspan> skill</text>
+<text x="116" y="484" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">jira</tspan> / <tspan fill="#2563eb" font-style="italic">github-issues</tspan> tracker · <tspan fill="#2563eb" font-style="italic">todo</tspan> skill</text>
 <text x="116" y="510" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">doc-probe</tspan> — ask until clear</text>
 <rect x="84" y="562" width="516" height="148" rx="12" fill="#ffffff" stroke="#2d3142" stroke-width="2" />
 <text x="116" y="614" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Gate 1</text>
-<text x="116" y="646" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">One confirm message · Source per row</text>
-<text x="116" y="672" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">options + recommendation where you decide</text>
-<text x="116" y="698" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">defaults stand unless vetoed</text>
+<text x="116" y="640" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">One confirm message · goal restated, sources cited</text>
+<text x="116" y="661" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">options + recommendation where you decide</text>
+<text x="116" y="682" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">autonomy mode + stop conditions set here</text>
+<text x="116" y="703" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">defaults stand unless vetoed</text>
 <rect x="84" y="750" width="516" height="148" rx="12" fill="#ffffff" stroke="#2d3142" stroke-width="2" />
 <text x="116" y="802" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Spec</text>
 <text x="116" y="828" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">specs/&lt;NNN&gt;-&lt;short-name&gt;/ · FR-NNN</text>
@@ -64,41 +65,46 @@ moving through the loop.</desc>
 <text x="116" y="1074" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">- [ ] T001 [P] [US1] &lt;description&gt; &lt;exact file path&gt;</text>
 <text x="116" y="1100" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">requesting-code-review</tspan> (spec/plan, high-risk only)</text>
 <rect x="164" y="1178" width="436" height="148" rx="12" fill="#ffffff" stroke="#2d3142" stroke-width="2" />
-<text x="196" y="1230" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Gate 2</text>
-<text x="196" y="1256" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">No code before approval</text>
-<text x="196" y="1277" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">plan + tasks.md approved first</text>
-<text x="196" y="1298" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">Options (not planned): what · why · cost</text>
-<text x="196" y="1319" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">Reply Y / O1,O3</text>
+<text x="196" y="1230" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Gate 2 switch</text>
+<text x="196" y="1256" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">Conservative: human reviews the plan</text>
+<text x="196" y="1277" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">Balanced: notify + minor fixes, keep going</text>
+<text x="196" y="1298" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">Aggressive: off — agent self-improves</text>
+<text x="196" y="1319" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">Options (not planned): what · why · cost</text>
 <rect x="84" y="1366" width="516" height="174" rx="12" fill="#ffffff" stroke="#2d3142" stroke-width="2" />
 <text x="116" y="1418" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Implement</text>
-<text x="116" y="1444" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">Branch from latest PR target</text>
-<text x="116" y="1465" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">Hard stops: git push · PR · Jira comments/transitions</text>
-<text x="116" y="1486" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">new ticket · delete outside plan · main</text>
-<text x="116" y="1507" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">todo</tspan> skill · write tasks · tick done</text>
+<text x="116" y="1444" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">Branch from latest PR target · tasks in order</text>
+<text x="116" y="1465" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">discoveries → queue; keep going, no per-item asks</text>
+<text x="116" y="1486" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">status stream out; human may correct anytime</text>
+<text x="116" y="1507" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="16" fill="#5a5f73" text-anchor="start">Hard stops: push · PR · tracker writes · delete · main</text>
 <rect x="84" y="1580" width="516" height="174" rx="12" fill="#ffffff" stroke="#2d3142" stroke-width="2" />
 <text x="116" y="1632" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Verify</text>
-<text x="116" y="1656" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" fill="#5a5f73" text-anchor="start">verification-report.md · author self-check</text>
-<text x="116" y="1674" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" fill="#5a5f73" text-anchor="start">not independent · FR table</text>
-<text x="116" y="1692" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" fill="#5a5f73" text-anchor="start">file:line + evidence</text>
-<text x="116" y="1710" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" fill="#5a5f73" text-anchor="start">human reviews result</text>
+<text x="116" y="1656" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" fill="#5a5f73" text-anchor="start">verification-report.md · agent evidence self-check</text>
+<text x="116" y="1674" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" fill="#5a5f73" text-anchor="start">evidence, not claims · FR table · file:line</text>
+<text x="116" y="1692" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" fill="#5a5f73" text-anchor="start">fail → fix / re-plan · queue drains, loop continues</text>
+<text x="116" y="1710" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" fill="#5a5f73" text-anchor="start">human judges at acceptance, not every Verify</text>
 <text x="116" y="1728" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">verification-before-completion</tspan> — evidence first</text>
 <text x="116" y="1746" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" fill="#5a5f73" text-anchor="start">Doc check (<tspan fill="#2563eb" font-style="italic">easy-helix</tspan>): docs updated with code</text>
 <rect x="452" y="360" width="136" height="26" rx="6" fill="#bf4520" />
 <text x="520" y="378" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle">↺ Re-entry point</text>
+<rect x="408" y="1380" width="178" height="26" rx="6" fill="#bf4520" />
+<text x="497" y="1398" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle">↺ discoveries queue</text>
+<rect x="428" y="1594" width="158" height="26" rx="6" fill="#1c6b58" />
+<text x="507" y="1612" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" fill="#FFFFFF" font-weight="bold" text-anchor="middle">status → human</text>
 <rect x="680" y="348" width="428" height="148" rx="12" fill="#ffffff" stroke="#2d3142" stroke-width="2" />
 <text x="708" y="400" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Memory</text>
-<text x="708" y="432" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">TODO.md files + <tspan fill="#2563eb" font-style="italic">open-memex</tspan></text>
-<text x="708" y="458" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">read at Gather · written after human input</text>
-<text x="708" y="484" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">ticked done at Implement</text>
+<text x="708" y="432" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">open-memex</tspan> + TODO.md files</text>
+<text x="708" y="458" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">read at Gather · written at Retrospective</text>
+<text x="708" y="484" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">decisions + lessons survive the session</text>
 <rect x="680" y="562" width="428" height="148" rx="12" fill="#d9ede6" stroke="#1c6b58" stroke-width="2" />
 <text x="708" y="614" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Human input</text>
-<text x="708" y="646" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">Human confirms what was read</text>
-<text x="708" y="672" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">answers open questions</text>
+<text x="708" y="646" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">Sets the goal at Gate 1 (front end)</text>
+<text x="708" y="672" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">answers only what cannot be derived</text>
 <text x="708" y="698" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">veto or let defaults stand</text>
 <rect x="680" y="750" width="428" height="148" rx="12" fill="#ffffff" stroke="#2d3142" stroke-width="2" />
 <text x="708" y="802" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Guardrails</text>
-<text x="708" y="834" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">Scope rule</text>
-<text x="708" y="860" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">when to ask a human</text>
+<text x="708" y="834" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">Scope rule · direction is the contract</text>
+<text x="708" y="860" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">stop conditions exit Build to the human</text>
+<text x="708" y="886" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">irreversible acts always need approval</text>
 <rect x="680" y="964" width="428" height="148" rx="12" fill="#ffffff" stroke="#2d3142" stroke-width="2" />
 <text x="708" y="1016" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Tools and Skills</text>
 <text x="708" y="1048" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">graphify</tspan> · <tspan fill="#2563eb" font-style="italic">open-memex</tspan></text>
@@ -113,13 +119,13 @@ moving through the loop.</desc>
 <text x="708" y="1541" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">code graph: graphify-out/graph.json</text>
 <rect x="680" y="1178" width="428" height="148" rx="12" fill="#d9ede6" stroke="#1c6b58" stroke-width="2" />
 <text x="708" y="1230" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Human decision</text>
-<text x="708" y="1262" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">Human approves the plan</text>
-<text x="708" y="1288" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">Decisions + tasks.md reviewed</text>
-<text x="708" y="1314" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">no code before approval</text>
+<text x="708" y="1262" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">Conservative: reviews plan at Gate 2</text>
+<text x="708" y="1288" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">Balanced: notified, may correct anytime</text>
+<text x="708" y="1314" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">Aggressive: acceptance at the far end</text>
 <rect x="680" y="1580" width="428" height="148" rx="12" fill="#ffffff" stroke="#2d3142" stroke-width="2" />
 <text x="708" y="1632" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">Goal completion</text>
-<text x="708" y="1664" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">implementation done · verified</text>
-<text x="708" y="1690" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">ready for PR</text>
+<text x="708" y="1664" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">queue drained · verified with evidence</text>
+<text x="708" y="1690" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">ready for acceptance + PR</text>
 <rect x="680" y="1768" width="428" height="148" rx="12" fill="#ffffff" stroke="#2d3142" stroke-width="2" />
 <text x="708" y="1820" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" fill="#2d3142" font-weight="bold" text-anchor="start">PR</text>
 <text x="708" y="1852" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">requesting-code-review</tspan> (code)</text>
@@ -147,7 +153,7 @@ moving through the loop.</desc>
 <polyline points="342,1138 342,1178" fill="none" stroke="#5a5f73" stroke-width="2.5" stroke-dasharray="11 7" marker-end="url(#arr-d)" />
 <polyline points="342,1326 342,1366" fill="none" stroke="#5a5f73" stroke-width="2.5" stroke-dasharray="11 7" marker-end="url(#arr-d)" />
 <polyline points="342,1540 342,1580" fill="none" stroke="#5a5f73" stroke-width="2.5" stroke-dasharray="11 7" marker-end="url(#arr-d)" />
-<text x="352" y="1162" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" fill="#5a5f73" text-anchor="start">only if needed</text>
+<text x="352" y="1162" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" fill="#5a5f73" text-anchor="start">mode switch</text>
 <polyline points="124,1138 124,1366" fill="none" stroke="#2d3142" stroke-width="2.5" marker-end="url(#arr)" />
 <polygon points="894,1953 1024,2008 894,2063 764,2008" fill="#d9ede6" stroke="#2d3142" stroke-width="2" />
 <text x="894" y="2002" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" fill="#2d3142" font-weight="bold" text-anchor="middle">Human Accept</text>
@@ -183,7 +189,7 @@ moving through the loop.</desc>
 <polyline points="680,1252 600,1252" fill="none" stroke="#1c6b58" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arr-h)" marker-start="url(#arr-h)"><animate attributeName="stroke-dashoffset" values="0;0;-28;-28;-56;-56;-84;-84" keyTimes="0;0.09613;0.11121;0.28494;0.30001;0.78252;0.79759;1" dur="38.093s" repeatCount="indefinite" /></polyline>
 <rect x="614" y="1205" width="52" height="36" fill="#f5f5f5" />
 <text x="640" y="1220" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" fill="#1c6b58" text-anchor="middle">input</text>
-<text x="640" y="1236" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" fill="#1c6b58" text-anchor="middle">approve</text>
+<text x="640" y="1236" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" fill="#1c6b58" text-anchor="middle">mode</text>
 <line x1="680" y1="435" x2="600" y2="435" fill="none" stroke="#5a5f73" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arr-d)"><animate attributeName="stroke-dashoffset" values="0;0;-28;-28;-56;-56" keyTimes="0;0.01161;0.02933;0.68058;0.71571;1" dur="38.093s" repeatCount="indefinite" /></line>
 <text x="640" y="419" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" fill="#5a5f73" text-anchor="middle">read</text>
 <line x1="680" y1="824" x2="600" y2="824" fill="none" stroke="#5a5f73" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arr-d)"><animate attributeName="stroke-dashoffset" values="0;0;-28;-28;-56;-56" keyTimes="0;0.05255;0.06762;0.73893;0.75401;1" dur="38.093s" repeatCount="indefinite" /></line>
@@ -213,7 +219,7 @@ moving through the loop.</desc>
 <text x="48" y="2432" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" fill="#2d3142" text-anchor="start">Trip 1: verify fails → Plan · Trip 2: Change request → Gather · Trip 3: PR → Accepted → Done · fade, restart at Preflight</text>
 <text x="48" y="2478" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" fill="#5a5f73" text-anchor="start">solid = main path · dashed = notification / optional · accent dot = the case moving through the loop</text>
 <text x="48" y="2518" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start">Blue italic text is a skill / tool name the agent calls — e.g. <tspan fill="#2563eb" font-style="italic">jira</tspan>.</text>
-<text x="48" y="2544" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">jira</tspan> (skill) — read the Jira ticket · <tspan fill="#2563eb" font-style="italic">todo</tspan> (skill) — read / write TODO.md</text>
+<text x="48" y="2544" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">jira</tspan> / <tspan fill="#2563eb" font-style="italic">github-issues</tspan> (skills) — read the ticket · <tspan fill="#2563eb" font-style="italic">todo</tspan> (skill) — read / write TODO.md</text>
 <text x="48" y="2570" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">requesting-code-review</tspan> (skill) — review spec/plan when high-risk, code before a PR</text>
 <text x="48" y="2596" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">graphify</tspan> (tool) — code graph: check impact, refresh the graph</text>
 <text x="48" y="2622" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="18" fill="#5a5f73" text-anchor="start"><tspan fill="#2563eb" font-style="italic">open-memex</tspan> (tool) — memory: read / write project memory</text>
