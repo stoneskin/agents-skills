@@ -386,6 +386,11 @@ def main(argv=None):
     elif not chosen_trackers:
         print("note: no tracker adapter selected (jira / github-issues); "
               "ticket-driven workflows will fall back to pasted text.")
+    if "easy-helix" in names:
+        print("note: memory is part of the easy-helix loop (session-start "
+              "recall, retrospective lessons). It is not a shelf skill - "
+              "install the open-memex plugin separately: "
+              "https://github.com/stoneskin/open-memex")
 
     if args.dry_run:
         print("dry-run: nothing written.")
