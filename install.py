@@ -321,6 +321,10 @@ def main(argv=None):
                     help="copy into each host directory instead of the "
                     "default npx-compatible layout (one copy under "
                     "~/.agents/skills, linked into each host)")
+    ap.add_argument("--all", action="store_true",
+                    help="install every skill on the shelf (the old "
+                    "no-flag default; interactive runs now show a "
+                    "checklist with the easy-helix trio preselected)")
     ap.add_argument("--with-memory", action="store_true",
                     help="also install the open-memex memory plugin "
                     "(npm install -g open-memex, then run open-memex init); "
@@ -366,6 +370,40 @@ def main(argv=None):
         catalog = fetch_remote_catalog(args.repo, commit["sha"])
         shelf_root = None  # downloaded only after confirmation
     names = args.skills or sorted(catalog)
+    if not args.skills and not args.all and not args.yes \
+            and not args.dry_run and sys.stdin.isatty():
+        default = [n for n in ("easy-helix", "todo",
+                               "verification-before-completion")
+                   if n in catalog]
+        print("Select skills to install (default: the easy-helix trio"
+              " + memory):")
+        for i, name in enumerate(sorted(catalog), 1):
+            mark = "x" if name in default else " "
+            print(f"  [{mark}] {i:2d}. {name} "
+                  f"v{catalog[name].get('version', '?')}")
+        print("  [x]  M. open-memex memory plugin (npm)")
+        try:
+            answer = input("Enter = default trio + memory; 'all' = "
+                           "everything; or numbers/names separated by "
+                           "commas (add M for memory): ").strip()
+        except EOFError:
+            answer = ""
+        if answer.lower() == "all":
+            names = sorted(catalog)
+            args.with_memory = True
+        elif answer:
+            picked = []
+            for token in answer.replace(",", " ").split():
+                if token.upper() == "M":
+                    args.with_memory = True
+                elif token.isdigit() and 1 <= int(token) <= len(catalog):
+                    picked.append(sorted(catalog)[int(token) - 1])
+                else:
+                    picked.append(token)
+            names = picked
+        else:
+            names = default
+            args.with_memory = True
     unknown = [n for n in names if n not in catalog]
     if unknown:
         sys.exit(f"error: not in the shelf catalog: {', '.join(unknown)}; "

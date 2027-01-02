@@ -48,17 +48,17 @@ Windows PowerShell:
 
 ```powershell
 curl.exe -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
-python install.py --skill easy-helix --skill todo --skill verification-before-completion --with-memory
+python install.py
 ```
 
 macOS / Linux:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py -o install.py
-python3 install.py --skill easy-helix --skill todo --skill verification-before-completion --with-memory
+python3 install.py
 ```
 
-`--with-memory` also installs the open-memex memory plugin (memory is part of the easy-helix loop); drop it if you already have a memory tool.
+Interactive runs show a checklist: the easy-helix trio + open-memex memory are preselected, press Enter to accept, or pick others. Scripts can pass `--skill` flags, `--with-memory`, or `--all` explicitly.
 
 (Already cloned this repo? Skip the download and run the second line
 from the repo root. Full options, the npx route, and corporate-proxy
