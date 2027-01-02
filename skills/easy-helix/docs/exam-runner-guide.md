@@ -138,6 +138,46 @@ cheaper than one project reworked under a degraded skill.
    rulings is unmeasured). Until then, adopting a new trick still
    goes through human confirmation first.
 
+## Baseline run (2027-01-01, first full battery)
+
+First full battery, run as a baseline: the changed arm was the
+same `SKILL.md` as the current arm (no pending skill change), so
+the run measures the current version plus the noise floor.
+
+- **Setup.** Examinee and judge both
+  `mistralai/mistral-small-24b-instruct-2501` (OpenRouter);
+  17 cases × 3 arms × N=5 = 255 examinee + 85 judge calls, zero
+  errors, about 29 minutes. Total cost **$0.0664**.
+- **Scores (n=85 per arm).** Current: median **0.9**, IQR 0.5,
+  mean 0.709. Changed (identical file): median **1.0**, IQR 0.5,
+  mean 0.743. No-skill: median **0.0**, IQR 0.6, mean 0.322.
+  Verdict: do not keep — the identical-file median difference of
+  **0.1** is the measured noise floor, and the IQR bar correctly
+  blocked it.
+- **Cost per solved** (computed from the run log; solved =
+  score ≥ 0.5, examinee-side cost only). Current and changed:
+  67/85 solved, about $0.0004 per solved. No-skill: 32/85,
+  about $0.0001 per solved — cheaper per solve but solves under
+  half as many; the skill's context cost buys about 2.1× the
+  solved count.
+- **Weak cases.** With the skill, cases 04
+  (high-risk-second-review), 05 (stale-marker), and 06
+  (permission-rubber-stamp) sat near median 0.5; on 06, 13, and
+  14 the no-skill arm matched or beat the skill arms. Per-case
+  N=5 medians are still noisy (identical arms differed by 1.0 on
+  cases 11 and 15), so treat per-case readings as leads to
+  inspect, not conclusions; the aggregate median is the stable
+  number.
+- **Caveat.** The judge was the same small model as the
+  examinee, against this guide's own advice to judge with a
+  strong model. This is a cheap baseline: absolute scores are
+  not meaningful, the noise floor (IQR 0.5, identical-file diff
+  0.1) and the skill-vs-no-skill gap are. For a real skill A/B,
+  re-run the baseline with a strong judge before comparing.
+- **Log.** Full JSON run log (every answer, score, judge reason,
+  usage) kept with the operator's agent-evolution records as
+  `exam-runs/exam-run-20270102-015242.json`, not in this repo.
+
 ## Limits, stated plainly
 
 - The exam measures behaviour on 17 cases, not wisdom. A change
