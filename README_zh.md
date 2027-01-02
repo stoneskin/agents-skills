@@ -41,15 +41,17 @@ Windows PowerShell：
 
 ```powershell
 curl.exe -O https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py
-python install.py --skill easy-helix --skill todo --skill verification-before-completion
+python install.py --skill easy-helix --skill todo --skill verification-before-completion --with-memory
 ```
 
 macOS / Linux：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/stoneskin/agents-skills/main/install.py -o install.py
-python3 install.py --skill easy-helix --skill todo --skill verification-before-completion
+python3 install.py --skill easy-helix --skill todo --skill verification-before-completion --with-memory
 ```
+
+`--with-memory` 会一并装 open-memex memory plugin（memory 是 easy-helix loop 的一部分）；已有 memory 工具可去掉。
 
 （已经 clone 了这个仓库？跳过下载，在仓库根目录跑第二行。全部选项、
 npx 路线、公司代理注意事项见下面[安装](#安装)节——一台机器只用一种

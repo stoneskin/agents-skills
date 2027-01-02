@@ -42,8 +42,10 @@ caveat 见 [exam runner 指南](docs/exam-runner-guide.md)。
 在货架根目录：
 
 ```bash
-python install.py --skill easy-helix
+python install.py --skill easy-helix --with-memory
 ```
+
+`--with-memory` 会一并装 open-memex memory plugin；memory 是这个 loop 的一部分（session-start recall、Retrospective 教训）。
 
 或 `python install.py` 装全部 skill 到全部宿主。有 Node 也可以
 `npx skills add stoneskin/agents-skills --skill easy-helix -g`

@@ -49,8 +49,10 @@ The detailed inner loop: gather → Gate 1 → spec → plan → Gate 2 → impl
 From the shelf root:
 
 ```bash
-python install.py --skill easy-helix
+python install.py --skill easy-helix --with-memory
 ```
+
+`--with-memory` also installs the open-memex memory plugin; memory is part of this loop (session-start recall, Retrospective lessons).
 
 or all skills to all hosts with `python install.py`. With Node,
 `npx skills add stoneskin/agents-skills --skill easy-helix -g` also
