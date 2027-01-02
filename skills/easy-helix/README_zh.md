@@ -33,6 +33,10 @@ caveat 见 [exam runner 指南](docs/exam-runner-guide.md)。
 
 2.0 大循环动画：Plan 迭代到 plan 完成，Build 绕发现队列转、状态持续汇报给 on call 的人，停止条件退出，验收 → Done。详细的内层 loop 图也保留——同一循环的两个尺度。（[图说明](diagrams/README.md)）
 
+![easy-helix 详细内环图](diagrams/easy-helix-loop.svg)
+
+详细内环图：gather → Gate 1 → spec → plan → Gate 2 → implement → verify，以及反馈回路。同一个 loop，小一号的尺度。
+
 ## 安装
 
 在货架根目录：

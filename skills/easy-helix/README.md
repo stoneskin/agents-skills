@@ -40,6 +40,10 @@ See the [exam protocol](exams/README.md) and the
 
 The 2.0 macro loop, animated: Plan iterates until the plan is done, Build loops around the discoveries queue while status streams to the human on call, exit on a stop condition, accepted → Done. The detailed inner-loop diagram is kept alongside it — two scales of the same loop. ([Diagram notes](diagrams/README.md))
 
+![easy-helix detailed inner loop](diagrams/easy-helix-loop.svg)
+
+The detailed inner loop: gather → Gate 1 → spec → plan → Gate 2 → implement → verify, with the feedback paths back. Same loop, smaller scale.
+
 ## Install
 
 From the shelf root:
