@@ -3,6 +3,14 @@
 Versions match `index.json` at the shelf root. Bump the version and
 add the entry in the same PR that changes the skill.
 
+## 2.0.6 (2027-01-02)
+
+- Memory is part of the loop: Preflight now checks for a memory
+  tool and, if none is available, says so once and points at the
+  open-memex plugin (installs separately). Installer prints the
+  same reminder when easy-helix is selected. README embeds the
+  detailed inner-loop diagram alongside the 2.0 macro diagram.
+
 ## 2.0.5 (2026-12-28)
 
 - Exam set review round (multi-model jury): protocol pins N=5

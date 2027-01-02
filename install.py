@@ -321,6 +321,10 @@ def main(argv=None):
                     help="copy into each host directory instead of the "
                     "default npx-compatible layout (one copy under "
                     "~/.agents/skills, linked into each host)")
+    ap.add_argument("--with-memory", action="store_true",
+                    help="also install the open-memex memory plugin "
+                    "(npm install -g open-memex, then run open-memex init); "
+                    "memory is part of the easy-helix loop")
     ap.add_argument("--dry-run", action="store_true",
                     help="show the commit and plan; ask nothing, write nothing")
     args = ap.parse_args(argv)
@@ -386,6 +390,14 @@ def main(argv=None):
     elif not chosen_trackers:
         print("note: no tracker adapter selected (jira / github-issues); "
               "ticket-driven workflows will fall back to pasted text.")
+    if "easy-helix" in names and not args.with_memory:
+        print("note: memory is part of the easy-helix loop (session-start "
+              "recall, retrospective lessons). It is not a shelf skill; "
+              "rerun with --with-memory to install the open-memex plugin, "
+              "or see https://github.com/stoneskin/open-memex")
+    if args.with_memory:
+        print("memory: open-memex plugin will be installed after the "
+              "skills (npm install -g open-memex)")
 
     if args.dry_run:
         print("dry-run: nothing written.")
@@ -497,6 +509,24 @@ def main(argv=None):
         print(f"{len(failures)} of {len(dests)} destination(s) failed; "
               "see errors above.", file=sys.stderr)
         return 1
+    if args.with_memory:
+        npm = shutil.which("npm")
+        if npm is None:
+            print("note: npm not found; install memory manually: "
+                  "npm install -g open-memex && open-memex init "
+                  "(https://github.com/stoneskin/open-memex)")
+        else:
+            print("Installing open-memex memory plugin "
+                  "(npm install -g open-memex) ...")
+            result = subprocess.run([npm, "install", "-g", "open-memex"])
+            if result.returncode != 0:
+                print("error: npm install -g open-memex failed; skills "
+                      "are installed, memory is not. Retry manually: "
+                      "npm install -g open-memex && open-memex init",
+                      file=sys.stderr)
+                return 1
+            print("open-memex installed. Finish setup with: "
+                  "open-memex init")
     return 0
 
 
