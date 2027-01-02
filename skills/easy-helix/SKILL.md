@@ -141,6 +141,16 @@ github.com remote recommends `github-issues`, anything else
 recommends `jira`. A missing companion is never a reason to stop
 the flow.
 
+**Memory check (suggest, never block).** Memory is part of this
+loop, not an extra: session-start recall brings back decisions and
+lessons, and the Retrospective writes new lessons somewhere they
+survive the session. If no memory tool is available in this
+session (no open-memex plugin tools, no equivalent), say so once
+at Preflight and point at the open-memex plugin
+(https://github.com/stoneskin/open-memex), which installs
+separately from this shelf. Then continue either way; a missing
+memory is a degraded loop, not a stopped one.
+
 ### 1. Gather (no questions yet)
 
 - Fetch the ticket through the tracker. "Tracker" is a role, not
