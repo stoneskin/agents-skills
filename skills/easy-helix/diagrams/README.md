@@ -40,9 +40,11 @@ hand-edit the SVG. Glow windows are computed from the dot's route.
 
 ![easy-helix detailed loop](easy-helix-loop.svg)
 
-The detailed inner loop (2026-12-04): the step-by-step pipeline
-with verify-fail → Plan and change-request → Gather. In 2.0 terms
-this is the small-scale view — what one Plan iteration and one
-Build pass look like up close; the macro diagram above is the
-large-scale view. Notes: [detailed-loop-README.md](detailed-loop-README.md);
+The detailed loop, updated to 2.0 (2027-01-02): the step-by-step
+pipeline inside the macro loop — Gate 1 sets mode and stop
+conditions, Gate 2 is the mode switch, Implement/Verify run the
+discoveries queue with a status stream to the human, and the right
+rail (Memory, Tools and Skills, Guardrails, Human) shows what each
+step draws on. Verify-fail → Plan and change-request → Gather are
+the two return paths. Notes: [detailed-loop-README.md](detailed-loop-README.md);
 generator: `build_easy_helix_loop.py`.
