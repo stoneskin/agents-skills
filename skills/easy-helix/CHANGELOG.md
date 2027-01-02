@@ -3,7 +3,7 @@
 Versions match `index.json` at the shelf root. Bump the version and
 add the entry in the same PR that changes the skill.
 
-## 2.0.5 (unreleased)
+## 2.0.5 (2026-12-28)
 
 - Exam set review round (multi-model jury): protocol pins N=5
   default with extension, win = median beyond current arm's IQR,
@@ -14,14 +14,14 @@ add the entry in the same PR that changes the skill.
   unrelated-change inverse; new Plan-short and in-direction-decide
   cases. 17 cases.
 
-## 2.0.4 (unreleased)
+## 2.0.4 (2026-12-27)
 
 - Frozen exam set built: `exams/` with protocol (freeze first,
   three arms, medians) and 14 cases: incident/correction-mined (opposite-direction
   pairs merged into two-half cases) plus basic regression; `scripts/exam_prompt.py` extracts the prompt
   without leaking scoring.
 
-## 2.0.3 (unreleased)
+## 2.0.3 (2026-12-27)
 
 - Marker v2: `.easy-helix/active` is `key=value` (spec, status,
   heartbeat, owner, pr). Hooks route by status — paused gets a
@@ -29,7 +29,7 @@ add the entry in the same PR that changes the skill.
   heartbeat is stale and points at the recorded PR for a merge
   check. Crashed vs shelved vs finished are now distinguishable.
 
-## 2.0.2 (unreleased)
+## 2.0.2 (2026-12-27)
 
 - Stale-marker recovery: `.easy-helix/active` carries an ISO
   timestamp; both trigger hooks prompt to clear it when over
@@ -37,13 +37,13 @@ add the entry in the same PR that changes the skill.
 - Rule retirement in Retrospective; check negative control in
   the Verify test check.
 
-## 2.0.1 (unreleased)
+## 2.0.1 (2026-12-25)
 
 - Permission model: allow most, ask where it matters — rules lock
   the irreversible line, model judgment covers the grey zone.
   Copilot wiring in `references/host-hooks.md`.
 
-## 2.0.0
+## 2.0.0 (2026-12-25)
 
 - Autonomy modes: plan short / build long. Human involvement moves
   to the two ends — Gate 1 (goal, direction, mode, stop conditions)
@@ -63,14 +63,14 @@ add the entry in the same PR that changes the skill.
   status and accepts correction at any time; Aggressive mode
   self-improves.
 
-## 0.1.4 (unreleased)
+## 0.1.4 (2026-12-24)
 
 - Gate 1 message opens with a goal restatement block (core goal,
   real problem, implicit constraints, ambiguity — in the agent's
   own words, corrected before any plan content), so a misunderstood
   goal surfaces before the spec is written.
 
-## 0.1.3 (unreleased)
+## 0.1.3 (2026-12-19)
 
 - Mid-work trigger reminder hooks: while `.easy-helix/active` exists
   (written at Implement, deleted when the merge is confirmed), every
