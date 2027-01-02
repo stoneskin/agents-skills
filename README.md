@@ -26,6 +26,18 @@ attribution; originals are marked in the table below.
 
 The easy-helix 2.0 loop: Plan is short and shared, Build is long and agent-only with a discoveries queue; stop conditions exit to human acceptance, which can redefine the goal for the next Plan.
 
+**Measured, not just claimed.** Changes to easy-helix itself must
+pass a frozen exam set (17 cases mined from real incidents and
+corrections, scoring hidden from the examinee) before they are kept.
+First full baseline (2027-01-01, 17 cases × 3 arms × N=5, small
+model as examinee and judge, total cost $0.0664): with the skill,
+median score **0.9**; without any skill, median **0.0**; an
+identical-file control arm measured the noise floor at 0.1, and the
+keep bar correctly blocked it. Absolute scores on a small model are
+not the point — the gap and the noise floor are. Protocol and
+caveats: [exams](skills/easy-helix/exams/README.md),
+[baseline record](skills/easy-helix/docs/exam-runner-guide.md).
+
 ## Quick start
 
 New here? Start with three, add the rest as needed. The installer

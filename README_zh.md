@@ -23,6 +23,15 @@ adapter（Jira、GitHub Issues）、todo skill，以及改编自社区的
 
 easy-helix 2.0 循环：Plan 短、人机一起，Build 长、agent 独自跑并带发现队列；停止条件退出到人验收，验收可重定 goal 进下一轮 Plan。
 
+**有测量，不只是宣称。** easy-helix 本身的改动必须先过冻结考卷
+（17 个案例，挖自真实事故和纠正，评分对考生隐藏）才保留。第一次
+全电池基线（2027-01-01，17 案例 × 3 臂 × N=5，小模型当考生兼
+裁判，总成本 $0.0664）：带 skill 中位分 **0.9**；不带任何 skill
+中位 **0.0**；同文件对照臂测出噪声底 0.1，保留门槛正确地把它
+拦下了。小模型上的绝对分不是重点，差距和噪声底才是。协议与
+caveat：[exams](skills/easy-helix/exams/README.md)、
+[基线记录](skills/easy-helix/docs/exam-runner-guide.md)。
+
 ## 快速开始
 
 第一次来先装三个，需要再加。installer 在这个仓库里，先下载再跑——
